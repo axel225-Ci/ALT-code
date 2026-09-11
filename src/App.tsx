@@ -1,0 +1,133 @@
+import React, { useState, useEffect } from 'react';
+import { PROJECTS } from './data/projects';
+import { Project } from './types';
+import { CustomCursor } from './components/common/CustomCursor';
+import { Navbar } from './components/common/Navbar';
+import { Footer } from './components/common/Footer';
+import { HeroSection } from './components/sections/HeroSection';
+import { WorkSection } from './components/sections/WorkSection';
+import { CaseStudyModal } from './components/sections/CaseStudyModal';
+import { ServicesSection } from './components/sections/ServicesSection';
+import { StudioSection } from './components/sections/StudioSection';
+import { ProcessSection } from './components/sections/ProcessSection';
+import { TechStackSection } from './components/sections/TechStackSection';
+import { ContactSection } from './components/sections/ContactSection';
+import { ProjectInquiryModal } from './components/sections/ProjectInquiryModal';
+
+export default function App() {
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('hero');
+
+  // Track active section for navbar highlight
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ['work', 'services', 'studio', 'process', 'tech', 'contact'];
+      const scrollPosition = window.scrollY + 200;
+
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(sectionId);
+            return;
+          }
+        }
+      }
+      if (window.scrollY < 300) {
+        setActiveSection('hero');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleOpenCaseStudyById = (id: string) => {
+    const project = PROJECTS.find((p) => p.id === id);
+    if (project) {
+      setActiveProject(project);
+    }
+  };
+
+  const handleNextProject = (nextId: string) => {
+    const project = PROJECTS.find((p) => p.id === nextId);
+    if (project) {
+      setActiveProject(project);
+      const modalEl = document.getElementById('case-study-overlay');
+      if (modalEl) modalEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handlePrevProject = (prevId: string) => {
+    const project = PROJECTS.find((p) => p.id === prevId);
+    if (project) {
+      setActiveProject(project);
+      const modalEl = document.getElementById('case-study-overlay');
+      if (modalEl) modalEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollToWork = () => {
+    const el = document.getElementById('work');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#08080a] text-[#f5f5f7] selection:bg-[#0066ff] selection:text-white relative">
+      {/* Precision Custom Cursor */}
+      <CustomCursor />
+
+      {/* Global Navigation Bar */}
+      <Navbar
+        onOpenProjectModal={() => setIsInquiryModalOpen(true)}
+        activeSection={activeSection}
+      />
+
+      {/* Main Content Sections */}
+      <main>
+        <HeroSection
+          onExploreWork={scrollToWork}
+          onOpenProjectModal={() => setIsInquiryModalOpen(true)}
+          onOpenCaseStudy={handleOpenCaseStudyById}
+        />
+
+        <WorkSection
+          projects={PROJECTS}
+          onSelectProject={(project) => setActiveProject(project)}
+          onOpenProjectModal={() => setIsInquiryModalOpen(true)}
+        />
+
+        <ServicesSection onOpenProjectModal={() => setIsInquiryModalOpen(true)} />
+
+        <StudioSection onOpenProjectModal={() => setIsInquiryModalOpen(true)} />
+
+        <ProcessSection />
+
+        <TechStackSection />
+
+        <ContactSection />
+      </main>
+
+      {/* Editorial Footer */}
+      <Footer onOpenProjectModal={() => setIsInquiryModalOpen(true)} />
+
+      {/* Full-Screen Immersive Case Study View */}
+      <CaseStudyModal
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+        onNextProject={handleNextProject}
+        onPrevProject={handlePrevProject}
+        allProjects={PROJECTS}
+      />
+
+      {/* Quick Project Inquiry Modal */}
+      <ProjectInquiryModal
+        isOpen={isInquiryModalOpen}
+        onClose={() => setIsInquiryModalOpen(false)}
+      />
+    </div>
+  );
+}

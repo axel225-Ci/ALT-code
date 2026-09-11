@@ -1,0 +1,186 @@
+import React, { useState } from 'react';
+import { PROCESS_STEPS } from '../../data/process';
+import { Clock, CheckCircle, ArrowRight, Layers, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+
+export const ProcessSection: React.FC = () => {
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
+
+  const activeStep = PROCESS_STEPS[activeStepIndex];
+
+  return (
+    <section
+      id="process"
+      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#08080a] border-t border-white/[0.08]"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/[0.08]">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
+              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+                04 / MÉTHODOLOGIE &amp; CADENCE
+              </span>
+            </div>
+            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white">
+              HOW WE <span className="text-[#0066ff]">WORK.</span>
+            </h2>
+          </div>
+
+          <div className="max-w-md">
+            <p className="text-[#8e92a4] text-sm sm:text-base leading-relaxed">
+              Un processus itératif éprouvé qui élimine l’incertitude, garantit une vitesse
+              d’exécution élevée et maintient une transparence totale à chaque jalon.
+            </p>
+          </div>
+        </div>
+
+        {/* Step Progress Navigation Bar */}
+        <div className="pt-12 pb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            {PROCESS_STEPS.map((step, idx) => {
+              const isCurrent = idx === activeStepIndex;
+              const isPast = idx < activeStepIndex;
+
+              return (
+                <button
+                  key={step.number}
+                  onClick={() => setActiveStepIndex(idx)}
+                  className={`p-4 rounded-2xl text-left transition-all duration-300 border ${
+                    isCurrent
+                      ? 'bg-[#101116] border-[#0066ff] shadow-lg shadow-[#0066ff]/20'
+                      : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/10'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span
+                      className={`text-xs font-mono font-bold ${
+                        isCurrent ? 'text-[#0066ff]' : isPast ? 'text-emerald-400' : 'text-white/30'
+                      }`}
+                    >
+                      {step.number}
+                    </span>
+                    {isPast ? (
+                      <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                    ) : (
+                      <span className="text-[10px] font-mono text-white/30">{step.duration}</span>
+                    )}
+                  </div>
+                  <div
+                    className={`text-sm sm:text-base font-display font-bold uppercase tracking-tight ${
+                      isCurrent ? 'text-white' : 'text-[#8e92a4]'
+                    }`}
+                  >
+                    {step.title}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Active Step Detailed Stage Visualizer */}
+        <div className="mt-8 p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#0f1015] to-[#14151d] border border-white/[0.09] shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 sm:p-12 opacity-5 pointer-events-none select-none">
+            <span className="font-display font-extrabold text-[18vw] text-white leading-none">
+              {activeStep.number}
+            </span>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStep.number}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={{ duration: 0.35 }}
+              className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+            >
+              {/* Left Details */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="flex items-center gap-3">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#0066ff]/20 text-[#0066ff] border border-[#0066ff]/30 font-semibold">
+                    PHASE {activeStep.number}
+                  </span>
+                  <span className="flex items-center gap-1 text-xs font-mono text-[#8e92a4]">
+                    <Clock className="w-3.5 h-3.5" />
+                    {activeStep.duration}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-4xl sm:text-5xl font-display font-extrabold uppercase text-white tracking-tight">
+                    {activeStep.title}
+                  </h3>
+                  <p className="text-base sm:text-lg text-[#0066ff] font-heading mt-1">
+                    {activeStep.subtitle}
+                  </p>
+                </div>
+
+                <p className="text-base text-[#8e92a4] leading-relaxed max-w-xl font-light">
+                  {activeStep.description}
+                </p>
+
+                {/* Deliverables Checklist */}
+                <div className="pt-4 space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+                    LIVRABLES FORMELS EN FIN DE PHASE :
+                  </h4>
+                  {activeStep.deliverables.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]"
+                    >
+                      <div className="w-5 h-5 rounded-full bg-[#0066ff]/20 flex items-center justify-center shrink-0">
+                        <CheckCircle className="w-3.5 h-3.5 text-[#0066ff]" />
+                      </div>
+                      <span className="text-sm text-white/90 font-medium">{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Step Visual Card / Interaction */}
+              <div className="lg:col-span-5 flex flex-col justify-between h-full bg-white/[0.02] p-8 rounded-2xl border border-white/[0.06]">
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4] block mb-4">
+                    ENGAGEMENT ALT-CODE
+                  </span>
+                  <div className="text-lg font-display text-white font-semibold leading-relaxed mb-4">
+                    Pas d’effet tunnel. Démos interactives hebdomadaires et accès continu au dépôt de code et aux maquettes.
+                  </div>
+                  <p className="text-xs text-[#8e92a4] leading-relaxed">
+                    Vous interagissez directement avec les concepteurs et développeurs de votre
+                    produit, sans filtre managérial.
+                  </p>
+                </div>
+
+                <div className="pt-8 flex items-center justify-between border-t border-white/[0.06] mt-8">
+                  <button
+                    disabled={activeStepIndex === 0}
+                    onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
+                    className="px-4 py-2 rounded-lg text-xs font-mono text-[#8e92a4] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                  >
+                    ← Phase précédente
+                  </button>
+
+                  <button
+                    disabled={activeStepIndex === PROCESS_STEPS.length - 1}
+                    onClick={() =>
+                      setActiveStepIndex((prev) => Math.min(PROCESS_STEPS.length - 1, prev + 1))
+                    }
+                    className="px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] disabled:opacity-30 disabled:cursor-not-allowed transition-all flex items-center gap-2"
+                  >
+                    <span>Phase suivante</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+};

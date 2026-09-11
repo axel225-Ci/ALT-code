@@ -1,0 +1,6 @@
+{
+  "name": "ALT-code — Digital Studio & Creative Engineering",
+  "description": "Studio digital et agence de création numérique spécialisé dans la conception et le développement de produits digitaux modernes, immersifs et d'envergure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

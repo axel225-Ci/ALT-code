@@ -1,0 +1,305 @@
+import React, { useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Copy, Check, MessageSquare, Mail, MapPin, Send, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+
+export const ContactSection: React.FC = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    projectType: 'Web Platform & Experience',
+    budget: '$15k - $30k',
+    message: '',
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const projectTypes = [
+    'Web Platform & Experience',
+    'Mobile Application (iOS / Android)',
+    'Digital Product MVP',
+    'UI/UX Design System',
+    'Custom Cloud Infrastructure',
+  ];
+
+  const budgetRanges = ['< $10k', '$10k - $25k', '$25k - $50k', '$50k+'];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Simulate reliable studio submission feedback
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+    }, 900);
+  };
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText('contact@alt-code.studio');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2500);
+  };
+
+  return (
+    <section
+      id="contact"
+      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#08080a] border-t border-white/[0.08]"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Massive Editorial Climax Header */}
+        <div className="pb-16 border-b border-white/[0.08]">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
+            <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+              06 / INITIATION DE PROJET
+            </span>
+          </div>
+
+          <h2 className="text-5xl sm:text-7xl lg:text-9xl font-display font-extrabold uppercase tracking-tighter text-white leading-[0.9]">
+            HAVE AN IDEA? <br />
+            <span className="text-[#0066ff]">LET'S BUILD IT.</span>
+          </h2>
+
+          <p className="text-base sm:text-xl text-[#8e92a4] font-light max-w-2xl mt-8 leading-relaxed">
+            Parlez-nous de votre vision, de vos ambitions ou de vos blocages techniques. Nous
+            répondons sous 24h ouvrées avec une première analyse d’approche.
+          </p>
+        </div>
+
+        {/* Contact Grid: Direct Coordinates (Left) + Streamlined Brief Form (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16">
+          {/* Direct Coordinates & Channels (Left) */}
+          <div className="lg:col-span-5 space-y-8">
+            <div className="space-y-6">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4] block">
+                CANAUX DIRECTS
+              </span>
+
+              {/* Email Copy Card */}
+              <div
+                onClick={copyEmail}
+                className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#0066ff]/50 cursor-pointer transition-all group"
+              >
+                <div className="flex items-center justify-between text-xs font-mono text-[#8e92a4] mb-2">
+                  <span className="flex items-center gap-2">
+                    <Mail className="w-4 h-4 text-[#0066ff]" />
+                    <span>EMAIL DU STUDIO</span>
+                  </span>
+                  <span className="text-[#0066ff] flex items-center gap-1">
+                    {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedEmail ? 'Copié !' : 'Copier'}
+                  </span>
+                </div>
+                <div className="text-lg sm:text-xl font-display font-bold text-white group-hover:text-[#0066ff] transition-colors">
+                  contact@alt-code.studio
+                </div>
+              </div>
+
+              {/* WhatsApp Direct */}
+              <a
+                href="https://wa.me/33600000000?text=Bonjour%20ALT-code%2C%20je%20souhaite%20discuter%20d%27un%20projet%20digital."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-6 rounded-2xl bg-[#101116] border border-white/[0.08] hover:border-emerald-500/50 transition-all block group"
+              >
+                <div className="flex items-center justify-between text-xs font-mono text-emerald-400 mb-2">
+                  <span className="flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4" />
+                    <span>WHATSAPP DIRECT</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </div>
+                <div className="text-base sm:text-lg font-display font-bold text-white">
+                  Échanger sur WhatsApp avec un Partner
+                </div>
+                <div className="text-xs text-[#8e92a4] mt-1 font-mono">
+                  Réponse rapide en direct • Paris &amp; Abidjan
+                </div>
+              </a>
+
+              {/* Locations */}
+              <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#8e92a4] mb-3">
+                  <MapPin className="w-4 h-4 text-[#0066ff]" />
+                  <span>PRESENCE DU STUDIO</span>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <div className="text-white font-display font-bold text-sm">Paris, France</div>
+                    <div className="text-xs text-[#8e92a4] font-mono mt-0.5">Europe HQ</div>
+                  </div>
+                  <div>
+                    <div className="text-white font-display font-bold text-sm">Abidjan, CI</div>
+                    <div className="text-xs text-[#8e92a4] font-mono mt-0.5">West Africa Hub</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Streamlined Brief Form (Right) */}
+          <div className="lg:col-span-7">
+            <div className="p-8 sm:p-12 rounded-3xl bg-[#0f1015] border border-white/[0.08] shadow-2xl relative">
+              <AnimatePresence mode="wait">
+                {isSubmitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="py-12 text-center space-y-6"
+                  >
+                    <div className="w-16 h-16 rounded-full bg-[#0066ff]/20 border border-[#0066ff] mx-auto flex items-center justify-center text-[#0066ff]">
+                      <CheckCircle2 className="w-8 h-8" />
+                    </div>
+                    <h3 className="text-3xl font-display font-bold text-white uppercase">
+                      Brief reçu avec succès
+                    </h3>
+                    <p className="text-[#8e92a4] text-sm max-w-md mx-auto leading-relaxed">
+                      Merci <strong className="text-white">{formData.name}</strong>. Un lead partner
+                      d’ALT-code analyse votre demande et vous recontacte à l’adresse{' '}
+                      <strong className="text-white">{formData.email}</strong> d’ici 24 heures.
+                    </p>
+                    <button
+                      onClick={() => setIsSubmitted(false)}
+                      className="px-6 py-2.5 rounded-full text-xs font-mono text-[#8e92a4] hover:text-white bg-white/[0.05] border border-white/10"
+                    >
+                      Envoyer un autre message
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Project Type Selector */}
+                    <div>
+                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-3">
+                        TYPE DE PROJET :
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {projectTypes.map((type) => (
+                          <button
+                            type="button"
+                            key={type}
+                            onClick={() => setFormData({ ...formData, projectType: type })}
+                            className={`px-3.5 py-2 rounded-xl text-xs transition-all ${
+                              formData.projectType === type
+                                ? 'bg-[#0066ff] text-white font-semibold shadow-md shadow-[#0066ff]/30'
+                                : 'bg-white/[0.03] text-[#8e92a4] hover:bg-white/[0.07] hover:text-white border border-white/[0.06]'
+                            }`}
+                          >
+                            {type}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Name & Email Inputs */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                          VOTRE NOM *
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          placeholder="Alexandre Vance"
+                          className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                          EMAIL PROFESSIONNEL *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          placeholder="alex@company.com"
+                          className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Company */}
+                    <div>
+                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                        ENTREPRISE / ORGANISATION
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.company}
+                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        placeholder="Vance Capital / Studio Alpha"
+                        className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm"
+                      />
+                    </div>
+
+                    {/* Budget Range Selection */}
+                    <div>
+                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-3">
+                        ENVELOPPE BUDGÉTAIRE ESTIMÉE :
+                      </label>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {budgetRanges.map((range) => (
+                          <button
+                            type="button"
+                            key={range}
+                            onClick={() => setFormData({ ...formData, budget: range })}
+                            className={`py-2 px-3 rounded-xl text-xs font-mono text-center transition-all ${
+                              formData.budget === range
+                                ? 'bg-white text-black font-bold'
+                                : 'bg-white/[0.03] text-[#8e92a4] hover:bg-white/[0.06] border border-white/[0.06]'
+                            }`}
+                          >
+                            {range}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Project Message */}
+                    <div>
+                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                        DÉTAILS DU PROJET OU ENJEUX *
+                      </label>
+                      <textarea
+                        required
+                        rows={4}
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        placeholder="Décrivez votre vision, vos objectifs clés, les utilisateurs cibles et vos échéances idéales..."
+                        className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm resize-none"
+                      />
+                    </div>
+
+                    {/* Submit Button */}
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full py-4 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] disabled:opacity-50 transition-all flex items-center justify-center gap-3 shadow-xl shadow-[#0066ff]/30"
+                    >
+                      {isSubmitting ? (
+                        <span>Transmission au studio...</span>
+                      ) : (
+                        <>
+                          <Sparkles className="w-4 h-4" />
+                          <span>Soumettre mon projet au studio</span>
+                          <Send className="w-3.5 h-3.5 ml-1" />
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
