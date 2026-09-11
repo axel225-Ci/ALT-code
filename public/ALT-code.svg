@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 5 280 252" fill="none">
+  <style>
+    .peanut { fill: #000000; }
+    @media (prefers-color-scheme: dark) {
+      .peanut { fill: #FFFFFF; }
+    }
+  </style>
+  <!-- Top Peanut -->
+  <path class="peanut" d="M 109.98 14.60 A 128.25 128.25 0 0 0 190.02 14.60 A 32 32 0 1 1 190.02 75.40 A 128.25 128.25 0 0 0 109.98 75.40 A 32 32 0 1 1 109.98 14.60 Z" />
+  
+  <!-- Blue Circle -->
+  <circle cx="50" cy="131.6" r="32" fill="#4175DF" />
+  
+  <!-- Middle Peanut -->
+  <path class="peanut" d="M 159.98 101.20 A 128.25 128.25 0 0 0 240.02 101.20 A 32 32 0 1 1 240.02 162.00 A 128.25 128.25 0 0 0 159.98 162.00 A 32 32 0 1 1 159.98 101.20 Z" />
+  
+  <!-- Bottom Peanut -->
+  <path class="peanut" d="M 109.98 187.80 A 128.25 128.25 0 0 0 190.02 187.80 A 32 32 0 1 1 190.02 248.60 A 128.25 128.25 0 0 0 109.98 248.60 A 32 32 0 1 1 109.98 187.80 Z" />
+</svg>

@@ -1,13 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 5 280 252" fill="none">
+  <style>
+    .peanut { fill: #FFFFFF; }
+    @media (prefers-color-scheme: light) {
+      .peanut { fill: #0A0B0E; }
+    }
+  </style>
   <!-- Top Peanut -->
-  <path d="M 38 22 C 38 14 44 8 52 8 C 57 8 61 11 64 15 C 67 11 71 8 76 8 C 84 8 90 14 90 22 C 90 30 84 36 76 36 C 71 36 67 33 64 29 C 61 33 57 36 52 36 C 44 36 38 30 38 22 Z" fill="#FFFFFF" />
+  <path class="peanut" d="M 109.98 14.60 A 128.25 128.25 0 0 0 190.02 14.60 A 32 32 0 1 1 190.02 75.40 A 128.25 128.25 0 0 0 109.98 75.40 A 32 32 0 1 1 109.98 14.60 Z" />
   
-  <!-- Middle Left Isolated Dot (Electric Blue Accent) -->
-  <circle cx="20" cy="40" r="14" fill="#0066FF" />
+  <!-- Blue Circle -->
+  <circle cx="50" cy="131.6" r="32" fill="#4175DF" />
   
   <!-- Middle Peanut -->
-  <path d="M 46 40 C 46 32 52 26 60 26 C 65 26 69 29 72 33 C 75 29 79 26 84 26 C 92 26 98 32 98 40 C 98 48 92 54 84 54 C 79 54 75 51 72 47 C 69 51 65 54 60 54 C 52 54 46 48 46 40 Z" fill="#FFFFFF" />
+  <path class="peanut" d="M 159.98 101.20 A 128.25 128.25 0 0 0 240.02 101.20 A 32 32 0 1 1 240.02 162.00 A 128.25 128.25 0 0 0 159.98 162.00 A 32 32 0 1 1 159.98 101.20 Z" />
   
   <!-- Bottom Peanut -->
-  <path d="M 34 58 C 34 50 40 44 48 44 C 53 44 57 47 60 51 C 63 47 67 44 72 44 C 80 44 86 50 86 58 C 86 66 80 72 72 72 C 67 72 63 69 60 65 C 57 69 53 72 48 72 C 40 72 34 66 34 58 Z" fill="#FFFFFF" />
+  <path class="peanut" d="M 109.98 187.80 A 128.25 128.25 0 0 0 190.02 187.80 A 32 32 0 1 1 190.02 248.60 A 128.25 128.25 0 0 0 109.98 248.60 A 32 32 0 1 1 109.98 187.80 Z" />
 </svg>
