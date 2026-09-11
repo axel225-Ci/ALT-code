@@ -60,22 +60,22 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 20 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-2xl bg-[#101116] border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl z-10 my-auto text-white overflow-hidden"
+          className="relative w-full max-w-2xl bg-white dark:bg-[#101116] border border-black/10 dark:border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl z-10 my-auto text-[#0a0b0e] dark:text-white overflow-hidden transition-colors"
         >
           {/* Subtle Glow */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-[#0066ff]/15 rounded-full blur-3xl pointer-events-none" />
 
           {/* Header */}
-          <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
+          <div className="flex items-center justify-between pb-6 border-b border-black/[0.08] dark:border-white/[0.08]">
             <div className="flex items-center gap-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#0066ff] animate-ping" />
-              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
                 NOUVEAU PROJET // ALT-CODE STUDIO
               </span>
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-full bg-white/[0.06] hover:bg-white/10 text-white transition-colors"
+              className="p-2 rounded-full bg-black/[0.06] hover:bg-black/10 dark:bg-white/[0.06] dark:hover:bg-white/10 text-neutral-800 dark:text-white transition-colors"
               aria-label="Fermer"
             >
               <X className="w-5 h-5" />
@@ -88,14 +88,14 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h3 className="text-3xl font-display font-bold uppercase">Brief validé</h3>
-              <p className="text-sm text-[#8e92a4] max-w-md mx-auto leading-relaxed">
-                Merci <strong className="text-white">{formData.name}</strong>. Nos directeurs de
+              <p className="text-sm text-neutral-600 dark:text-[#8e92a4] max-w-md mx-auto leading-relaxed">
+                Merci <strong className="text-[#0a0b0e] dark:text-white">{formData.name}</strong>. Nos directeurs de
                 création et architectes techniques étudient votre projet et vous transmettent un
                 retour sous 24h ouvrées.
               </p>
               <button
                 onClick={onClose}
-                className="px-8 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all"
+                className="px-8 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all shadow-lg shadow-[#0066ff]/25"
               >
                 Fermer
               </button>
@@ -106,14 +106,14 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
                 <h2 className="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tight">
                   Construisons quelque chose de grand.
                 </h2>
-                <p className="text-xs text-[#8e92a4] mt-1">
+                <p className="text-xs text-neutral-500 dark:text-[#8e92a4] mt-1">
                   Remplissez ce brief concis pour planifier notre premier call technique.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-[#8e92a4] mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-[#8e92a4] mb-1.5">
                     Votre nom *
                   </label>
                   <input
@@ -122,12 +122,12 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Marc Dubois"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff]"
+                    className="w-full px-4 py-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-sm text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-mono uppercase tracking-wider text-[#8e92a4] mb-1.5">
+                  <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-[#8e92a4] mb-1.5">
                     Email professionnel *
                   </label>
                   <input
@@ -136,19 +136,19 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="marc@entreprise.com"
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff]"
+                    className="w-full px-4 py-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-sm text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#8e92a4] mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-[#8e92a4] mb-1.5">
                   Nature de l’intervention
                 </label>
                 <select
                   value={formData.projectType}
                   onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl bg-[#14151d] border border-white/[0.08] text-sm text-white focus:outline-none focus:border-[#0066ff]"
+                  className="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-[#14151d] border border-black/[0.08] dark:border-white/[0.08] text-sm text-[#0a0b0e] dark:text-white focus:outline-none focus:border-[#0066ff]"
                 >
                   <option value="Plateforme Web & Expérience Immersive">
                     Plateforme Web &amp; Expérience Immersive
@@ -169,7 +169,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono uppercase tracking-wider text-[#8e92a4] mb-1.5">
+                <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-[#8e92a4] mb-1.5">
                   Objectifs et contexte du projet *
                 </label>
                 <textarea
@@ -178,17 +178,17 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
                   value={formData.details}
                   onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                   placeholder="Quels sont les objectifs clés, les utilisateurs cibles et vos exigences particulières ?"
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-sm text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] resize-none"
                 />
               </div>
 
               {/* Guarantees row */}
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#8e92a4] pt-2 border-t border-white/[0.06]">
+              <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500 dark:text-[#8e92a4] pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#0066ff]" /> Réponse garantie sous 24h
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-emerald-400" /> Accord NDA de confidentialité
+                  <Shield className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Accord NDA de confidentialité
                 </span>
               </div>
 

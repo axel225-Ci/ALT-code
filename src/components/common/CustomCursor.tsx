@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { useTheme } from '../../context/ThemeContext';
 
-export type CursorMode = 'default' | 'pointer' | 'project' | 'text' | 'drag' | 'explore';
+export type CursorMode = 'default' | 'hover' | 'project' | 'link' | 'drag' | 'view' | 'menu';
 
 interface CursorState {
   x: number;
@@ -43,8 +44,11 @@ export const CustomCursor: React.FC = () => {
       if (!target) return;
 
       const projectEl = target.closest('[data-cursor="project"]');
-      const exploreEl = target.closest('[data-cursor="explore"]');
-      const buttonEl = target.closest('button, a, [role="button"], input, select, textarea');
+      const viewEl = target.closest('[data-cursor="view"]');
+      const dragEl = target.closest('[data-cursor="drag"]');
+      const menuEl = target.closest('[data-cursor="menu"]');
+      const linkEl = target.closest('a, [data-cursor="link"]');
+      const buttonEl = target.closest('button, [role="button"], input, select, textarea');
 
       let newMode: CursorMode = 'default';
       let label = '';
@@ -52,11 +56,19 @@ export const CustomCursor: React.FC = () => {
       if (projectEl) {
         newMode = 'project';
         label = projectEl.getAttribute('data-cursor-label') || 'VIEW CASE';
-      } else if (exploreEl) {
-        newMode = 'explore';
-        label = exploreEl.getAttribute('data-cursor-label') || 'EXPLORE';
+      } else if (viewEl) {
+        newMode = 'view';
+        label = viewEl.getAttribute('data-cursor-label') || 'VIEW';
+      } else if (dragEl) {
+        newMode = 'drag';
+        label = 'DRAG';
+      } else if (menuEl) {
+        newMode = 'menu';
+        label = 'MENU';
+      } else if (linkEl) {
+        newMode = 'link';
       } else if (buttonEl) {
-        newMode = 'pointer';
+        newMode = 'hover';
       }
 
       setCursor((prev) => ({
@@ -108,36 +120,52 @@ export const CustomCursor: React.FC = () => {
     };
   }, []);
 
+  const { resolvedTheme } = useTheme();
+
   if (isTouchDevice || !cursor.isVisible) {
     return null;
   }
 
-  const isExpanded = cursor.mode === 'project' || cursor.mode === 'explore';
-  const isPointer = cursor.mode === 'pointer';
+  const isBadge = cursor.mode === 'project' || cursor.mode === 'view' || cursor.mode === 'drag' || cursor.mode === 'menu';
+  const isHover = cursor.mode === 'hover';
+  const isLink = cursor.mode === 'link';
+  const isDark = resolvedTheme === 'dark';
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden" aria-hidden="true">
       {/* Precision Core Dot */}
       <div
         id="custom-cursor-dot"
         className={`fixed top-0 left-0 rounded-full transition-opacity duration-150 will-change-transform ${
-          isExpanded ? 'opacity-0 scale-0' : 'opacity-100'
-        } ${isPointer ? 'w-2 h-2 bg-[#0066ff]' : 'w-1.5 h-1.5 bg-white'}`}
+          isBadge ? 'opacity-0 scale-0' : 'opacity-100'
+        } ${
+          isHover || isLink
+            ? 'w-2 h-2 bg-[#0066ff]'
+            : isDark
+            ? 'w-1.5 h-1.5 bg-white'
+            : 'w-1.5 h-1.5 bg-[#0a0b0e]'
+        }`}
       />
 
       {/* Trailing Responsive Ring / Pill */}
       <div
         id="custom-cursor-ring"
         className={`fixed top-0 left-0 rounded-full flex items-center justify-center font-display tracking-wider font-bold transition-all duration-200 ease-out will-change-transform ${
-          isExpanded
-            ? 'w-24 h-24 bg-[#0066ff] text-white text-[11px] shadow-lg shadow-[#0066ff]/40'
-            : isPointer
+          isBadge
+            ? 'w-24 h-24 bg-[#0066ff] text-white text-[10px] shadow-2xl shadow-[#0066ff]/50'
+            : isHover
             ? 'w-10 h-10 border-2 border-[#0066ff]/70 bg-[#0066ff]/10 scale-110'
-            : 'w-7 h-7 border border-white/40 bg-white/5'
+            : isLink
+            ? isDark
+              ? 'w-9 h-9 border border-[#0066ff] bg-white/10'
+              : 'w-9 h-9 border border-[#005ce6] bg-black/5'
+            : isDark
+            ? 'w-7 h-7 border border-white/40 bg-white/5'
+            : 'w-7 h-7 border border-black/35 bg-black/5'
         }`}
       >
-        {isExpanded && (
-          <span className="text-center leading-none px-2 uppercase tracking-widest text-[10px] select-none animate-pulse">
+        {isBadge && (
+          <span className="text-center leading-none px-2 uppercase tracking-widest text-[10px] select-none font-bold text-white">
             {cursor.text}
           </span>
         )}

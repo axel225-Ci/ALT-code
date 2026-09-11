@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Project } from '../../types';
 import { ArrowUpRight, Sparkles, Filter, ExternalLink, Github } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { SplitTextReveal } from '../../animations/typography/SplitTextReveal';
+import { ProjectParallaxImage } from '../../animations/projects/ProjectParallaxImage';
 
 interface WorkSectionProps {
   projects: Project[];
@@ -31,24 +33,27 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="work" className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#08080a] border-t border-white/[0.08]">
+    <section id="work" className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         {/* Section Header with Massive Editorial Hierarchy */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
                 01 / PORTFOLIO SÉLECTIONNÉ
               </span>
             </div>
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white">
-              SELECTED <span className="text-[#0066ff]">WORK.</span>
-            </h2>
+            <SplitTextReveal
+              as="h2"
+              className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white"
+            >
+              SELECTED WORK.
+            </SplitTextReveal>
           </div>
 
           <div className="max-w-md">
-            <p className="text-[#8e92a4] text-sm sm:text-base leading-relaxed">
+            <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
               Une sélection de case studies d’envergure où chaque pixel et chaque ligne de code ont
               été conçus pour résoudre un problème critique et élever la perception de la marque.
             </p>
@@ -57,7 +62,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
         {/* Category Filters Bar */}
         <div className="flex items-center gap-2 py-8 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1 text-xs font-mono text-[#8e92a4] mr-3 shrink-0">
+          <div className="flex items-center gap-1 text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mr-3 shrink-0">
             <Filter className="w-3.5 h-3.5 text-[#0066ff]" />
             <span>FILTRER :</span>
           </div>
@@ -67,8 +72,8 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
               onClick={() => setSelectedCategory(cat.id)}
               className={`shrink-0 px-4 py-1.5 rounded-full text-xs tracking-wider transition-all duration-200 ${
                 selectedCategory === cat.id
-                  ? 'bg-white text-black font-semibold shadow-md'
-                  : 'bg-white/[0.04] text-[#8e92a4] hover:text-white hover:bg-white/[0.08]'
+                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-semibold shadow-md'
+                  : 'bg-black/[0.04] text-neutral-600 hover:text-black hover:bg-black/[0.08] dark:bg-white/[0.04] dark:text-[#8e92a4] dark:hover:text-white dark:hover:bg-white/[0.08]'
               }`}
             >
               {cat.label}
@@ -76,7 +81,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           ))}
         </div>
 
-        {/* Editorial Project Compositions (Not repetitive cards, but rhythmic scene layouts) */}
+        {/* Editorial Project Compositions */}
         <div className="space-y-32 sm:space-y-44 pt-12">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
@@ -107,34 +112,34 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       } flex flex-col justify-between`}
                     >
                       {/* Project Index & Category */}
-                      <div className="flex items-baseline justify-between border-b border-white/[0.08] pb-4 mb-6">
-                        <span className="font-mono text-3xl sm:text-4xl font-bold text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
+                      <div className="flex items-baseline justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-4 mb-6">
+                        <span className="font-mono text-3xl sm:text-4xl font-bold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
                           {formattedIndex}
                         </span>
                         <div className="flex items-center gap-3">
                           <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium">
                             {project.category}
                           </span>
-                          <span className="text-xs font-mono text-white/30">•</span>
-                          <span className="text-xs font-mono text-white/40">{project.year}</span>
+                          <span className="text-xs font-mono text-black/30 dark:text-white/30">•</span>
+                          <span className="text-xs font-mono text-neutral-500 dark:text-white/40">{project.year}</span>
                         </div>
                       </div>
 
                       {/* Project Title */}
                       <h3
                         onClick={() => onSelectProject(project)}
-                        className="text-4xl sm:text-6xl font-display font-extrabold uppercase tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-white/70 cursor-pointer transition-all duration-300"
+                        className="text-4xl sm:text-6xl font-display font-extrabold uppercase tracking-tight text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] cursor-pointer transition-colors duration-300"
                         data-cursor="project"
                         data-cursor-label="VIEW CASE"
                       >
                         {project.title}
                       </h3>
 
-                      <p className="font-heading text-sm text-[#8e92a4] tracking-wide mt-2 mb-6">
+                      <p className="font-heading text-sm text-neutral-500 dark:text-[#8e92a4] tracking-wide mt-2 mb-6">
                         {project.subtitle}
                       </p>
 
-                      <p className="text-sm sm:text-base text-[#8e92a4] leading-relaxed mb-8">
+                      <p className="text-sm sm:text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed mb-8">
                         {project.shortDescription}
                       </p>
 
@@ -143,13 +148,13 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                         {project.technologies.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.03] text-[#8e92a4] border border-white/[0.06]"
+                            className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.03] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
                           >
                             {tech}
                           </span>
                         ))}
                         {project.technologies.length > 4 && (
-                          <span className="px-2 py-1 rounded-full text-xs font-mono text-white/40">
+                          <span className="px-2 py-1 rounded-full text-xs font-mono text-neutral-400 dark:text-white/40">
                             +{project.technologies.length - 4}
                           </span>
                         )}
@@ -159,15 +164,15 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       <div className="flex items-center gap-6 pt-2">
                         <button
                           onClick={() => onSelectProject(project)}
-                          className="group/btn inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-white hover:text-[#0066ff] transition-colors focus:outline-none"
+                          className="group/btn inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#0a0b0e] dark:text-white hover:text-[#0066ff] transition-colors focus:outline-none"
                           data-cursor="project"
                           data-cursor-label="OPEN"
                         >
-                          <span className="border-b border-white/30 group-hover/btn:border-[#0066ff] pb-1 transition-colors">
+                          <span className="border-b border-black/30 dark:border-white/30 group-hover/btn:border-[#0066ff] pb-1 transition-colors">
                             Explore Case Study
                           </span>
-                          <div className="w-8 h-8 rounded-full bg-white/[0.06] group-hover/btn:bg-[#0066ff] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110">
-                            <ArrowUpRight className="w-4 h-4 text-white transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.06] group-hover/btn:bg-[#0066ff] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110">
+                            <ArrowUpRight className="w-4 h-4 text-[#0a0b0e] dark:text-white group-hover/btn:text-white transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                           </div>
                         </button>
 
@@ -176,7 +181,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             href={project.websiteUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs font-mono text-[#8e92a4] hover:text-white flex items-center gap-1.5 transition-colors"
+                            className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
                             title="Visiter le site"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -189,7 +194,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs font-mono text-[#8e92a4] hover:text-white flex items-center gap-1.5 transition-colors"
+                            className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
                             title="Consulter le code source"
                           >
                             <Github className="w-3.5 h-3.5" />
@@ -207,25 +212,24 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                     >
                       <div
                         onClick={() => onSelectProject(project)}
-                        className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-[#101116] border border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-white/20 hover:shadow-black/80"
+                        className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40 hover:shadow-black/20 dark:hover:shadow-black/80"
                         data-cursor="project"
                         data-cursor-label="VIEW CASE"
                       >
-                        {/* Aspect Ratio Box */}
-                        <div className="aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden relative">
-                          <img
+                        {/* Aspect Ratio Box with GSAP Scroll Parallax */}
+                        <div className="w-full overflow-hidden relative">
+                          <ProjectParallaxImage
                             src={project.coverImage}
                             alt={`Projet ${project.title}`}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/img:scale-105"
+                            aspectRatio="aspect-[16/10] sm:aspect-[16/9]"
                           />
 
                           {/* Atmospheric Gradient Layer */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#08080a] via-transparent to-black/20 opacity-60 group-hover/img:opacity-40 transition-opacity duration-300" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover/img:opacity-30 transition-opacity duration-300" />
 
                           {/* Bottom corner badge */}
                           <div className="absolute bottom-5 left-5 sm:bottom-6 sm:left-6 flex items-center gap-3">
-                            <div className="px-3.5 py-1.5 rounded-full bg-[#08080a]/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/90">
+                            <div className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/10 text-[11px] font-mono text-white/90">
                               Client : {project.client}
                             </div>
                           </div>
@@ -248,15 +252,15 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         </div>
 
         {/* End of Portfolio Editorial CTA */}
-        <div className="mt-32 p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0f1015] to-[#14151d] border border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mt-32 p-8 sm:p-12 rounded-3xl bg-neutral-100 dark:bg-gradient-to-br dark:from-[#0f1015] dark:to-[#14151d] border border-black/[0.08] dark:border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-8 transition-colors">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
               VOTRE PROJET ICI
             </span>
-            <h4 className="text-2xl sm:text-3xl font-display font-bold text-white">
+            <h4 className="text-2xl sm:text-3xl font-display font-bold text-[#0a0b0e] dark:text-white">
               Vous avez un produit digital ambitieux à lancer ?
             </h4>
-            <p className="text-sm text-[#8e92a4] mt-2 max-w-lg">
+            <p className="text-sm text-neutral-600 dark:text-[#8e92a4] mt-2 max-w-lg">
               Nous construisons des architectures pérennes et des expériences dont vos utilisateurs
               se souviendront.
             </p>

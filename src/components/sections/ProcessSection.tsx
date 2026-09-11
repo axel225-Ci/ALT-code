@@ -11,25 +11,25 @@ export const ProcessSection: React.FC = () => {
   return (
     <section
       id="process"
-      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#08080a] border-t border-white/[0.08]"
+      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
                 04 / MÉTHODOLOGIE &amp; CADENCE
               </span>
             </div>
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white">
+            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
               HOW WE <span className="text-[#0066ff]">WORK.</span>
             </h2>
           </div>
 
           <div className="max-w-md">
-            <p className="text-[#8e92a4] text-sm sm:text-base leading-relaxed">
+            <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
               Un processus itératif éprouvé qui élimine l’incertitude, garantit une vitesse
               d’exécution élevée et maintient une transparence totale à chaque jalon.
             </p>
@@ -49,27 +49,27 @@ export const ProcessSection: React.FC = () => {
                   onClick={() => setActiveStepIndex(idx)}
                   className={`p-4 rounded-2xl text-left transition-all duration-300 border ${
                     isCurrent
-                      ? 'bg-[#101116] border-[#0066ff] shadow-lg shadow-[#0066ff]/20'
-                      : 'bg-white/[0.02] border-white/[0.06] hover:bg-white/[0.05] hover:border-white/10'
+                      ? 'bg-white dark:bg-[#101116] border-[#0066ff] shadow-lg shadow-[#0066ff]/15'
+                      : 'bg-black/[0.02] dark:bg-white/[0.02] border-black/[0.06] dark:border-white/[0.06] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] hover:border-black/10 dark:hover:border-white/10'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span
                       className={`text-xs font-mono font-bold ${
-                        isCurrent ? 'text-[#0066ff]' : isPast ? 'text-emerald-400' : 'text-white/30'
+                        isCurrent ? 'text-[#0066ff]' : isPast ? 'text-emerald-500 dark:text-emerald-400' : 'text-neutral-400 dark:text-white/30'
                       }`}
                     >
                       {step.number}
                     </span>
                     {isPast ? (
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
                     ) : (
-                      <span className="text-[10px] font-mono text-white/30">{step.duration}</span>
+                      <span className="text-[10px] font-mono text-neutral-400 dark:text-white/30">{step.duration}</span>
                     )}
                   </div>
                   <div
                     className={`text-sm sm:text-base font-display font-bold uppercase tracking-tight ${
-                      isCurrent ? 'text-white' : 'text-[#8e92a4]'
+                      isCurrent ? 'text-[#0a0b0e] dark:text-white' : 'text-neutral-500 dark:text-[#8e92a4]'
                     }`}
                   >
                     {step.title}
@@ -81,9 +81,9 @@ export const ProcessSection: React.FC = () => {
         </div>
 
         {/* Active Step Detailed Stage Visualizer */}
-        <div className="mt-8 p-8 sm:p-14 rounded-3xl bg-gradient-to-br from-[#0f1015] to-[#14151d] border border-white/[0.09] shadow-2xl relative overflow-hidden">
+        <div className="mt-8 p-8 sm:p-14 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-[#0f1015] dark:to-[#14151d] border border-black/[0.09] dark:border-white/[0.09] shadow-2xl relative overflow-hidden transition-colors">
           <div className="absolute top-0 right-0 p-8 sm:p-12 opacity-5 pointer-events-none select-none">
-            <span className="font-display font-extrabold text-[18vw] text-white leading-none">
+            <span className="font-display font-extrabold text-[18vw] text-black dark:text-white leading-none">
               {activeStep.number}
             </span>
           </div>
@@ -100,17 +100,17 @@ export const ProcessSection: React.FC = () => {
               {/* Left Details */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex items-center gap-3">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#0066ff]/20 text-[#0066ff] border border-[#0066ff]/30 font-semibold">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono bg-[#0066ff]/15 dark:bg-[#0066ff]/20 text-[#0066ff] border border-[#0066ff]/30 font-semibold">
                     PHASE {activeStep.number}
                   </span>
-                  <span className="flex items-center gap-1 text-xs font-mono text-[#8e92a4]">
+                  <span className="flex items-center gap-1 text-xs font-mono text-neutral-500 dark:text-[#8e92a4]">
                     <Clock className="w-3.5 h-3.5" />
                     {activeStep.duration}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-4xl sm:text-5xl font-display font-extrabold uppercase text-white tracking-tight">
+                  <h3 className="text-4xl sm:text-5xl font-display font-extrabold uppercase text-[#0a0b0e] dark:text-white tracking-tight">
                     {activeStep.title}
                   </h3>
                   <p className="text-base sm:text-lg text-[#0066ff] font-heading mt-1">
@@ -118,49 +118,49 @@ export const ProcessSection: React.FC = () => {
                   </p>
                 </div>
 
-                <p className="text-base text-[#8e92a4] leading-relaxed max-w-xl font-light">
+                <p className="text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed max-w-xl font-light">
                   {activeStep.description}
                 </p>
 
                 {/* Deliverables Checklist */}
                 <div className="pt-4 space-y-3">
-                  <h4 className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+                  <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
                     LIVRABLES FORMELS EN FIN DE PHASE :
                   </h4>
                   {activeStep.deliverables.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-3 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.05]"
+                      className="flex items-center gap-3 p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.05]"
                     >
-                      <div className="w-5 h-5 rounded-full bg-[#0066ff]/20 flex items-center justify-center shrink-0">
+                      <div className="w-5 h-5 rounded-full bg-[#0066ff]/15 dark:bg-[#0066ff]/20 flex items-center justify-center shrink-0">
                         <CheckCircle className="w-3.5 h-3.5 text-[#0066ff]" />
                       </div>
-                      <span className="text-sm text-white/90 font-medium">{item}</span>
+                      <span className="text-sm text-neutral-800 dark:text-white/90 font-medium">{item}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Right Step Visual Card / Interaction */}
-              <div className="lg:col-span-5 flex flex-col justify-between h-full bg-white/[0.02] p-8 rounded-2xl border border-white/[0.06]">
+              <div className="lg:col-span-5 flex flex-col justify-between h-full bg-black/[0.02] dark:bg-white/[0.02] p-8 rounded-2xl border border-black/[0.06] dark:border-white/[0.06]">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4] block mb-4">
+                  <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] block mb-4">
                     ENGAGEMENT ALT-CODE
                   </span>
-                  <div className="text-lg font-display text-white font-semibold leading-relaxed mb-4">
+                  <div className="text-lg font-display text-[#0a0b0e] dark:text-white font-semibold leading-relaxed mb-4">
                     Pas d’effet tunnel. Démos interactives hebdomadaires et accès continu au dépôt de code et aux maquettes.
                   </div>
-                  <p className="text-xs text-[#8e92a4] leading-relaxed">
+                  <p className="text-xs text-neutral-600 dark:text-[#8e92a4] leading-relaxed">
                     Vous interagissez directement avec les concepteurs et développeurs de votre
                     produit, sans filtre managérial.
                   </p>
                 </div>
 
-                <div className="pt-8 flex items-center justify-between border-t border-white/[0.06] mt-8">
+                <div className="pt-8 flex items-center justify-between border-t border-black/[0.06] dark:border-white/[0.06] mt-8">
                   <button
                     disabled={activeStepIndex === 0}
                     onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
-                    className="px-4 py-2 rounded-lg text-xs font-mono text-[#8e92a4] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="px-4 py-2 rounded-lg text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
                     ← Phase précédente
                   </button>

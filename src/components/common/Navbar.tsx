@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { AltCodeLogo } from './AltCodeLogo';
 import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   onOpenProjectModal: () => void;
@@ -41,9 +42,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'py-3.5 bg-[#08080a]/80 backdrop-blur-xl border-b border-white/[0.07] shadow-2xl shadow-black/60'
+            ? 'py-3.5 bg-[#f6f7f9]/85 dark:bg-[#08080a]/80 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.07] shadow-lg shadow-black/5 dark:shadow-black/60'
             : 'py-6 bg-transparent'
         }`}
       >
@@ -63,7 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md">
+          <nav className="hidden md:flex items-center gap-1.5 p-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.08] backdrop-blur-md">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -74,14 +75,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
                   id={`nav-link-${item.id}`}
                   className={`relative px-4 py-1.5 text-xs font-medium tracking-wider uppercase transition-all duration-300 rounded-full ${
                     isActive
-                      ? 'text-white font-semibold'
-                      : 'text-[#8e92a4] hover:text-white hover:bg-white/[0.04]'
+                      ? 'text-[#0a0b0e] dark:text-white font-semibold'
+                      : 'text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill-active"
-                      className="absolute inset-0 rounded-full bg-white/[0.1] border border-white/10"
+                      className="absolute inset-0 rounded-full bg-black/[0.06] dark:bg-white/[0.1] border border-black/10 dark:border-white/10"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -91,8 +92,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
             })}
           </nav>
 
-          {/* Right Action / CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          {/* Right Action / CTA & Discreet Theme Toggle */}
+          <div className="hidden md:flex items-center gap-3">
+            <ThemeToggle compact={true} />
+
             <button
               onClick={onOpenProjectModal}
               id="nav-cta-start-project"
@@ -104,14 +107,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            id="mobile-menu-toggle"
-            className="md:hidden p-2 rounded-xl bg-white/[0.06] border border-white/10 text-white focus:outline-none"
-            aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              id="mobile-menu-toggle"
+              className="p-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/10 dark:border-white/10 text-neutral-800 dark:text-white focus:outline-none"
+              aria-label={mobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -123,19 +128,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
             animate={{ opacity: 1, clipPath: 'circle(150% at top right)' }}
             exit={{ opacity: 0, clipPath: 'circle(0% at top right)' }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 bg-[#08080a] flex flex-col justify-between p-6 sm:p-10 md:hidden"
+            className="fixed inset-0 z-50 bg-[#f6f7f9] dark:bg-[#08080a] flex flex-col justify-between p-6 sm:p-10 md:hidden text-[#0a0b0e] dark:text-[#f5f5f7]"
             id="mobile-fullscreen-menu"
           >
             {/* Top Bar inside mobile menu */}
-            <div className="flex items-center justify-between pb-6 border-b border-white/10">
+            <div className="flex items-center justify-between pb-6 border-b border-black/10 dark:border-white/10">
               <AltCodeLogo size={32} />
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-2.5 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
-                aria-label="Fermer"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-3">
+                <ThemeToggle compact={true} />
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2.5 rounded-full bg-black/[0.06] dark:bg-white/10 text-neutral-900 dark:text-white hover:bg-black/10 dark:hover:bg-white/20 transition-colors"
+                  aria-label="Fermer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             {/* Nav links with dramatic staggering */}
@@ -148,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 + idx * 0.08, duration: 0.4 }}
-                  className="text-4xl sm:text-5xl font-display font-bold uppercase tracking-tight text-white/80 hover:text-white hover:translate-x-3 transition-all flex items-baseline gap-4"
+                  className="text-4xl sm:text-5xl font-display font-bold uppercase tracking-tight text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white hover:translate-x-3 transition-all flex items-baseline gap-4"
                 >
                   <span className="text-xs font-mono text-[#0066ff]">0{idx + 1}</span>
                   <span>{item.label}</span>
@@ -157,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
             </div>
 
             {/* Mobile Footer & Quick CTA */}
-            <div className="pt-6 border-t border-white/10 space-y-4">
+            <div className="pt-6 border-t border-black/10 dark:border-white/10 space-y-4">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
@@ -169,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
                 <span>Start a project →</span>
               </button>
 
-              <div className="flex items-center justify-between text-xs text-[#8e92a4] pt-2">
+              <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-[#8e92a4] pt-2">
                 <span>ALT-code Studio</span>
                 <span className="text-[#0066ff]">Paris • Abidjan</span>
               </div>

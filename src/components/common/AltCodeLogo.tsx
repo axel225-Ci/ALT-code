@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTheme } from '../../context/ThemeContext';
 
 interface AltCodeLogoProps {
   className?: string;
@@ -15,9 +16,17 @@ export const AltCodeMark: React.FC<{
   showGlow?: boolean;
   theme?: 'dark' | 'light';
   animated?: boolean;
-}> = ({ size = 36, className = '', showGlow = false, theme = 'dark', animated = false }) => {
-  const whiteColor = theme === 'dark' ? '#FFFFFF' : '#08080A';
-  const blueColor = '#0066FF';
+}> = ({ size = 36, className = '', showGlow = false, theme: explicitTheme, animated = false }) => {
+  let activeTheme: 'dark' | 'light' = 'dark';
+  try {
+    const { resolvedTheme } = useTheme();
+    activeTheme = explicitTheme || resolvedTheme;
+  } catch {
+    activeTheme = explicitTheme || (typeof document !== 'undefined' && document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  }
+
+  const whiteColor = activeTheme === 'dark' ? '#FFFFFF' : '#08080A';
+  const blueColor = activeTheme === 'dark' ? '#0066FF' : '#005CE6';
 
   return (
     <div
@@ -82,16 +91,24 @@ export const AltCodeLogo: React.FC<AltCodeLogoProps> = ({
   size = 38,
   variant = 'full',
   showGlow = false,
-  theme = 'dark',
+  theme: explicitTheme,
   animated = true,
 }) => {
+  let activeTheme: 'dark' | 'light' = 'dark';
+  try {
+    const { resolvedTheme } = useTheme();
+    activeTheme = explicitTheme || resolvedTheme;
+  } catch {
+    activeTheme = explicitTheme || (typeof document !== 'undefined' && document.documentElement.classList.contains('light') ? 'light' : 'dark');
+  }
+
   if (variant === 'mark') {
     return (
       <AltCodeMark
         size={size}
         className={className}
         showGlow={showGlow}
-        theme={theme}
+        theme={activeTheme}
         animated={animated}
       />
     );
@@ -105,13 +122,13 @@ export const AltCodeLogo: React.FC<AltCodeLogoProps> = ({
       <AltCodeMark
         size={size}
         showGlow={showGlow}
-        theme={theme}
+        theme={activeTheme}
         animated={animated}
       />
       <div className="flex items-baseline tracking-tighter">
         <span
           className={`font-display font-bold text-xl md:text-2xl uppercase tracking-wider ${
-            theme === 'dark' ? 'text-white' : 'text-[#08080a]'
+            activeTheme === 'dark' ? 'text-white' : 'text-[#08080a]'
           } group-hover:text-[#0066ff] transition-colors duration-200`}
         >
           ALT
@@ -121,7 +138,7 @@ export const AltCodeLogo: React.FC<AltCodeLogoProps> = ({
         </span>
         <span
           className={`font-sans font-medium text-xl md:text-2xl lowercase tracking-tight ${
-            theme === 'dark' ? 'text-[#e2e4ea]' : 'text-[#1c1d22]'
+            activeTheme === 'dark' ? 'text-[#e2e4ea]' : 'text-[#1c1d22]'
           }`}
         >
           code

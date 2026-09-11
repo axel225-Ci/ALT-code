@@ -46,24 +46,24 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#08080a] border-t border-white/[0.08]"
+      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Massive Editorial Climax Header */}
-        <div className="pb-16 border-b border-white/[0.08]">
+        <div className="pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div className="flex items-center gap-3 mb-6">
             <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-            <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
               06 / INITIATION DE PROJET
             </span>
           </div>
 
-          <h2 className="text-5xl sm:text-7xl lg:text-9xl font-display font-extrabold uppercase tracking-tighter text-white leading-[0.9]">
+          <h2 className="text-5xl sm:text-7xl lg:text-9xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white leading-[0.9]">
             HAVE AN IDEA? <br />
             <span className="text-[#0066ff]">LET'S BUILD IT.</span>
           </h2>
 
-          <p className="text-base sm:text-xl text-[#8e92a4] font-light max-w-2xl mt-8 leading-relaxed">
+          <p className="text-base sm:text-xl text-neutral-600 dark:text-[#8e92a4] font-light max-w-2xl mt-8 leading-relaxed">
             Parlez-nous de votre vision, de vos ambitions ou de vos blocages techniques. Nous
             répondons sous 24h ouvrées avec une première analyse d’approche.
           </p>
@@ -74,16 +74,16 @@ export const ContactSection: React.FC = () => {
           {/* Direct Coordinates & Channels (Left) */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-6">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4] block">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] block">
                 CANAUX DIRECTS
               </span>
 
               {/* Email Copy Card */}
               <div
                 onClick={copyEmail}
-                className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08] hover:border-[#0066ff]/50 cursor-pointer transition-all group"
+                className="p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#0066ff]/50 cursor-pointer transition-all group shadow-sm dark:shadow-none"
               >
-                <div className="flex items-center justify-between text-xs font-mono text-[#8e92a4] mb-2">
+                <div className="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-2">
                   <span className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-[#0066ff]" />
                     <span>EMAIL DU STUDIO</span>
@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
                     {copiedEmail ? 'Copié !' : 'Copier'}
                   </span>
                 </div>
-                <div className="text-lg sm:text-xl font-display font-bold text-white group-hover:text-[#0066ff] transition-colors">
+                <div className="text-lg sm:text-xl font-display font-bold text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] transition-colors">
                   contact@alt-code.studio
                 </div>
               </div>
@@ -103,37 +103,37 @@ export const ContactSection: React.FC = () => {
                 href="https://wa.me/33600000000?text=Bonjour%20ALT-code%2C%20je%20souhaite%20discuter%20d%27un%20projet%20digital."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-6 rounded-2xl bg-[#101116] border border-white/[0.08] hover:border-emerald-500/50 transition-all block group"
+                className="p-6 rounded-2xl bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] hover:border-emerald-500/50 transition-all block group shadow-sm dark:shadow-none"
               >
-                <div className="flex items-center justify-between text-xs font-mono text-emerald-400 mb-2">
+                <div className="flex items-center justify-between text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-2">
                   <span className="flex items-center gap-2">
                     <MessageSquare className="w-4 h-4" />
                     <span>WHATSAPP DIRECT</span>
                   </span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>
-                <div className="text-base sm:text-lg font-display font-bold text-white">
+                <div className="text-base sm:text-lg font-display font-bold text-[#0a0b0e] dark:text-white">
                   Échanger sur WhatsApp avec un Partner
                 </div>
-                <div className="text-xs text-[#8e92a4] mt-1 font-mono">
+                <div className="text-xs text-neutral-500 dark:text-[#8e92a4] mt-1 font-mono">
                   Réponse rapide en direct • Paris &amp; Abidjan
                 </div>
               </a>
 
               {/* Locations */}
-              <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.08]">
-                <div className="flex items-center gap-2 text-xs font-mono text-[#8e92a4] mb-3">
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] shadow-sm dark:shadow-none">
+                <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-3">
                   <MapPin className="w-4 h-4 text-[#0066ff]" />
                   <span>PRESENCE DU STUDIO</span>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <div className="text-white font-display font-bold text-sm">Paris, France</div>
-                    <div className="text-xs text-[#8e92a4] font-mono mt-0.5">Europe HQ</div>
+                    <div className="text-[#0a0b0e] dark:text-white font-display font-bold text-sm">Paris, France</div>
+                    <div className="text-xs text-neutral-500 dark:text-[#8e92a4] font-mono mt-0.5">Europe HQ</div>
                   </div>
                   <div>
-                    <div className="text-white font-display font-bold text-sm">Abidjan, CI</div>
-                    <div className="text-xs text-[#8e92a4] font-mono mt-0.5">West Africa Hub</div>
+                    <div className="text-[#0a0b0e] dark:text-white font-display font-bold text-sm">Abidjan, CI</div>
+                    <div className="text-xs text-neutral-500 dark:text-[#8e92a4] font-mono mt-0.5">West Africa Hub</div>
                   </div>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Streamlined Brief Form (Right) */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-12 rounded-3xl bg-[#0f1015] border border-white/[0.08] shadow-2xl relative">
+            <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0f1015] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl relative transition-colors">
               <AnimatePresence mode="wait">
                 {isSubmitted ? (
                   <motion.div
@@ -154,17 +154,17 @@ export const ContactSection: React.FC = () => {
                     <div className="w-16 h-16 rounded-full bg-[#0066ff]/20 border border-[#0066ff] mx-auto flex items-center justify-center text-[#0066ff]">
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <h3 className="text-3xl font-display font-bold text-white uppercase">
+                    <h3 className="text-3xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase">
                       Brief reçu avec succès
                     </h3>
-                    <p className="text-[#8e92a4] text-sm max-w-md mx-auto leading-relaxed">
-                      Merci <strong className="text-white">{formData.name}</strong>. Un lead partner
+                    <p className="text-neutral-600 dark:text-[#8e92a4] text-sm max-w-md mx-auto leading-relaxed">
+                      Merci <strong className="text-[#0a0b0e] dark:text-white">{formData.name}</strong>. Un lead partner
                       d’ALT-code analyse votre demande et vous recontacte à l’adresse{' '}
-                      <strong className="text-white">{formData.email}</strong> d’ici 24 heures.
+                      <strong className="text-[#0a0b0e] dark:text-white">{formData.email}</strong> d’ici 24 heures.
                     </p>
                     <button
                       onClick={() => setIsSubmitted(false)}
-                      className="px-6 py-2.5 rounded-full text-xs font-mono text-[#8e92a4] hover:text-white bg-white/[0.05] border border-white/10"
+                      className="px-6 py-2.5 rounded-full text-xs font-mono text-neutral-600 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white bg-black/[0.05] dark:bg-white/[0.05] border border-black/10 dark:border-white/10"
                     >
                       Envoyer un autre message
                     </button>
@@ -173,7 +173,7 @@ export const ContactSection: React.FC = () => {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Project Type Selector */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-3">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
                         TYPE DE PROJET :
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -185,7 +185,7 @@ export const ContactSection: React.FC = () => {
                             className={`px-3.5 py-2 rounded-xl text-xs transition-all ${
                               formData.projectType === type
                                 ? 'bg-[#0066ff] text-white font-semibold shadow-md shadow-[#0066ff]/30'
-                                : 'bg-white/[0.03] text-[#8e92a4] hover:bg-white/[0.07] hover:text-white border border-white/[0.06]'
+                                : 'bg-black/[0.03] text-neutral-600 hover:bg-black/[0.06] hover:text-[#0a0b0e] border border-black/[0.06] dark:bg-white/[0.03] dark:text-[#8e92a4] dark:hover:bg-white/[0.07] dark:hover:text-white dark:border-white/[0.06]'
                             }`}
                           >
                             {type}
@@ -197,7 +197,7 @@ export const ContactSection: React.FC = () => {
                     {/* Name & Email Inputs */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                        <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
                           VOTRE NOM *
                         </label>
                         <input
@@ -206,12 +206,12 @@ export const ContactSection: React.FC = () => {
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           placeholder="Alexandre Vance"
-                          className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
+                          className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                        <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
                           EMAIL PROFESSIONNEL *
                         </label>
                         <input
@@ -220,14 +220,14 @@ export const ContactSection: React.FC = () => {
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="alex@company.com"
-                          className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
+                          className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
                         />
                       </div>
                     </div>
 
                     {/* Company */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
                         ENTREPRISE / ORGANISATION
                       </label>
                       <input
@@ -235,13 +235,13 @@ export const ContactSection: React.FC = () => {
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         placeholder="Vance Capital / Studio Alpha"
-                        className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm"
+                        className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm"
                       />
                     </div>
 
                     {/* Budget Range Selection */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-3">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
                         ENVELOPPE BUDGÉTAIRE ESTIMÉE :
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -252,8 +252,8 @@ export const ContactSection: React.FC = () => {
                             onClick={() => setFormData({ ...formData, budget: range })}
                             className={`py-2 px-3 rounded-xl text-xs font-mono text-center transition-all ${
                               formData.budget === range
-                                ? 'bg-white text-black font-bold'
-                                : 'bg-white/[0.03] text-[#8e92a4] hover:bg-white/[0.06] border border-white/[0.06]'
+                                ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-bold shadow-sm'
+                                : 'bg-black/[0.03] text-neutral-600 hover:bg-black/[0.06] border border-black/[0.06] dark:bg-white/[0.03] dark:text-[#8e92a4] dark:hover:bg-white/[0.06] dark:border-white/[0.06]'
                             }`}
                           >
                             {range}
@@ -264,7 +264,7 @@ export const ContactSection: React.FC = () => {
 
                     {/* Project Message */}
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-2">
+                      <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
                         DÉTAILS DU PROJET OU ENJEUX *
                       </label>
                       <textarea
@@ -273,7 +273,7 @@ export const ContactSection: React.FC = () => {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Décrivez votre vision, vos objectifs clés, les utilisateurs cibles et vos échéances idéales..."
-                        className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-white placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm resize-none"
+                        className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm resize-none"
                       />
                     </div>
 

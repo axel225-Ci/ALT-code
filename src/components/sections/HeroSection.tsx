@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Play, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { AltCodeMark } from '../common/AltCodeLogo';
+import { useMagnetic } from '../../animations/cursor/useMagnetic';
+import { useTheme } from '../../context/ThemeContext';
 
 interface HeroSectionProps {
   onExploreWork: () => void;
@@ -14,9 +16,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenProjectModal,
   onOpenCaseStudy,
 }) => {
+  const { resolvedTheme } = useTheme();
   const [mousePos, setMousePos] = useState({ x: 0.5, y: 0.5 });
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const magneticBtnRef = useMagnetic<HTMLButtonElement>({ strength: 0.28 });
 
   // Mouse tracking for dynamic light and node constellation
   useEffect(() => {
@@ -96,6 +100,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       ctx.clearRect(0, 0, width, height);
 
       // Connect nodes within proximity
+      const isDark = document.documentElement.classList.contains('dark');
+
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = nodes[i].x - nodes[j].x;
@@ -110,7 +116,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             ctx.strokeStyle =
               nodes[i].isBlue || nodes[j].isBlue
                 ? `rgba(0, 102, 255, ${alpha * 1.5})`
-                : `rgba(255, 255, 255, ${alpha * 0.7})`;
+                : isDark
+                ? `rgba(255, 255, 255, ${alpha * 0.7})`
+                : `rgba(10, 11, 14, ${alpha * 0.7})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -139,11 +147,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         if (node.isBlue) {
-          ctx.fillStyle = '#0066FF';
+          ctx.fillStyle = isDark ? '#0066FF' : '#005CE6';
           ctx.shadowColor = '#0066FF';
-          ctx.shadowBlur = 12;
+          ctx.shadowBlur = isDark ? 12 : 6;
         } else {
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+          ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.75)' : 'rgba(10, 11, 14, 0.75)';
           ctx.shadowBlur = 0;
         }
         ctx.fill();
@@ -165,7 +173,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       ref={containerRef}
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-32 pb-14 px-5 sm:px-8 overflow-hidden bg-[#08080a]"
+      className="relative min-h-screen flex flex-col justify-between pt-32 pb-14 px-5 sm:px-8 overflow-hidden bg-[#f6f7f9] dark:bg-[#08080a] text-[#0a0b0e] dark:text-[#f5f5f7] transition-colors duration-300"
     >
       {/* Background Interactive Lighting Follower */}
       <div
@@ -173,17 +181,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         style={{
           background: `radial-gradient(900px circle at ${mousePos.x * 100}% ${
             mousePos.y * 100
-          }%, rgba(0, 102, 255, 0.16), transparent 70%)`,
+          }%, rgba(0, 102, 255, 0.14), transparent 70%)`,
         }}
       />
 
       {/* Subtle Noise Texture & Grid Line */}
-      <div className="absolute inset-0 bg-grain opacity-60 pointer-events-none" />
+      <div className="absolute inset-0 bg-grain opacity-50 dark:opacity-60 pointer-events-none" />
 
       {/* Interactive Constellation Canvas */}
       <canvas
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none opacity-50 z-0"
+        className="absolute inset-0 w-full h-full pointer-events-none opacity-60 z-0"
       />
 
       {/* Top Editorial Label Bar */}
@@ -195,8 +203,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="flex items-center gap-3"
         >
           <span className="inline-block w-2 h-2 rounded-full bg-[#0066ff] animate-ping" />
-          <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
-            Studio de création digitale & Creative Technology
+          <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
+            Studio de création digitale &amp; Creative Technology
           </span>
         </motion.div>
 
@@ -204,11 +212,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="hidden md:flex items-center gap-4 text-xs font-mono text-[#8e92a4]"
+          className="hidden md:flex items-center gap-4 text-xs font-mono text-neutral-500 dark:text-[#8e92a4]"
         >
-          <span className="text-white/40">DISPONIBILITÉ :</span>
-          <span className="text-emerald-400 font-medium">Q2 / Q3 2026</span>
-          <span className="text-white/20">•</span>
+          <span className="text-black/40 dark:text-white/40">DISPONIBILITÉ :</span>
+          <span className="text-emerald-600 dark:text-emerald-400 font-medium">Q2 / Q3 2026</span>
+          <span className="text-black/20 dark:text-white/20">•</span>
           <span>PARIS / ABIDJAN</span>
         </motion.div>
       </div>
@@ -222,10 +230,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-white flex flex-wrap items-baseline gap-x-4 sm:gap-x-8"
+              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e] dark:text-white flex flex-wrap items-baseline gap-x-4 sm:gap-x-8"
             >
               <span>WE ARCHITECT</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/80 to-white/40">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0a0b0e] via-[#0a0b0e]/80 to-[#0a0b0e]/40 dark:from-white dark:via-white/80 dark:to-white/40">
                 &amp; BUILD
               </span>
             </motion.h1>
@@ -237,13 +245,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-white flex items-center gap-3 sm:gap-6 flex-wrap"
+              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e] dark:text-white flex items-center gap-3 sm:gap-6 flex-wrap"
             >
-              <div className="inline-flex items-center justify-center p-2 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md hover:border-[#0066ff]/50 transition-colors">
+              <div className="inline-flex items-center justify-center p-2 sm:p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 backdrop-blur-md hover:border-[#0066ff]/50 transition-colors">
                 <AltCodeMark size={56} showGlow animated />
               </div>
               <span className="text-[#0066ff]">DIGITAL</span>
-              <span className="italic font-light text-white/90">PRODUCTS</span>
+              <span className="italic font-light text-neutral-800 dark:text-white/90">PRODUCTS</span>
             </motion.div>
           </div>
 
@@ -253,7 +261,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-white/95"
+              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e]/95 dark:text-white/95"
             >
               THAT MATTER.
             </motion.h2>
@@ -268,11 +276,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.7, delay: 0.35 }}
             className="lg:col-span-6"
           >
-            <p className="text-base sm:text-lg text-[#8e92a4] font-normal leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-neutral-600 dark:text-[#8e92a4] font-normal leading-relaxed max-w-xl">
               ALT-code est un studio digital de pointe qui fusionne{' '}
-              <strong className="text-white font-medium">direction artistique exigeante</strong>,{' '}
-              <strong className="text-white font-medium">ergonomie chirurgicale</strong> et{' '}
-              <strong className="text-white font-medium">ingénierie logicielle robuste</strong>{' '}
+              <strong className="text-black dark:text-white font-medium">direction artistique exigeante</strong>,{' '}
+              <strong className="text-black dark:text-white font-medium">ergonomie chirurgicale</strong> et{' '}
+              <strong className="text-black dark:text-white font-medium">ingénierie logicielle robuste</strong>{' '}
               pour concevoir des plateformes web, applications mobiles et produits numériques qui
               laissent une empreinte durable.
             </p>
@@ -286,6 +294,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           >
             {/* Primary Action Button */}
             <button
+              ref={magneticBtnRef}
               onClick={onOpenProjectModal}
               id="hero-start-project-btn"
               className="group inline-flex items-center gap-3 px-7 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all duration-300 shadow-xl shadow-[#0066ff]/30 hover:shadow-[#0066ff]/50 hover:-translate-y-0.5 active:translate-y-0"
@@ -299,7 +308,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               onClick={onExploreWork}
               id="hero-explore-work-btn"
-              className="group inline-flex items-center gap-3 px-6 py-4 rounded-full text-sm font-medium tracking-wider uppercase text-white/80 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-6 py-4 rounded-full text-sm font-medium tracking-wider uppercase text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white bg-black/[0.04] dark:bg-white/[0.04] hover:bg-black/[0.08] dark:hover:bg-white/[0.08] border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all duration-300"
             >
               <span>Explore Work</span>
               <ArrowDown className="w-4 h-4 text-[#0066ff] transition-transform duration-300 group-hover:translate-y-1" />
@@ -309,18 +318,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Bottom Editorial Dock / Interactive Featured Peek */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-6 text-xs text-[#8e92a4]">
+      <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-6 text-xs text-neutral-500 dark:text-[#8e92a4]">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-white">05+</span>
+            <span className="font-mono text-black dark:text-white font-medium">05+</span>
             <span>Produits majeurs</span>
           </div>
           <div className="hidden sm:flex items-center gap-2">
-            <span className="font-mono text-white">99.9%</span>
+            <span className="font-mono text-black dark:text-white font-medium">99.9%</span>
             <span>Uptime &amp; SLA</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-white">60 FPS</span>
+            <span className="font-mono text-black dark:text-white font-medium">60 FPS</span>
             <span>Expérience fluide</span>
           </div>
         </div>
@@ -328,14 +337,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Featured Case Quick Peek */}
         <div
           onClick={() => onOpenCaseStudy('aged')}
-          className="group flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-[#0066ff]/50 cursor-pointer transition-all duration-300"
+          className="group flex items-center gap-3 px-4 py-2 rounded-full bg-black/[0.03] dark:bg-white/[0.03] hover:bg-black/[0.06] dark:hover:bg-white/[0.07] border border-black/10 dark:border-white/10 hover:border-[#0066ff]/50 cursor-pointer transition-all duration-300"
           data-cursor="project"
           data-cursor-label="PREVIEW"
           id="hero-featured-pill"
         >
           <div className="w-2 h-2 rounded-full bg-[#0066ff] group-hover:scale-125 transition-transform" />
-          <span className="text-xs font-mono text-[#8e92a4] group-hover:text-white transition-colors">
-            Featured Case : <strong className="text-white font-semibold">AGED Platform</strong>
+          <span className="text-xs font-mono text-neutral-600 dark:text-[#8e92a4] group-hover:text-black dark:group-hover:text-white transition-colors">
+            Featured Case : <strong className="text-black dark:text-white font-semibold">AGED Platform</strong>
           </span>
           <Play className="w-3 h-3 text-[#0066ff] fill-[#0066ff] ml-1 transition-transform group-hover:translate-x-0.5" />
         </div>

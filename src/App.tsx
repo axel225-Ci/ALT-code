@@ -13,8 +13,12 @@ import { ProcessSection } from './components/sections/ProcessSection';
 import { TechStackSection } from './components/sections/TechStackSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectInquiryModal } from './components/sections/ProjectInquiryModal';
+import { useLenisScroll } from './animations/scroll/useLenisScroll';
 
 export default function App() {
+  // Initialize creative agency smooth scroll with GSAP ScrollTrigger synchronization
+  useLenisScroll();
+
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
@@ -76,7 +80,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08080a] text-[#f5f5f7] selection:bg-[#0066ff] selection:text-white relative">
+    <div className="min-h-screen bg-[#f6f7f9] dark:bg-[#08080a] text-[#0a0b0e] dark:text-[#f5f5f7] selection:bg-[#0066ff] selection:text-white relative transition-colors duration-300">
       {/* Precision Custom Cursor */}
       <CustomCursor />
 

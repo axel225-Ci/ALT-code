@@ -32,25 +32,25 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
   return (
     <section
       id="services"
-      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#08080a] border-t border-white/[0.08]"
+      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div>
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-              <span className="text-xs font-mono uppercase tracking-widest text-[#8e92a4]">
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
                 02 / EXPERTISE TECHNIQUE &amp; CRÉATIVE
               </span>
             </div>
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white">
+            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
               WHAT WE <span className="text-[#0066ff]">BUILD.</span>
             </h2>
           </div>
 
           <div className="max-w-md">
-            <p className="text-[#8e92a4] text-sm sm:text-base leading-relaxed">
+            <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
               Nous intervenons à l’intersection précise du design de marque, de l’expérience produit
               et de l’ingénierie logicielle avancée.
             </p>
@@ -71,22 +71,22 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
                   onMouseEnter={() => setActiveServiceId(service.id)}
                   className={`p-6 sm:p-7 rounded-2xl cursor-pointer transition-all duration-300 border ${
                     isSelected
-                      ? 'bg-[#101116] border-white/20 shadow-xl shadow-black/40'
-                      : 'bg-white/[0.02] border-white/[0.05] hover:bg-white/[0.04] hover:border-white/10'
+                      ? 'bg-white dark:bg-[#101116] border-black/15 dark:border-white/20 shadow-xl shadow-black/5 dark:shadow-black/40'
+                      : 'bg-black/[0.02] dark:bg-white/[0.02] border-black/[0.05] dark:border-white/[0.05] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:border-black/10 dark:hover:border-white/10'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <span
                         className={`text-xs font-mono font-bold tracking-widest ${
-                          isSelected ? 'text-[#0066ff]' : 'text-white/30'
+                          isSelected ? 'text-[#0066ff]' : 'text-neutral-400 dark:text-white/30'
                         }`}
                       >
                         {service.number}
                       </span>
                       <h3
                         className={`text-2xl sm:text-3xl font-display font-bold uppercase tracking-tight transition-colors ${
-                          isSelected ? 'text-white' : 'text-white/70'
+                          isSelected ? 'text-[#0a0b0e] dark:text-white' : 'text-neutral-700 dark:text-white/70'
                         }`}
                       >
                         {service.title}
@@ -97,14 +97,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
                       className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
                         isSelected
                           ? 'bg-[#0066ff] text-white'
-                          : 'bg-white/[0.04] text-white/40'
+                          : 'bg-black/[0.04] text-neutral-500 dark:bg-white/[0.04] dark:text-white/40'
                       }`}
                     >
                       {getServiceIcon(service.id)}
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#8e92a4] mt-3 pl-8 leading-relaxed line-clamp-2">
+                  <p className="text-sm text-neutral-600 dark:text-[#8e92a4] mt-3 pl-8 leading-relaxed line-clamp-2">
                     {service.shortSummary}
                   </p>
                 </div>
@@ -114,7 +114,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
 
           {/* Active Service Detailed Display (Right Column) */}
           <div className="lg:col-span-6">
-            <div className="sticky top-28 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#101116] to-[#14151d] border border-white/10 shadow-2xl relative overflow-hidden">
+            <div className="sticky top-28 p-8 sm:p-10 rounded-3xl bg-white dark:bg-gradient-to-br dark:from-[#101116] dark:to-[#14151d] border border-black/[0.08] dark:border-white/10 shadow-2xl relative overflow-hidden transition-colors">
               <div
                 className="absolute -right-16 -top-16 w-64 h-64 rounded-full blur-3xl opacity-20 pointer-events-none"
                 style={{ backgroundColor: activeService.accentColor }}
@@ -129,40 +129,40 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
                   transition={{ duration: 0.35 }}
                   className="space-y-8"
                 >
-                  <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
+                  <div className="flex items-center justify-between pb-6 border-b border-black/[0.08] dark:border-white/[0.08]">
                     <div className="flex items-center gap-3">
                       <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium">
                         SERVICE SPEC // {activeService.number}
                       </span>
                     </div>
                     {activeService.stats && (
-                      <span className="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.06] text-white/90 border border-white/10">
+                      <span className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.04] text-neutral-800 border border-black/10 dark:bg-white/[0.06] dark:text-white/90 dark:border-white/10">
                         {activeService.stats}
                       </span>
                     )}
                   </div>
 
                   <div>
-                    <h4 className="text-3xl sm:text-4xl font-display font-extrabold text-white uppercase tracking-tight mb-4">
+                    <h4 className="text-3xl sm:text-4xl font-display font-extrabold text-[#0a0b0e] dark:text-white uppercase tracking-tight mb-4">
                       {activeService.title}
                     </h4>
-                    <p className="text-base text-[#8e92a4] leading-relaxed">
+                    <p className="text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed">
                       {activeService.description}
                     </p>
                   </div>
 
                   {/* Deliverables List */}
                   <div>
-                    <h5 className="text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-4">
+                    <h5 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-4">
                       LIVRABLES CLÉS :
                     </h5>
                     <ul className="space-y-3">
                       {activeService.deliverables.map((item, idx) => (
                         <li
                           key={idx}
-                          className="flex items-center gap-3 text-sm text-white/90"
+                          className="flex items-center gap-3 text-sm text-neutral-800 dark:text-white/90"
                         >
-                          <div className="w-5 h-5 rounded-full bg-[#0066ff]/20 flex items-center justify-center shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-[#0066ff]/15 dark:bg-[#0066ff]/20 flex items-center justify-center shrink-0">
                             <Check className="w-3 h-3 text-[#0066ff]" />
                           </div>
                           <span>{item}</span>
@@ -173,14 +173,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
 
                   {/* Tech stack badges */}
                   <div>
-                    <h5 className="text-xs font-mono uppercase tracking-widest text-[#8e92a4] mb-3">
+                    <h5 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
                       TECHNOLOGIES PRINCIPALES :
                     </h5>
                     <div className="flex flex-wrap gap-2">
                       {activeService.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.04] text-white/80 border border-white/[0.08]"
+                          className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 border border-black/[0.06] dark:bg-white/[0.04] dark:text-white/80 dark:border-white/[0.08]"
                         >
                           {tech}
                         </span>
