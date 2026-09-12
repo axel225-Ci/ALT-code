@@ -85,9 +85,9 @@ export const getTechnologies = (lang: Language = 'fr'): TechItem[] => {
       category: 'mobile',
       level: isEn ? 'Expert' : 'Expert',
       description: isEn
-        ? 'Blazing AOT compiler optimized for mobile and desktop execution.'
-        : 'Compilateur AOT ultra-rapide pour mobile et desktop.',
-      highlight: false,
+        ? 'Blazing AOT compiler optimized for mobile and reactive systems execution.'
+        : 'Compilateur AOT ultra-rapide pour mobile et systèmes réactifs.',
+      highlight: true,
     },
 
     // Backend & APIs

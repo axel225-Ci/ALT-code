@@ -57,8 +57,8 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
   const filteredProjects = projects.filter((p) => currentFilter.match(p.category));
 
   return (
-    <section id="work" className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300">
-      <div className="max-w-7xl mx-auto">
+    <section id="work" className="relative py-28 sm:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300">
+      <div className="container-fluid">
         {/* Section Header with Massive Editorial Hierarchy */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div>
@@ -70,7 +70,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             </div>
             <SplitTextReveal
               as="h2"
-              className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white"
+              className="text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white"
             >
               {isFrench ? 'PROJETS CHOISIS.' : 'SELECTED WORK.'}
             </SplitTextReveal>
@@ -104,12 +104,15 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           ))}
         </div>
 
-        {/* Editorial Project Compositions */}
-        <div className="space-y-32 sm:space-y-44 pt-12">
+        {/* Editorial Project Compositions with Varied Formats */}
+        <div className="space-y-28 sm:space-y-40 pt-10">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => {
               const formattedIndex = (index + 1).toString().padStart(2, '0');
               const isEven = index % 2 === 0;
+              const isFeaturedSpotlight = index === 0;
+              const isPanoramic = index === 3;
+              const primaryMetric = project.results?.[0];
 
               return (
                 <motion.article
@@ -122,129 +125,224 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   className="group relative"
                   id={`project-${project.id}`}
                 >
-                  {/* Composition Grid: Asymmetrical Layout */}
-                  <div
-                    className={`grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center ${
-                      isEven ? '' : 'lg:flex-row-reverse'
-                    }`}
-                  >
-                    {/* Left/Right Text Column */}
-                    <div
-                      className={`lg:col-span-5 ${
-                        isEven ? 'lg:order-1' : 'lg:order-2'
-                      } flex flex-col justify-between`}
-                    >
-                      {/* Project Index & Category */}
-                      <div className="flex items-baseline justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-4 mb-6">
-                        <span className="font-mono text-3xl sm:text-4xl font-bold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
-                          {formattedIndex}
-                        </span>
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium">
+                  {/* Varied Rhythms: Spotlight format for index 0, Asymmetrical for others */}
+                  {isFeaturedSpotlight ? (
+                    /* Format 1: Grand Flagship Showcase */
+                    <div className="flex flex-col space-y-8">
+                      {/* Top Header metadata */}
+                      <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
+                        <div className="flex items-center gap-4">
+                          <span className="font-mono text-3xl sm:text-5xl font-extrabold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
+                            {formattedIndex}
+                          </span>
+                          <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-[#0066ff]/10 text-[#0066ff] border border-[#0066ff]/30">
+                            {isFrench ? 'PROJET PHARE' : 'FLAGSHIP PROJECT'}
+                          </span>
+                          <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium hidden sm:inline">
                             {project.category}
                           </span>
-                          <span className="text-xs font-mono text-black/30 dark:text-white/30">•</span>
-                          <span className="text-xs font-mono text-neutral-500 dark:text-white/40">{project.year}</span>
+                        </div>
+
+                        <div className="flex items-center gap-4 text-xs font-mono text-neutral-500 dark:text-[#8e92a4]">
+                          <span>Client : {project.client}</span>
+                          <span>•</span>
+                          <span>{project.year}</span>
                         </div>
                       </div>
 
-                      {/* Project Title */}
-                      <h3
-                        onClick={() => onSelectProject(project)}
-                        className="text-4xl sm:text-6xl font-display font-extrabold uppercase tracking-tight text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] cursor-pointer transition-colors duration-300"
-                        data-cursor="project"
-                        data-cursor-label="VIEW CASE"
-                      >
-                        {project.title}
-                      </h3>
-
-                      <p className="font-heading text-sm text-neutral-500 dark:text-[#8e92a4] tracking-wide mt-2 mb-6">
-                        {project.subtitle}
-                      </p>
-
-                      <p className="text-sm sm:text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed mb-8">
-                        {project.shortDescription}
-                      </p>
-
-                      {/* Tech Pills */}
-                      <div className="flex flex-wrap gap-2 mb-8">
-                        {project.technologies.slice(0, 4).map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.03] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                        {project.technologies.length > 4 && (
-                          <span className="px-2 py-1 rounded-full text-xs font-mono text-neutral-400 dark:text-white/40">
-                            +{project.technologies.length - 4}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Case Study Trigger Link */}
-                      <div className="flex items-center gap-6 pt-2">
-                        <button
-                          onClick={() => onSelectProject(project)}
-                          className="group/btn inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#0a0b0e] dark:text-white hover:text-[#0066ff] transition-colors focus:outline-none"
-                          data-cursor="project"
-                          data-cursor-label="OPEN"
-                        >
-                          <span className="border-b border-black/30 dark:border-white/30 group-hover/btn:border-[#0066ff] pb-1 transition-colors">
-                            {isFrench ? 'Explorer la Case Study' : 'Explore Case Study'}
-                          </span>
-                          <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.06] group-hover/btn:bg-[#0066ff] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110">
-                            <ArrowUpRight className="w-4 h-4 text-[#0a0b0e] dark:text-white group-hover/btn:text-white transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                          </div>
-                        </button>
-
-                        {project.websiteUrl && (
-                          <a
-                            href={project.websiteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
-                            title={isFrench ? 'Visiter la plateforme en direct' : 'Visit live platform'}
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                            <span>Live</span>
-                          </a>
-                        )}
-
-                        {project.githubUrl && (
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
-                            title={isFrench ? 'Consulter le code source' : 'View source code'}
-                          >
-                            <Github className="w-3.5 h-3.5" />
-                            <span>Code</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Right/Left Large Editorial Visual Column */}
-                    <div
-                      className={`lg:col-span-7 ${
-                        isEven ? 'lg:order-2' : 'lg:order-1'
-                      }`}
-                    >
+                      {/* Giant Immersive Visual Card */}
                       <div
                         onClick={() => onSelectProject(project)}
-                        className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40 hover:shadow-black/20 dark:hover:shadow-black/80"
+                        className="relative rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40"
                         data-cursor="project"
-                        data-cursor-label="VIEW CASE"
+                        data-cursor-label="VIEW PROJECT"
                       >
-                        {/* Aspect Ratio Box with GSAP Scroll Parallax */}
-                        <div className="w-full overflow-hidden relative">
+                        <ProjectParallaxImage
+                          src={project.coverImage}
+                          alt={`Projet ${project.title}`}
+                          aspectRatio="aspect-[16/9] sm:aspect-[21/9]"
+                        />
+
+                        {/* Atmospheric gradient */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-300 group-hover/img:opacity-75" />
+
+                        {/* Floating live metric chip */}
+                        {primaryMetric && (
+                          <div className="absolute top-6 left-6 p-4 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 text-white flex items-center gap-3 shadow-xl">
+                            <span className="text-2xl sm:text-3xl font-display font-extrabold text-[#38bdf8]">
+                              {primaryMetric.value}
+                            </span>
+                            <div className="text-left">
+                              <div className="text-xs font-medium uppercase tracking-wider">{primaryMetric.label}</div>
+                              <div className="text-[10px] font-mono text-white/60">{primaryMetric.subtext}</div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Bottom action prompt */}
+                        <div className="absolute bottom-6 right-6 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300">
+                          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider shadow-lg shadow-[#0066ff]/40">
+                            <span>{isFrench ? 'Explorer l’étude de cas' : 'Explore Case Study'}</span>
+                            <ArrowUpRight className="w-4 h-4" />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Bottom Description & Tags */}
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start pt-2">
+                        <div className="lg:col-span-6">
+                          <h3
+                            onClick={() => onSelectProject(project)}
+                            className="text-4xl sm:text-6xl font-display font-extrabold uppercase tracking-tight text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] group-hover:translate-x-2 cursor-pointer transition-all duration-300"
+                            data-cursor="project"
+                            data-cursor-label="VIEW PROJECT"
+                          >
+                            {project.title}
+                          </h3>
+                          <p className="font-heading text-sm text-neutral-500 dark:text-[#8e92a4] tracking-wide mt-2">
+                            {project.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="lg:col-span-6 flex flex-col justify-between">
+                          <p className="text-sm sm:text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed mb-4">
+                            {project.shortDescription}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            {project.technologies.slice(0, 5).map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.04] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Format 2: Asymmetrical Editorial Composition */
+                    <div
+                      className={`grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-14 items-center ${
+                        isEven ? '' : 'lg:flex-row-reverse'
+                      }`}
+                    >
+                      {/* Left/Right Text Column */}
+                      <div
+                        className={`lg:col-span-5 ${
+                          isEven ? 'lg:order-1' : 'lg:order-2'
+                        } flex flex-col justify-between`}
+                      >
+                        {/* Project Index & Category */}
+                        <div className="flex items-baseline justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-4 mb-6">
+                          <span className="font-mono text-3xl sm:text-4xl font-bold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
+                            {formattedIndex}
+                          </span>
+                          <div className="flex items-center gap-3">
+                            <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium">
+                              {project.category}
+                            </span>
+                            <span className="text-xs font-mono text-black/30 dark:text-white/30">•</span>
+                            <span className="text-xs font-mono text-neutral-500 dark:text-white/40">{project.year}</span>
+                          </div>
+                        </div>
+
+                        {/* Project Title with displacement on hover */}
+                        <h3
+                          onClick={() => onSelectProject(project)}
+                          className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold uppercase tracking-tight text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] group-hover:translate-x-2 cursor-pointer transition-all duration-300"
+                          data-cursor="project"
+                          data-cursor-label="VIEW PROJECT"
+                        >
+                          {project.title}
+                        </h3>
+
+                        <p className="font-heading text-sm text-neutral-500 dark:text-[#8e92a4] tracking-wide mt-2 mb-4">
+                          {project.subtitle}
+                        </p>
+
+                        <p className="text-sm sm:text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed mb-6">
+                          {project.shortDescription}
+                        </p>
+
+                        {/* Impact highlight metric */}
+                        {primaryMetric && (
+                          <div className="mb-6 p-4 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/[0.06] dark:border-white/[0.06] flex items-center gap-4">
+                            <div className="text-2xl font-display font-extrabold text-[#0066ff] dark:text-[#38bdf8]">
+                              {primaryMetric.value}
+                            </div>
+                            <div className="text-xs text-neutral-600 dark:text-[#8e92a4]">
+                              <span className="font-semibold block text-[#0a0b0e] dark:text-white">{primaryMetric.label}</span>
+                              <span>{primaryMetric.subtext}</span>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Tech Pills */}
+                        <div className="flex flex-wrap gap-2 mb-8">
+                          {project.technologies.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.03] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {project.technologies.length > 4 && (
+                            <span className="px-2 py-1 rounded-full text-xs font-mono text-neutral-400 dark:text-white/40">
+                              +{project.technologies.length - 4}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Case Study Trigger Link */}
+                        <div className="flex items-center gap-6 pt-2">
+                          <button
+                            onClick={() => onSelectProject(project)}
+                            className="group/btn inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#0a0b0e] dark:text-white hover:text-[#0066ff] transition-colors focus:outline-none"
+                            data-cursor="open"
+                            data-cursor-label="OPEN"
+                          >
+                            <span className="border-b border-black/30 dark:border-white/30 group-hover/btn:border-[#0066ff] pb-1 transition-colors">
+                              {isFrench ? 'Explorer la Case Study' : 'Explore Case Study'}
+                            </span>
+                            <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.06] group-hover/btn:bg-[#0066ff] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110">
+                              <ArrowUpRight className="w-4 h-4 text-[#0a0b0e] dark:text-white group-hover/btn:text-white transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                            </div>
+                          </button>
+
+                          {project.websiteUrl && (
+                            <a
+                              href={project.websiteUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
+                              title={isFrench ? 'Visiter la plateforme en direct' : 'Visit live platform'}
+                            >
+                              <ExternalLink className="w-3.5 h-3.5" />
+                              <span>Live</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Right/Left Editorial Visual Column */}
+                      <div
+                        className={`lg:col-span-7 ${
+                          isEven ? 'lg:order-2' : 'lg:order-1'
+                        }`}
+                      >
+                        <div
+                          onClick={() => onSelectProject(project)}
+                          className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40 hover:shadow-black/20 dark:hover:shadow-black/80"
+                          data-cursor="project"
+                          data-cursor-label="VIEW PROJECT"
+                        >
                           <ProjectParallaxImage
                             src={project.coverImage}
                             alt={`Projet ${project.title}`}
-                            aspectRatio="aspect-[16/10] sm:aspect-[16/9]"
+                            aspectRatio={isPanoramic ? 'aspect-[21/9]' : 'aspect-[16/10] sm:aspect-[16/9]'}
                           />
 
                           {/* Atmospheric Gradient Layer */}
@@ -267,7 +365,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                         </div>
                       </div>
                     </div>
-                  </div>
+                  )}
                 </motion.article>
               );
             })}
@@ -275,7 +373,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         </div>
 
         {/* End of Portfolio Editorial CTA */}
-        <div className="mt-32 p-8 sm:p-12 rounded-3xl bg-neutral-100 dark:bg-gradient-to-br dark:from-[#0f1015] dark:to-[#14151d] border border-black/[0.08] dark:border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-8 transition-colors">
+        <div className="mt-28 sm:mt-36 p-8 sm:p-12 rounded-3xl bg-neutral-100 dark:bg-gradient-to-br dark:from-[#0f1015] dark:to-[#14151d] border border-black/[0.08] dark:border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-8 transition-colors">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
               {isFrench ? 'VOTRE PROJET ICI' : 'YOUR PROJECT HERE'}
@@ -295,6 +393,8 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           <button
             onClick={onOpenProjectModal}
             className="shrink-0 px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all shadow-xl shadow-[#0066ff]/25 hover:shadow-[#0066ff]/40 flex items-center gap-3"
+            data-cursor="open"
+            data-cursor-label="START"
           >
             <Sparkles className="w-4 h-4" />
             <span>{isFrench ? 'Lancer un projet ensemble' : 'Launch a project together'}</span>

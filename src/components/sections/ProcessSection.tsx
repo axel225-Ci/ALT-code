@@ -14,9 +14,9 @@ export const ProcessSection: React.FC = () => {
   return (
     <section
       id="process"
-      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
+      className="relative py-28 sm:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="container-fluid">
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div>
@@ -26,7 +26,7 @@ export const ProcessSection: React.FC = () => {
                 {t.process.sectionNumber}
               </span>
             </div>
-            <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
+            <h2 className="text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
               {isFrench ? (
                 <>
                   NOTRE <span className="text-[#0066ff]">MÉTHODE.</span>

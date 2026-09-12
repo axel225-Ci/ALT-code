@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
-export type CursorMode = 'default' | 'hover' | 'project' | 'link' | 'drag' | 'view' | 'menu';
+export type CursorMode = 'default' | 'hover' | 'project' | 'link' | 'drag' | 'view' | 'menu' | 'open';
 
 interface CursorState {
   x: number;
@@ -45,6 +45,7 @@ export const CustomCursor: React.FC = () => {
 
       const projectEl = target.closest('[data-cursor="project"]');
       const viewEl = target.closest('[data-cursor="view"]');
+      const openEl = target.closest('[data-cursor="open"]');
       const dragEl = target.closest('[data-cursor="drag"]');
       const menuEl = target.closest('[data-cursor="menu"]');
       const linkEl = target.closest('a, [data-cursor="link"]');
@@ -55,7 +56,10 @@ export const CustomCursor: React.FC = () => {
 
       if (projectEl) {
         newMode = 'project';
-        label = projectEl.getAttribute('data-cursor-label') || 'VIEW CASE';
+        label = projectEl.getAttribute('data-cursor-label') || 'VIEW';
+      } else if (openEl) {
+        newMode = 'open';
+        label = openEl.getAttribute('data-cursor-label') || 'OPEN';
       } else if (viewEl) {
         newMode = 'view';
         label = viewEl.getAttribute('data-cursor-label') || 'VIEW';
@@ -126,7 +130,7 @@ export const CustomCursor: React.FC = () => {
     return null;
   }
 
-  const isBadge = cursor.mode === 'project' || cursor.mode === 'view' || cursor.mode === 'drag' || cursor.mode === 'menu';
+  const isBadge = cursor.mode === 'project' || cursor.mode === 'view' || cursor.mode === 'drag' || cursor.mode === 'menu' || cursor.mode === 'open';
   const isHover = cursor.mode === 'hover';
   const isLink = cursor.mode === 'link';
   const isDark = resolvedTheme === 'dark';

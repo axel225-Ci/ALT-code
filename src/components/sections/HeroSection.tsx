@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Play, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
-import { AltCodeMark } from '../common/AltCodeLogo';
-import { AnimatedHeroCharacters } from './AnimatedHeroText';
+import { HeroSequence } from './HeroSequence';
 import { useMagnetic } from '../../animations/cursor/useMagnetic';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -198,7 +197,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       />
 
       {/* Top Editorial Label Bar */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full flex items-center justify-between">
+      <div className="relative z-10 container-fluid flex items-center justify-between">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -228,96 +227,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </motion.div>
       </div>
 
-      {/* Main Massive Editorial Typography */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full my-auto py-10 sm:py-16">
-        <div className="flex flex-col space-y-2 sm:space-y-4">
-          {/* Row 1: Statement */}
-          <div className="overflow-hidden">
-            <motion.h1
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e] dark:text-white flex flex-wrap items-baseline gap-x-4 sm:gap-x-8"
-            >
-              <span id="hero-title-concevoir">
-                <AnimatedHeroCharacters
-                  key={`part1-${isFrench ? 'fr' : 'en'}`}
-                  text={isFrench ? 'NOUS CONCEVONS' : 'WE ARCHITECT'}
-                  baseDelay={0.1}
-                  charStagger={0.022}
-                />
-              </span>
-              <span
-                id="hero-title-batir"
-                className="text-transparent bg-clip-text bg-gradient-to-r from-[#0a0b0e] via-[#0066ff] to-[#0a0b0e]/50 dark:from-white dark:via-[#3385ff] dark:to-white/40 animate-text-shimmer transition-all duration-300"
-              >
-                <AnimatedHeroCharacters
-                  key={`part2-${isFrench ? 'fr' : 'en'}`}
-                  text={isFrench ? '& BÂTISSONS' : '& BUILD'}
-                  baseDelay={0.36}
-                  charStagger={0.022}
-                  hoverColor="text-[#0066ff]"
-                />
-              </span>
-            </motion.h1>
-          </div>
-
-          {/* Row 2: Digital Products + Integrated Brand Mark */}
-          <div className="overflow-hidden">
-            <motion.div
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e] dark:text-white flex items-center gap-3 sm:gap-6 flex-wrap"
-            >
-              <div className="inline-flex items-center justify-center p-2 sm:p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 backdrop-blur-md hover:border-[#0066ff]/50 transition-colors">
-                <AltCodeMark size={56} showGlow animated />
-              </div>
-              <span
-                id="hero-title-produits"
-                className="text-[#0066ff] animate-glow-blue transition-all duration-300"
-              >
-                <AnimatedHeroCharacters
-                  key={`part3-${isFrench ? 'fr' : 'en'}`}
-                  text={isFrench ? 'PRODUITS' : 'DIGITAL'}
-                  baseDelay={0.52}
-                  charStagger={0.024}
-                  hoverColor="text-[#3385ff]"
-                />
-              </span>
-              <span
-                id="hero-title-digitaux"
-                className="italic font-light text-neutral-800 dark:text-white/90 transition-all duration-300"
-              >
-                <AnimatedHeroCharacters
-                  key={`part4-${isFrench ? 'fr' : 'en'}`}
-                  text={isFrench ? 'DIGITAUX' : 'PRODUCTS'}
-                  baseDelay={0.68}
-                  charStagger={0.024}
-                />
-              </span>
-            </motion.div>
-          </div>
-
-          {/* Row 3: That Matter */}
-          <div className="overflow-hidden">
-            <motion.h2
-              id="hero-title-statement"
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e]/95 dark:text-white/95"
-            >
-              <AnimatedHeroCharacters
-                key={`part5-${isFrench ? 'fr' : 'en'}`}
-                text={isFrench ? 'D’EXCEPTION.' : 'THAT MATTER.'}
-                baseDelay={0.78}
-                charStagger={0.024}
-                highlightPeriod
-              />
-            </motion.h2>
-          </div>
-        </div>
+      {/* Main Massive Kinetic Typography — WOW Sequence */}
+      <div className="relative z-10 container-fluid my-auto py-8 sm:py-12 lg:py-14">
+        <HeroSequence />
 
         {/* Subtitle & Manifesto Paragraph */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8 sm:pt-12 items-end">
@@ -381,7 +293,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       {/* Bottom Editorial Dock / Interactive Featured Peek */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="relative z-10 container-fluid pt-6 border-t border-black/[0.08] dark:border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-6 text-xs text-neutral-500 dark:text-[#8e92a4]">
           <div className="flex items-center gap-2">
             <span className="font-mono text-black dark:text-white font-medium">05+</span>

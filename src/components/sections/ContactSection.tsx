@@ -57,9 +57,9 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
+      className="relative py-28 sm:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="container-fluid">
         {/* Massive Editorial Climax Header */}
         <div className="pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div className="flex items-center gap-3 mb-6">
@@ -69,7 +69,7 @@ export const ContactSection: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="text-5xl sm:text-7xl lg:text-9xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white leading-[0.9]">
+          <h2 className="text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white leading-[0.9]">
             {isFrench ? (
               <>
                 UNE IDÉE ? <br />
