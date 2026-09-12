@@ -65,7 +65,10 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden rounded-2xl bg-neutral-100 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] group ${aspectRatio} ${className}`}
+      className={`relative overflow-hidden rounded-2xl bg-neutral-100 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] group cursor-pointer ${aspectRatio} ${className}`}
+      data-cursor="video"
+      data-cursor-label="PLAY"
+      onClick={togglePlay}
     >
       <video
         ref={videoRef}

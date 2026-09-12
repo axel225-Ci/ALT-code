@@ -251,3 +251,19 @@ html, body {
   max-width: 100vw;
   overflow-x: clip;
 }
+
+/* Custom Cursor: Desktop-only precision styling */
+@media (min-width: 1024px) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [data-cursor],
+  html.has-custom-cursor input,
+  html.has-custom-cursor select,
+  html.has-custom-cursor textarea {
+    cursor: none !important;
+  }
+}
+

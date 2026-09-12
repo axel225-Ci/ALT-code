@@ -124,7 +124,7 @@ export const HeroSequence: React.FC = () => {
           {/* Integrated Interactive Brand Mark */}
           <div
             className="inline-flex items-center justify-center p-2 sm:p-3.5 rounded-2xl sm:rounded-3xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 backdrop-blur-md shadow-sm group hover:border-[#0066ff]/50 transition-colors shrink-0"
-            data-cursor="view"
+            data-cursor="logo"
             data-cursor-label="ALT"
           >
             <AltCodeMark size={48} showGlow animated />

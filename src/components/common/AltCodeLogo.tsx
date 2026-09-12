@@ -47,7 +47,7 @@ export const AltCodeMark: React.FC<{
       style={{ width: size, height: Math.round((size * 252) / 280) }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      data-cursor="view"
+      data-cursor="logo"
       data-cursor-label="ALT"
     >
       {showGlow && (
@@ -146,6 +146,8 @@ export const AltCodeLogo: React.FC<AltCodeLogoProps> = ({
     <div
       className={`inline-flex items-center gap-3.5 select-none group cursor-pointer ${className}`}
       id="alt-code-brand-identity"
+      data-cursor="logo"
+      data-cursor-label="ALT"
     >
       <AltCodeMark
         size={size}

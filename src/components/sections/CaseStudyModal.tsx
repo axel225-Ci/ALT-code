@@ -282,6 +282,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   <figure
                     key={idx}
                     className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl"
+                    data-cursor="gallery"
+                    data-cursor-label="DRAG ↔"
                   >
                     <img
                       src={item.imageUrl}
