@@ -83,11 +83,11 @@ export const HeroSequence: React.FC = () => {
     >
       {/* Dynamic Kinetic Row 1: WE [VERB] & BUILD */}
       <div className="overflow-hidden pb-1">
-        <div className="text-fluid-hero font-display font-extrabold uppercase text-[#0a0b0e] dark:text-white flex flex-wrap items-baseline gap-x-3 sm:gap-x-6 lg:gap-x-8">
+        <div className="text-mobile-hero sm:text-fluid-hero font-display font-extrabold uppercase text-[#0a0b0e] dark:text-white flex flex-wrap items-baseline gap-x-2.5 sm:gap-x-6 lg:gap-x-8">
           <span className="shrink-0">{prefix}</span>
 
           {/* Morphing Animated Verb with Masked Slice */}
-          <div className="relative inline-block overflow-hidden min-w-[5ch] sm:min-w-[7ch]">
+          <div className="relative inline-block overflow-hidden min-w-[4.5ch] sm:min-w-[7ch]">
             <AnimatePresence mode="wait">
               <motion.span
                 key={`${phaseIndex}-${verb}`}
@@ -114,20 +114,25 @@ export const HeroSequence: React.FC = () => {
       </div>
 
       {/* Row 2: ALT-code Mark + Digital Experiences / Products */}
-      <div className="overflow-hidden pt-2 sm:pt-4">
+      <div className="overflow-hidden pt-1.5 sm:pt-3 lg:pt-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="text-fluid-hero font-display font-extrabold uppercase text-[#0a0b0e] dark:text-white flex items-center gap-3 sm:gap-5 flex-wrap"
+          className="text-mobile-hero sm:text-fluid-hero font-display font-extrabold uppercase text-[#0a0b0e] dark:text-white flex items-center gap-2 sm:gap-4 lg:gap-5 flex-wrap"
         >
-          {/* Integrated Interactive Brand Mark */}
+          {/* Integrated Interactive Brand Mark with Autonomous Motion */}
           <div
-            className="inline-flex items-center justify-center p-2 sm:p-3.5 rounded-2xl sm:rounded-3xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 backdrop-blur-md shadow-sm group hover:border-[#0066ff]/50 transition-colors shrink-0"
+            className="inline-flex items-center justify-center p-1.5 sm:p-3 rounded-xl sm:rounded-3xl bg-black/[0.04] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 backdrop-blur-md shadow-sm group hover:border-[#0066ff]/50 transition-colors shrink-0"
             data-cursor="logo"
             data-cursor-label="ALT"
           >
-            <AltCodeMark size={48} showGlow animated />
+            <div className="sm:hidden">
+              <AltCodeMark size={30} variant="hero" showGlow animated />
+            </div>
+            <div className="hidden sm:block">
+              <AltCodeMark size={46} variant="hero" showGlow animated />
+            </div>
           </div>
 
           <span className="text-[#0a0b0e] dark:text-white">
@@ -141,8 +146,8 @@ export const HeroSequence: React.FC = () => {
       </div>
 
       {/* Row 3: Tagline Statement with Changing Climax */}
-      <div className="overflow-hidden pt-2 sm:pt-4">
-        <div className="text-fluid-hero font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e]/95 dark:text-white/95">
+      <div className="overflow-hidden pt-1.5 sm:pt-3 lg:pt-4">
+        <div className="text-mobile-hero sm:text-fluid-hero font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e]/95 dark:text-white/95">
           <AnimatePresence mode="wait">
             <motion.span
               key={`tagline-${phaseIndex}-${tagline}`}
@@ -160,7 +165,7 @@ export const HeroSequence: React.FC = () => {
       </div>
 
       {/* Subtle Interactive Phase Indicators (Control Dots) */}
-      <div className="flex items-center gap-2 pt-6">
+      <div className="flex items-center gap-1.5 sm:gap-2 pt-4 sm:pt-6">
         {PHASES.map((p, idx) => {
           const isActive = idx === phaseIndex;
           const label = isFrench ? p.verbFr : p.verbEn;

@@ -57,19 +57,19 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative py-28 sm:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
+      className="relative py-14 sm:py-24 lg:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
       <div className="container-fluid">
         {/* Massive Editorial Climax Header */}
-        <div className="pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
-          <div className="flex items-center gap-3 mb-6">
+        <div className="pb-8 sm:pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
+          <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-6">
             <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
+            <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
               {t.contact.sectionNumber}
             </span>
           </div>
 
-          <h2 className="text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white leading-[0.9]">
+          <h2 className="text-mobile-section-title sm:text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white leading-[0.95] sm:leading-[0.9]">
             {isFrench ? (
               <>
                 UNE IDÉE ? <br />
@@ -83,24 +83,24 @@ export const ContactSection: React.FC = () => {
             )}
           </h2>
 
-          <p className="text-base sm:text-xl text-neutral-600 dark:text-[#8e92a4] font-light max-w-2xl mt-8 leading-relaxed">
+          <p className="text-xs sm:text-base lg:text-xl text-neutral-600 dark:text-[#8e92a4] font-light max-w-2xl mt-4 sm:mt-8 leading-relaxed">
             {t.contact.description}
           </p>
         </div>
 
         {/* Contact Grid: Direct Coordinates (Left) + Streamlined Brief Form (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pt-8 sm:pt-16">
           {/* Direct Coordinates & Channels (Left) */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-6">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] block">
+          <div className="lg:col-span-5 space-y-6 sm:space-y-8">
+            <div className="space-y-4 sm:space-y-6">
+              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] block">
                 {isFrench ? 'CANAUX DIRECTS' : 'DIRECT CHANNELS'}
               </span>
 
               {/* Email Copy Card */}
               <div
                 onClick={copyEmail}
-                className="p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#0066ff]/50 cursor-pointer transition-all group shadow-sm dark:shadow-none"
+                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#0066ff]/50 cursor-pointer transition-all group shadow-sm dark:shadow-none"
               >
                 <div className="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-2">
                   <span className="flex items-center gap-2">
@@ -112,7 +112,7 @@ export const ContactSection: React.FC = () => {
                     {copiedEmail ? (isFrench ? 'Copié !' : 'Copied!') : isFrench ? 'Copier' : 'Copy'}
                   </span>
                 </div>
-                <div className="text-lg sm:text-xl font-display font-bold text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] transition-colors">
+                <div className="text-base sm:text-xl font-display font-bold text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] transition-colors break-all sm:break-normal">
                   contact@alt-code.studio
                 </div>
               </div>
@@ -126,7 +126,7 @@ export const ContactSection: React.FC = () => {
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-6 rounded-2xl bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] hover:border-emerald-500/50 transition-all block group shadow-sm dark:shadow-none"
+                className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] hover:border-emerald-500/50 transition-all block group shadow-sm dark:shadow-none"
               >
                 <div className="flex items-center justify-between text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-2">
                   <span className="flex items-center gap-2">
@@ -135,17 +135,17 @@ export const ContactSection: React.FC = () => {
                   </span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>
-                <div className="text-base sm:text-lg font-display font-bold text-[#0a0b0e] dark:text-white">
+                <div className="text-sm sm:text-lg font-display font-bold text-[#0a0b0e] dark:text-white">
                   {isFrench ? 'Échanger sur WhatsApp avec un Partner' : 'Chat on WhatsApp with a Studio Partner'}
                 </div>
-                <div className="text-xs text-neutral-500 dark:text-[#8e92a4] mt-1 font-mono">
+                <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-[#8e92a4] mt-1 font-mono">
                   {isFrench ? 'Réponse rapide en direct • Paris & Abidjan' : 'Fast direct response • Paris & Abidjan'}
                 </div>
               </a>
 
               {/* Locations */}
-              <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] shadow-sm dark:shadow-none">
-                <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-3">
+              <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] shadow-sm dark:shadow-none">
+                <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-3">
                   <MapPin className="w-4 h-4 text-[#0066ff]" />
                   <span>{isFrench ? 'PRÉSENCE DU STUDIO' : 'STUDIO HUBS'}</span>
                 </div>
@@ -165,7 +165,7 @@ export const ContactSection: React.FC = () => {
 
           {/* Streamlined Brief Form (Right) */}
           <div className="lg:col-span-7">
-            <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0f1015] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl relative transition-colors">
+            <div className="p-5 sm:p-12 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#0f1015] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl relative transition-colors">
               <AnimatePresence mode="wait">
                 {isSubmitted ? (
                   <motion.div

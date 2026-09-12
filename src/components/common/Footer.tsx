@@ -49,13 +49,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
   };
 
   return (
-    <footer className="relative bg-[#eceef3] dark:bg-[#060608] text-neutral-600 dark:text-[#8e92a4] pt-20 pb-12 px-5 sm:px-8 border-t border-black/[0.08] dark:border-white/[0.08] overflow-hidden transition-colors duration-300">
+    <footer className="relative bg-[#eceef3] dark:bg-[#060608] text-neutral-600 dark:text-[#8e92a4] pt-12 pb-8 sm:pt-20 sm:pb-12 px-4 sm:px-8 border-t border-black/[0.08] dark:border-white/[0.08] overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-12 pb-10 sm:pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           {/* Brand & Mission Column */}
-          <div className="lg:col-span-5 space-y-6">
-            <AltCodeLogo size={40} showGlow />
+          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+            <AltCodeLogo size={36} variant="footer" showGlow />
             <p className="text-sm text-neutral-600 dark:text-[#8e92a4] max-w-sm leading-relaxed font-light">
               {isFrench
                 ? 'Studio digital & agence de création numérique internationale. Nous façonnons des produits technologiques audacieux avec une rigueur d’ingénierie sans compromis.'

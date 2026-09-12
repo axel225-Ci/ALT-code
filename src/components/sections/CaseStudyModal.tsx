@@ -100,11 +100,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </span>
             </div>
 
-            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white mb-6">
+            <h1 className="text-3xl sm:text-6xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white mb-4 sm:mb-6 leading-tight">
               {project.title}
             </h1>
 
-            <p className="text-xl sm:text-2xl font-light text-white/90 max-w-3xl leading-relaxed mb-8">
+            <p className="text-base sm:text-xl lg:text-2xl font-light text-white/90 max-w-3xl leading-relaxed mb-6 sm:mb-8">
               {project.subtitle}
             </p>
 

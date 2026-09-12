@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { AltCodeLogo } from './AltCodeLogo';
+import { AltCodeLogo, triggerAltLogoNav } from './AltCodeLogo';
 import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ThemeToggle } from './ThemeToggle';
@@ -35,6 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    triggerAltLogoNav();
     setMobileMenuOpen(false);
     const targetEl = document.querySelector(href);
     if (targetEl) {
@@ -47,23 +48,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'py-3.5 bg-[#f6f7f9]/85 dark:bg-[#08080a]/80 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.07] shadow-lg shadow-black/5 dark:shadow-black/60'
-            : 'py-6 bg-transparent'
+            ? 'py-2.5 sm:py-3.5 bg-[#f6f7f9]/90 dark:bg-[#08080a]/85 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.07] shadow-lg shadow-black/5 dark:shadow-black/60'
+            : 'py-3.5 sm:py-6 bg-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
-          {/* Brand Logo */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
+          {/* Brand Logo with permanent organic rotation */}
           <a
             href="#"
             onClick={(e) => {
               e.preventDefault();
+              triggerAltLogoNav();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             className="flex items-center group focus:outline-none"
             aria-label="ALT-code Accueil"
             id="nav-brand-logo"
           >
-            <AltCodeLogo size={34} showGlow={isScrolled} />
+            <AltCodeLogo size={30} variant="navbar" showGlow={isScrolled} />
           </a>
 
           {/* Desktop Navigation Links */}
@@ -138,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
           >
             {/* Top Bar inside mobile menu */}
             <div className="flex items-center justify-between pb-6 border-b border-black/10 dark:border-white/10">
-              <AltCodeLogo size={32} />
+              <AltCodeLogo size={28} variant="navbar" />
               <div className="flex items-center gap-2">
                 <LanguageToggle compact={true} />
                 <ThemeToggle compact={true} />

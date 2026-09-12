@@ -30,19 +30,19 @@ export const TechStackSection: React.FC = () => {
   return (
     <section
       id="tech"
-      className="relative py-28 sm:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
+      className="relative py-14 sm:py-24 lg:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300"
     >
       <div className="container-fluid">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-16 border-b border-black/[0.08] dark:border-white/[0.08]">
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <div className="flex items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
+              <span className="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
                 {t.tech.sectionNumber}
               </span>
             </div>
-            <h2 className="text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
+            <h2 className="text-mobile-section-title sm:text-fluid-section-title font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
               {isFrench ? (
                 <>
                   STACK <span className="text-[#0066ff]">TECHNIQUE.</span>
@@ -56,14 +56,14 @@ export const TechStackSection: React.FC = () => {
           </div>
 
           <div className="max-w-md">
-            <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
+            <p className="text-neutral-600 dark:text-[#8e92a4] text-xs sm:text-base leading-relaxed">
               {t.tech.description}
             </p>
           </div>
         </div>
 
         {/* Category Filter Chips */}
-        <div className="flex items-center gap-2 py-8 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 py-5 sm:py-8 overflow-x-auto no-scrollbar">
           {categories.map((cat) => (
             <button
               key={cat.id}

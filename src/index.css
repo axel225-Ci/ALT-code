@@ -23,19 +23,27 @@
 
 /* Fluid Typography & Responsive Container System */
 :root {
-  /* Fluid Typography Scale (Tested 320px to 2560px) */
-  --font-size-hero: clamp(2.4rem, 1.2rem + 6.8vw, 8.5rem);
-  --font-size-display-xl: clamp(2.2rem, 1.4rem + 5vw, 6.2rem);
-  --font-size-display-lg: clamp(1.8rem, 1.1rem + 3.4vw, 4.2rem);
-  --font-size-display-md: clamp(1.4rem, 0.95rem + 2.2vw, 2.8rem);
-  --font-size-section-title: clamp(2.0rem, 1.2rem + 4.2vw, 5.5rem);
-  --font-size-body: clamp(0.9375rem, 0.9rem + 0.25vw, 1.125rem);
+  /* Mobile-first Dedicated Typography Tokens (Tested for 320px - 430px) */
+  --font-size-mobile-hero: clamp(1.85rem, 1.45rem + 2.0vw, 2.35rem);
+  --font-size-mobile-section-title: clamp(1.65rem, 1.35rem + 1.8vw, 2.15rem);
+  --font-size-mobile-project-title: clamp(1.35rem, 1.15rem + 1.2vw, 1.7rem);
+  --font-size-mobile-body: clamp(0.875rem, 0.82rem + 0.3vw, 0.9375rem);
+  --font-size-mobile-meta: clamp(0.6875rem, 0.65rem + 0.2vw, 0.75rem);
+
+  /* Fluid Typography Scale across responsive breakpoints */
+  /* Mobile: compact display; Tablet: medium display; Laptop: grand display; Desktop: très grand display */
+  --font-size-hero: clamp(1.95rem, 1.3rem + 3.8vw, 7.8rem);
+  --font-size-display-xl: clamp(1.8rem, 1.25rem + 3.2vw, 5.8rem);
+  --font-size-display-lg: clamp(1.5rem, 1.1rem + 2.4vw, 4rem);
+  --font-size-display-md: clamp(1.25rem, 0.95rem + 1.8vw, 2.6rem);
+  --font-size-section-title: clamp(1.75rem, 1.35rem + 2.2vw, 4.8rem);
+  --font-size-body: clamp(0.875rem, 0.85rem + 0.25vw, 1.0625rem);
   --font-size-small: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
-  --font-size-mono: clamp(0.7rem, 0.68rem + 0.15vw, 0.8125rem);
+  --font-size-mono: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
 
   /* Fluid Spacing Scale */
-  --space-section-py: clamp(4.5rem, 3rem + 5vw, 10rem);
-  --space-container-px: clamp(1.25rem, 0.8rem + 2.2vw, 4.5rem);
+  --space-section-py: clamp(3.5rem, 2.5rem + 3.5vw, 8.5rem);
+  --space-container-px: clamp(1rem, 0.6rem + 1.8vw, 4rem);
 
   /* Light Mode Tokens (Default Root) */
   --bg-canvas: #f6f7f9;
@@ -206,6 +214,36 @@ h1, h2, h3, .font-display {
   line-height: 1.6;
 }
 
+/* Specific Mobile Typography Utilities (Tested on 320px, 360px, 375px, 390px, 412px, 430px) */
+.text-mobile-hero {
+  font-size: var(--font-size-mobile-hero);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.text-mobile-section-title {
+  font-size: var(--font-size-mobile-section-title);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.text-mobile-project-title {
+  font-size: var(--font-size-mobile-project-title);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.text-mobile-body {
+  font-size: var(--font-size-mobile-body);
+  line-height: 1.55;
+}
+
+.text-mobile-meta {
+  font-size: var(--font-size-mobile-meta);
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
 /* Fluid Container System */
 .container-fluid {
   width: 100%;
@@ -264,6 +302,147 @@ html, body {
   html.has-custom-cursor select,
   html.has-custom-cursor textarea {
     cursor: none !important;
+  }
+}
+
+/* ==========================================================================
+   ALT-CODE SIGNATURE LOGO — ORGANIC PERMANENT ROTATION ENGINE
+   Slow rotation -> Pause -> Faster sweep -> Settle -> Micro-movement -> Loop
+   Does NOT require hover or click.
+   ========================================================================== */
+
+@keyframes altLogoOrganicCycle {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  /* Phase 1: Slow deliberate rotation */
+  18% {
+    transform: rotate(45deg) scale(1.02);
+  }
+  /* Phase 2: Refined pause / breath */
+  28% {
+    transform: rotate(45deg) scale(1);
+  }
+  /* Phase 3: Acceleration through 120° */
+  42% {
+    transform: rotate(120deg) scale(1.03);
+  }
+  /* Phase 4: Deceleration into 180° */
+  54% {
+    transform: rotate(180deg) scale(1);
+  }
+  /* Phase 5: Stabilization pause */
+  64% {
+    transform: rotate(180deg) scale(1);
+  }
+  /* Phase 6: Subtle organic micro-movement */
+  70% {
+    transform: rotate(184deg) scale(1.01);
+  }
+  74% {
+    transform: rotate(180deg) scale(1);
+  }
+  /* Phase 7: Sustained sweep to 270° and smoothly completing loop to 360° */
+  88% {
+    transform: rotate(270deg) scale(1.02);
+  }
+  96% {
+    transform: rotate(330deg) scale(1.01);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* Mobile-tuned organic cycle: calmer amplitude & speed to prevent distraction */
+@keyframes altLogoOrganicCycleMobile {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(40deg) scale(1.01);
+  }
+  32% {
+    transform: rotate(40deg) scale(1);
+  }
+  50% {
+    transform: rotate(120deg) scale(1.01);
+  }
+  62% {
+    transform: rotate(180deg) scale(1);
+  }
+  74% {
+    transform: rotate(180deg) scale(1);
+  }
+  88% {
+    transform: rotate(270deg) scale(1.01);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* Signature navigation spin transition */
+@keyframes altLogoSignatureTransition {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.12);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.animate-alt-logo-organic {
+  animation: altLogoOrganicCycle 12s cubic-bezier(0.45, 0.05, 0.25, 0.95) infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.animate-alt-logo-navbar {
+  animation: altLogoOrganicCycle 14s cubic-bezier(0.45, 0.05, 0.25, 0.95) infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.animate-alt-logo-footer {
+  animation: altLogoOrganicCycle 11s cubic-bezier(0.45, 0.05, 0.25, 0.95) infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.animate-alt-logo-hero {
+  animation: altLogoOrganicCycle 10s cubic-bezier(0.45, 0.05, 0.25, 0.95) infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.animate-alt-logo-nav-spin {
+  animation: altLogoSignatureTransition 0.75s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards !important;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .animate-alt-logo-organic,
+  .animate-alt-logo-navbar,
+  .animate-alt-logo-footer,
+  .animate-alt-logo-hero {
+    animation-name: altLogoOrganicCycleMobile;
+    animation-duration: 18s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-alt-logo-organic,
+  .animate-alt-logo-navbar,
+  .animate-alt-logo-footer,
+  .animate-alt-logo-hero,
+  .animate-alt-logo-nav-spin {
+    animation: none !important;
+    transform: none !important;
   }
 }
 
