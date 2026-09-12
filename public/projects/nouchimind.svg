@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" style="background:#090a0f;">
+  <defs>
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141522" />
+      <stop offset="50%" stop-color="#0a0b10" />
+      <stop offset="100%" stop-color="#07080b" />
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E58" />
+      <stop offset="100%" stop-color="#FF5722" />
+    </linearGradient>
+    <linearGradient id="phoneBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b3d4f" />
+      <stop offset="100%" stop-color="#1b1c24" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="40" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+    <filter id="cardGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#FF8C42" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Backdrop -->
+  <rect width="1600" height="1000" fill="url(#bgGlow)" />
+  <circle cx="800" cy="500" r="450" fill="#FF8C42" opacity="0.06" filter="blur(80px)" />
+  <circle cx="350" cy="250" r="300" fill="#0066FF" opacity="0.04" filter="blur(90px)" />
+
+  <!-- Grid overlay for tech studio vibe -->
+  <g opacity="0.08" stroke="#ffffff" stroke-width="1">
+    <line x1="100" y1="0" x2="100" y2="1000" />
+    <line x1="300" y1="0" x2="300" y2="1000" />
+    <line x1="500" y1="0" x2="500" y2="1000" />
+    <line x1="700" y1="0" x2="700" y2="1000" />
+    <line x1="900" y1="0" x2="900" y2="1000" />
+    <line x1="1100" y1="0" x2="1100" y2="1000" />
+    <line x1="1300" y1="0" x2="1300" y2="1000" />
+    <line x1="1500" y1="0" x2="1500" y2="1000" />
+    <line x1="0" y1="200" x2="1600" y2="200" />
+    <line x1="0" y1="400" x2="1600" y2="400" />
+    <line x1="0" y1="600" x2="1600" y2="600" />
+    <line x1="0" y1="800" x2="1600" y2="800" />
+  </g>
+
+  <!-- Left Editorial Branding Section -->
+  <g transform="translate(140, 260)">
+    <!-- Pill -->
+    <rect width="180" height="34" rx="17" fill="#FF8C42" fill-opacity="0.15" stroke="#FF8C42" stroke-opacity="0.3" />
+    <text x="90" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#FF8C42" text-anchor="middle" letter-spacing="1.5">APPLICATION DART</text>
+
+    <!-- Main Title -->
+    <text x="0" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="900" fill="#FFFFFF" letter-spacing="-1">NouchiMind</text>
+    <text x="0" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500" fill="#9BA1B5">L'appli officielle de l'argot ivoirien</text>
+
+    <!-- Bullets -->
+    <g transform="translate(0, 190)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#C5C8D8">
+      <g transform="translate(0, 0)">
+        <circle cx="10" cy="0" r="4" fill="#FF8C42" />
+        <text x="26" y="5">Banque de questions Nouchi &amp; Culture CI</text>
+      </g>
+      <g transform="translate(0, 36)">
+        <circle cx="10" cy="0" r="4" fill="#FF8C42" />
+        <text x="26" y="5">Défi quotidien &amp; Récompenses pièces</text>
+      </g>
+      <g transform="translate(0, 72)">
+        <circle cx="10" cy="0" r="4" fill="#FF8C42" />
+        <text x="26" y="5">Architecture Flutter / Dart prête pour Android</text>
+      </g>
+    </g>
+
+    <!-- Badges -->
+    <g transform="translate(0, 340)">
+      <rect width="140" height="42" rx="10" fill="#181924" stroke="#2B2D3C" />
+      <text x="70" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#38BDF8" text-anchor="middle">🎯 Dart &amp; Flutter</text>
+
+      <rect x="155" y="0" width="140" height="42" rx="10" fill="#181924" stroke="#2B2D3C" />
+      <text x="225" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="#4ADE80" text-anchor="middle">⚡ En cours (v1.0)</text>
+    </g>
+  </g>
+
+  <!-- Centered / Right Realistic Smartphone Mockup Showcase -->
+  <g transform="translate(940, 70)" filter="url(#softShadow)">
+    <!-- Device Outer Body (Titanium curved frame) -->
+    <rect x="0" y="0" width="460" height="860" rx="54" fill="#15161C" stroke="url(#phoneBorder)" stroke-width="4" />
+    
+    <!-- Screen Bezel -->
+    <rect x="12" y="12" width="436" height="836" rx="44" fill="#121319" />
+
+    <!-- Clip Path for Screen Content -->
+    <clipPath id="screenClip">
+      <rect x="12" y="12" width="436" height="836" rx="44" />
+    </clipPath>
+
+    <!-- Screen Content -->
+    <g clip-path="url(#screenClip)">
+      <!-- App Background -->
+      <rect x="12" y="12" width="436" height="836" fill="#14151C" />
+
+      <!-- Dynamic Island / Top Notch -->
+      <rect x="180" y="24" width="100" height="24" rx="12" fill="#000000" />
+      <circle cx="260" cy="36" r="5" fill="#121622" />
+
+      <!-- Status Bar -->
+      <text x="50" y="42" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">9:41</text>
+      <g transform="translate(380, 32)" fill="#FFFFFF">
+        <rect x="0" y="2" width="3" height="8" rx="1" />
+        <rect x="5" y="0" width="3" height="10" rx="1" />
+        <rect x="10" y="-3" width="3" height="13" rx="1" />
+        <rect x="18" y="-2" width="20" height="11" rx="3" fill="none" stroke="#FFFFFF" stroke-width="1.5" />
+        <rect x="20" y="0" width="13" height="7" rx="1.5" fill="#FFFFFF" />
+      </g>
+
+      <!-- App Bar -->
+      <g transform="translate(32, 70)">
+        <!-- Avatar & User Pill -->
+        <rect width="180" height="46" rx="14" fill="#1C1E29" stroke="#2D3042" />
+        <text x="14" y="30" font-size="20">🔥</text>
+        <text x="46" y="22" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Mogoy225</text>
+        <text x="46" y="37" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#FF8C42">Niveau 5 • Babi</text>
+
+        <!-- Coins Badge -->
+        <g transform="translate(260, 0)">
+          <rect width="130" height="46" rx="14" fill="#1C1E29" stroke="#2D3042" />
+          <text x="14" y="29" font-size="16">🪙</text>
+          <text x="42" y="29" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#FFE066">1 250</text>
+        </g>
+      </g>
+
+      <!-- DÉFI DU JOUR Hero Card -->
+      <g transform="translate(32, 136)" filter="url(#cardGlow)">
+        <rect width="396" height="230" rx="26" fill="url(#orangeGrad)" />
+        
+        <!-- Subtle Pattern inside Card -->
+        <circle cx="360" cy="40" r="90" fill="#FFFFFF" opacity="0.08" />
+        <circle cx="30" cy="190" r="70" fill="#000000" opacity="0.08" />
+
+        <!-- Tag -->
+        <rect x="22" y="22" width="132" height="28" rx="10" fill="#FFFFFF" fill-opacity="0.25" />
+        <text x="88" y="41" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">🇨🇮 DÉFI DU JOUR</text>
+
+        <!-- Title -->
+        <text x="22" y="86" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">Es-tu un vrai Mogoy</text>
+        <text x="22" y="114" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="900" fill="#FFFFFF">de Babi ?</text>
+
+        <!-- Description -->
+        <text x="22" y="146" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" fill="#FFFFFF" fill-opacity="0.9">10 questions rapides sur le nouchi,</text>
+        <text x="22" y="164" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" fill="#FFFFFF" fill-opacity="0.9">les maquis et les légendes ivoiriennes.</text>
+
+        <!-- Launch Button -->
+        <g transform="translate(22, 184)">
+          <rect width="180" height="42" rx="14" fill="#FFFFFF" />
+          <polygon points="26,16 26,26 36,21" fill="#FF5722" />
+          <text x="46" y="26" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="900" fill="#FF5722" letter-spacing="0.5">LANCER LE QUIZ</text>
+        </g>
+      </g>
+
+      <!-- Daily Reward Card -->
+      <g transform="translate(32, 386)">
+        <rect width="396" height="74" rx="20" fill="#1A1B24" stroke="#F59E0B" stroke-opacity="0.35" />
+        <rect x="14" y="13" width="48" height="48" rx="14" fill="#F59E0B" fill-opacity="0.15" />
+        <text x="26" y="44" font-size="22">🎁</text>
+
+        <text x="76" y="34" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Cadeau Quotidien Disponible !</text>
+        <text x="76" y="52" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#A0A3B5">Touche pour réclamer +200 pièces</text>
+
+        <!-- Action Button -->
+        <rect x="296" y="20" width="86" height="34" rx="12" fill="url(#orangeGrad)" />
+        <text x="339" y="41" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="900" fill="#FFFFFF" text-anchor="middle">RÉCLAMER</text>
+      </g>
+
+      <!-- Categories Section Title -->
+      <text x="34" y="492" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="800" fill="#7E8299" letter-spacing="1.0">THÈMES POPULAIRES</text>
+
+      <!-- Category 1: Nouchi & Argot -->
+      <g transform="translate(32, 510)">
+        <rect width="396" height="66" rx="18" fill="#1A1B24" stroke="#282A38" />
+        <rect x="12" y="11" width="44" height="44" rx="12" fill="#FF8C42" fill-opacity="0.15" />
+        <text x="24" y="40" font-size="20">🗣️</text>
+
+        <text x="68" y="32" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Nouchi &amp; Argot d'Abidjan</text>
+        <text x="68" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#7E8299">450 expressions populaires décodées</text>
+        <text x="370" y="38" font-size="14" fill="#7E8299">›</text>
+      </g>
+
+      <!-- Category 2: Culture & Traditions CI -->
+      <g transform="translate(32, 588)">
+        <rect width="396" height="66" rx="18" fill="#1A1B24" stroke="#282A38" />
+        <rect x="12" y="11" width="44" height="44" rx="12" fill="#38BDF8" fill-opacity="0.15" />
+        <text x="24" y="40" font-size="20">🇨🇮</text>
+
+        <text x="68" y="32" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Culture &amp; Villes de CI</text>
+        <text x="68" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#7E8299">Histoire, maquis, légendes urbaines</text>
+        <text x="370" y="38" font-size="14" fill="#7E8299">›</text>
+      </g>
+
+      <!-- Category 3: Musique & Coupé Décalé -->
+      <g transform="translate(32, 666)">
+        <rect width="396" height="66" rx="18" fill="#1A1B24" stroke="#282A38" />
+        <rect x="12" y="11" width="44" height="44" rx="12" fill="#A855F7" fill-opacity="0.15" />
+        <text x="24" y="40" font-size="20">🎵</text>
+
+        <text x="68" y="32" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Coupé-Décalé &amp; Sons 225</text>
+        <text x="68" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#7E8299">DJ Arafat, Magic System, Zouglou</text>
+        <text x="370" y="38" font-size="14" fill="#7E8299">›</text>
+      </g>
+
+      <!-- Bottom Tab Bar -->
+      <g transform="translate(12, 756)">
+        <rect width="436" height="80" fill="#101117" stroke="#222432" stroke-width="1" />
+        
+        <!-- Tab 1 Active: Home -->
+        <g transform="translate(50, 20)">
+          <text x="0" y="18" font-size="20">🏠</text>
+          <text x="-4" y="34" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="#FF8C42">Accueil</text>
+        </g>
+
+        <!-- Tab 2: Quiz -->
+        <g transform="translate(150, 20)">
+          <text x="0" y="18" font-size="20">⚡</text>
+          <text x="-2" y="34" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#7E8299">Quiz</text>
+        </g>
+
+        <!-- Tab 3: Classement -->
+        <g transform="translate(250, 20)">
+          <text x="0" y="18" font-size="20">🏆</text>
+          <text x="-8" y="34" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#7E8299">Classement</text>
+        </g>
+
+        <!-- Tab 4: Profil -->
+        <g transform="translate(350, 20)">
+          <text x="0" y="18" font-size="20">👤</text>
+          <text x="-3" y="34" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="#7E8299">Profil</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

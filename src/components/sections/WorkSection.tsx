@@ -32,33 +32,46 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
       match: (cat: string) => cat.toLowerCase().includes('educ') || cat.toLowerCase().includes('éduc'),
     },
     {
-      id: 'mobile',
-      label: isFrench ? 'Mobile' : 'Mobile',
-      match: (cat: string) => cat.toLowerCase().includes('mobile'),
-    },
-    {
-      id: 'fintech',
-      label: isFrench ? 'Fintech' : 'Fintech',
-      match: (cat: string) => cat.toLowerCase().includes('finan') || cat.toLowerCase().includes('gestion'),
-    },
-    {
-      id: 'iot',
-      label: isFrench ? 'IoT & Smart City' : 'IoT & Smart City',
-      match: (cat: string) => cat.toLowerCase().includes('urban') || cat.toLowerCase().includes('urbaine'),
-    },
-    {
       id: 'hospitality',
-      label: isFrench ? 'Luxe & E-Commerce' : 'Luxury & E-Commerce',
+      label: isFrench ? 'Hôtellerie & Luxe' : 'Luxury Hospitality',
       match: (cat: string) =>
         cat.toLowerCase().includes('luxury') ||
         cat.toLowerCase().includes('luxe') ||
         cat.toLowerCase().includes('hôtellerie') ||
         cat.toLowerCase().includes('commerce'),
     },
+    {
+      id: 'mobile',
+      label: isFrench ? 'Mobile (Dart & Flutter)' : 'Mobile (Dart & Flutter)',
+      match: (cat: string) =>
+        cat.toLowerCase().includes('mobile') ||
+        cat.toLowerCase().includes('dart') ||
+        cat.toLowerCase().includes('flutter'),
+    },
   ];
 
   const currentFilter = categories.find((c) => c.id === selectedCategory) || categories[0];
   const filteredProjects = projects.filter((p) => currentFilter.match(p.category));
+
+  const getCleanDomain = (url?: string) => {
+    if (!url) return '';
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.replace(/^www\./, '');
+      const path = parsed.pathname !== '/' ? parsed.pathname.replace(/\/$/, '') : '';
+      return host + path;
+    } catch {
+      return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    }
+  };
+
+  const handleImageClick = (project: Project) => {
+    if (project.websiteUrl) {
+      window.open(project.websiteUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      onSelectProject(project);
+    }
+  };
 
   const renderStatusBadge = (project: Project, size: 'sm' | 'md' = 'sm') => {
     if (!project.statusLabel) return null;
@@ -207,19 +220,40 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       </p>
                     </div>
 
-                    {/* 3. IMAGE — Grande, claire, immédiatement identifiable */}
+                    {/* 3. IMAGE — Grande, claire, immédiatement identifiable avec barre de connexion navigateur */}
                     <div
-                      onClick={() => onSelectProject(project)}
-                      className="relative rounded-2xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] active:scale-[0.99] transition-transform shadow-lg cursor-pointer"
+                      onClick={() => handleImageClick(project)}
+                      className="relative rounded-2xl overflow-hidden bg-neutral-900 border border-black/[0.08] dark:border-white/[0.08] active:scale-[0.99] transition-transform shadow-lg cursor-pointer group/mobilecard"
+                      title={isFrench ? 'Cliquez pour ouvrir le site officiel en direct' : 'Click to visit official live website'}
                     >
+                      {/* Browser mockup header */}
+                      <div className="flex items-center justify-between px-3 py-2 bg-[#0c0d12] border-b border-white/[0.08] text-[10px] font-mono text-white/70">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-[#ff5f56]" />
+                          <span className="w-2 h-2 rounded-full bg-[#ffbd2e]" />
+                          <span className="w-2 h-2 rounded-full bg-[#27c93f]" />
+                        </div>
+                        <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-[10px] text-white/90 max-w-[200px] truncate">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                          <span className="truncate">{getCleanDomain(project.websiteUrl)}</span>
+                        </div>
+                        <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-semibold uppercase">
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </span>
+                      </div>
+
                       <ProjectParallaxImage
                         src={project.coverImage}
                         alt={`Projet ${project.title}`}
                         aspectRatio="aspect-[16/10]"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[10px] font-mono text-white/90">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
+                      <div className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md text-[10px] font-mono text-white/90 border border-white/10">
                         Client : {project.client}
+                      </div>
+                      <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#0066ff] text-[10px] font-semibold text-white uppercase tracking-wider flex items-center gap-1 shadow-md">
+                        <span>{isFrench ? 'Ouvrir le site' : 'Open Site'}</span>
+                        <ExternalLink className="w-3 h-3" />
                       </div>
                     </div>
 
@@ -261,14 +295,14 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       )}
                     </div>
 
-                    {/* 6. CTA — Action directe */}
-                    <div className="pt-2 flex items-center gap-2.5">
+                    {/* 6. CTA — Double action connectée */}
+                    <div className="pt-2 flex items-center gap-2">
                       <button
                         onClick={() => onSelectProject(project)}
-                        className="flex-1 py-3 px-5 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-[#0066ff]/25 active:bg-[#0052cc] transition-colors"
+                        className="flex-1 py-3 px-3 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[#0a0b0e] dark:text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 border border-black/[0.08] dark:border-white/[0.08] active:bg-black/[0.1] transition-colors"
                       >
-                        <span>{isFrench ? 'Explorer l’étude de cas' : 'Explore Case Study'}</span>
-                        <ArrowUpRight className="w-4 h-4" />
+                        <span>{isFrench ? 'Étude de cas' : 'Case Study'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
 
                       {project.websiteUrl && (
@@ -276,10 +310,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                           href={project.websiteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-3 rounded-full bg-black/[0.04] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.08] text-neutral-600 dark:text-[#8e92a4] active:text-[#0066ff] transition-colors"
+                          className="flex-1 py-3 px-3 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md shadow-[#0066ff]/25 active:bg-[#0052cc] transition-colors"
                           aria-label="Live link"
                         >
-                          <ExternalLink className="w-4 h-4" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                          <span>{isFrench ? 'Site officiel' : 'Live Site'}</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
                     </div>
@@ -317,11 +353,41 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
 
                         {/* Giant Immersive Visual Card */}
                         <div
-                          onClick={() => onSelectProject(project)}
-                          className="relative rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40"
+                          onClick={() => handleImageClick(project)}
+                          className="relative rounded-3xl overflow-hidden bg-neutral-900 border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40"
                           data-cursor="project"
-                          data-cursor-label="VIEW PROJECT"
+                          data-cursor-label="VISIT SITE"
+                          title={isFrench ? 'Cliquez pour ouvrir le site officiel en direct' : 'Click to visit official live site'}
                         >
+                          {/* Connected Browser Mockup Header */}
+                          <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 sm:py-3 bg-[#0c0d12] border-b border-white/[0.08] text-xs font-mono text-white/70">
+                            <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                              </div>
+                              <span className="text-[11px] text-white/40 ml-2 hidden sm:inline">
+                                {isFrench ? 'Site officiel connecté' : 'Official Connected Site'}
+                              </span>
+                            </div>
+
+                            {/* Connected URL address pill */}
+                            <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] text-white/90 max-w-[280px] sm:max-w-[340px] truncate">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                              <span className="truncate">{getCleanDomain(project.websiteUrl)}</span>
+                            </div>
+
+                            {/* Status & Live Link */}
+                            <div className="flex items-center gap-2">
+                              <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold uppercase tracking-wider">
+                                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                                <span className="hidden sm:inline">{isFrench ? 'En direct' : 'Live'}</span>
+                                <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
+                              </span>
+                            </div>
+                          </div>
+
                           <ProjectParallaxImage
                             src={project.coverImage}
                             alt={`Projet ${project.title}`}
@@ -329,11 +395,11 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                           />
 
                           {/* Atmospheric gradient */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-300 group-hover/img:opacity-75" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-300 group-hover/img:opacity-70" />
 
                           {/* Floating live metric chip */}
                           {primaryMetric && (
-                            <div className="absolute top-6 left-6 p-4 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 text-white flex items-center gap-3 shadow-xl">
+                            <div className="absolute top-16 left-6 p-4 rounded-2xl bg-black/60 backdrop-blur-xl border border-white/15 text-white flex items-center gap-3 shadow-xl">
                               <span className="text-2xl sm:text-3xl font-display font-extrabold text-[#38bdf8]">
                                 {primaryMetric.value}
                               </span>
@@ -347,8 +413,8 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                           {/* Bottom action prompt */}
                           <div className="absolute bottom-6 right-6 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300">
                             <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider shadow-lg shadow-[#0066ff]/40">
-                              <span>{isFrench ? 'Explorer l’étude de cas' : 'Explore Case Study'}</span>
-                              <ArrowUpRight className="w-4 h-4" />
+                              <span>{isFrench ? 'Ouvrir le site officiel' : 'Open Official Site'}</span>
+                              <ExternalLink className="w-4 h-4" />
                             </span>
                           </div>
                         </div>
@@ -373,15 +439,39 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             <p className="text-sm sm:text-base text-neutral-600 dark:text-[#8e92a4] leading-relaxed mb-4">
                               {project.shortDescription}
                             </p>
-                            <div className="flex flex-wrap gap-2">
-                              {project.technologies.slice(0, 5).map((tech) => (
-                                <span
-                                  key={tech}
-                                  className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.04] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
+                            <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.06]">
+                              <div className="flex flex-wrap gap-2">
+                                {project.technologies.slice(0, 4).map((tech) => (
+                                  <span
+                                    key={tech}
+                                    className="px-3 py-1 rounded-full text-xs font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.04] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
+                                  >
+                                    {tech}
+                                  </span>
+                                ))}
+                              </div>
+
+                              <div className="flex items-center gap-3">
+                                <button
+                                  onClick={() => onSelectProject(project)}
+                                  className="px-4 py-2 rounded-full border border-black/15 dark:border-white/15 text-xs font-semibold uppercase tracking-wider text-[#0a0b0e] dark:text-white hover:border-[#0066ff] hover:text-[#0066ff] transition-colors flex items-center gap-1.5"
                                 >
-                                  {tech}
-                                </span>
-                              ))}
+                                  <span>{isFrench ? 'Étude de cas' : 'Case Study'}</span>
+                                  <ArrowUpRight className="w-3.5 h-3.5" />
+                                </button>
+                                {project.websiteUrl && (
+                                  <a
+                                    href={project.websiteUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-4 py-2 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1a75ff] transition-colors flex items-center gap-1.5 shadow-md shadow-[#0066ff]/25"
+                                  >
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                                    <span>{isFrench ? 'Site officiel' : 'Live Site'}</span>
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                  </a>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -464,20 +554,16 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             )}
                           </div>
 
-                          {/* Case Study Trigger Link */}
-                          <div className="flex items-center gap-6 pt-2">
+                          {/* Case Study & Live Site Dual Triggers */}
+                          <div className="flex flex-wrap items-center gap-3 pt-2">
                             <button
                               onClick={() => onSelectProject(project)}
-                              className="group/btn inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-[#0a0b0e] dark:text-white hover:text-[#0066ff] transition-colors focus:outline-none"
+                              className="group/btn inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/15 dark:border-white/15 text-xs font-semibold uppercase tracking-wider text-[#0a0b0e] dark:text-white hover:border-[#0066ff] hover:text-[#0066ff] transition-colors focus:outline-none"
                               data-cursor="open"
                               data-cursor-label="OPEN"
                             >
-                              <span className="border-b border-black/30 dark:border-white/30 group-hover/btn:border-[#0066ff] pb-1 transition-colors">
-                                {isFrench ? 'Explorer la Case Study' : 'Explore Case Study'}
-                              </span>
-                              <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.06] group-hover/btn:bg-[#0066ff] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110">
-                                <ArrowUpRight className="w-4 h-4 text-[#0a0b0e] dark:text-white group-hover/btn:text-white transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                              </div>
+                              <span>{isFrench ? 'Étude de cas' : 'Case Study'}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-[#0a0b0e] dark:text-white group-hover/btn:text-[#0066ff] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                             </button>
 
                             {project.websiteUrl && (
@@ -485,11 +571,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                                 href={project.websiteUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1a75ff] transition-colors shadow-md shadow-[#0066ff]/20"
                                 title={isFrench ? 'Visiter la plateforme en direct' : 'Visit live platform'}
                               >
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                                <span>{isFrench ? 'Site officiel' : 'Live Platform'}</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
-                                <span>Live</span>
                               </a>
                             )}
                           </div>
@@ -502,11 +589,39 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                           }`}
                         >
                           <div
-                            onClick={() => onSelectProject(project)}
-                            className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40 hover:shadow-black/20 dark:hover:shadow-black/80"
+                            onClick={() => handleImageClick(project)}
+                            className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-900 border border-black/[0.08] dark:border-white/[0.08] cursor-pointer group/img shadow-2xl transition-all duration-500 hover:border-[#0066ff]/40 hover:shadow-black/20 dark:hover:shadow-black/80"
                             data-cursor="project"
-                            data-cursor-label="VIEW PROJECT"
+                            data-cursor-label="VISIT SITE"
+                            title={isFrench ? 'Cliquez pour ouvrir le site officiel en direct' : 'Click to visit official live site'}
                           >
+                            {/* Connected Browser Mockup Header */}
+                            <div className="flex items-center justify-between px-4 py-2.5 bg-[#0c0d12] border-b border-white/[0.08] text-xs font-mono text-white/70">
+                              <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+                                  <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+                                  <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
+                                </div>
+                                <span className="text-[10px] text-white/40 ml-1.5 hidden sm:inline">
+                                  {isFrench ? 'Connecté' : 'Connected'}
+                                </span>
+                              </div>
+
+                              {/* Connected URL address pill */}
+                              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[10px] sm:text-[11px] text-white/90 max-w-[240px] truncate">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                                <span className="truncate">{getCleanDomain(project.websiteUrl)}</span>
+                              </div>
+
+                              {/* Status & Live Link */}
+                              <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-semibold uppercase tracking-wider">
+                                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                                <span className="hidden sm:inline">{isFrench ? 'En direct' : 'Live'}</span>
+                                <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
+                              </div>
+                            </div>
+
                             <ProjectParallaxImage
                               src={project.coverImage}
                               alt={`Projet ${project.title}`}
@@ -524,10 +639,10 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             </div>
 
                             {/* Hover Action Badge */}
-                            <div className="absolute top-5 right-5 sm:top-6 sm:right-6 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300">
+                            <div className="absolute top-14 right-5 sm:right-6 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300">
                               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider shadow-lg shadow-[#0066ff]/40">
-                                <span>{isFrench ? 'Voir le projet' : 'Read Case'}</span>
-                                <ArrowUpRight className="w-3.5 h-3.5" />
+                                <span>{isFrench ? 'Ouvrir le site officiel' : 'Open Official Site'}</span>
+                                <ExternalLink className="w-3.5 h-3.5" />
                               </span>
                             </div>
                           </div>
