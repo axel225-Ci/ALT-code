@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Play, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
 import { AltCodeMark } from '../common/AltCodeLogo';
+import { AnimatedHeroCharacters } from './AnimatedHeroText';
 import { useMagnetic } from '../../animations/cursor/useMagnetic';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -238,9 +239,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e] dark:text-white flex flex-wrap items-baseline gap-x-4 sm:gap-x-8"
             >
-              <span>{isFrench ? 'NOUS CONCEVONS' : 'WE ARCHITECT'}</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0a0b0e] via-[#0a0b0e]/80 to-[#0a0b0e]/40 dark:from-white dark:via-white/80 dark:to-white/40">
-                {isFrench ? '& BÂTISSONS' : '& BUILD'}
+              <span id="hero-title-concevoir">
+                <AnimatedHeroCharacters
+                  key={`part1-${isFrench ? 'fr' : 'en'}`}
+                  text={isFrench ? 'NOUS CONCEVONS' : 'WE ARCHITECT'}
+                  baseDelay={0.1}
+                  charStagger={0.022}
+                />
+              </span>
+              <span
+                id="hero-title-batir"
+                className="text-transparent bg-clip-text bg-gradient-to-r from-[#0a0b0e] via-[#0066ff] to-[#0a0b0e]/50 dark:from-white dark:via-[#3385ff] dark:to-white/40 animate-text-shimmer transition-all duration-300"
+              >
+                <AnimatedHeroCharacters
+                  key={`part2-${isFrench ? 'fr' : 'en'}`}
+                  text={isFrench ? '& BÂTISSONS' : '& BUILD'}
+                  baseDelay={0.36}
+                  charStagger={0.022}
+                  hoverColor="text-[#0066ff]"
+                />
               </span>
             </motion.h1>
           </div>
@@ -256,9 +273,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="inline-flex items-center justify-center p-2 sm:p-4 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/10 dark:border-white/10 backdrop-blur-md hover:border-[#0066ff]/50 transition-colors">
                 <AltCodeMark size={56} showGlow animated />
               </div>
-              <span className="text-[#0066ff]">{isFrench ? 'PRODUITS' : 'DIGITAL'}</span>
-              <span className="italic font-light text-neutral-800 dark:text-white/90">
-                {isFrench ? 'DIGITAUX' : 'PRODUCTS'}
+              <span
+                id="hero-title-produits"
+                className="text-[#0066ff] animate-glow-blue transition-all duration-300"
+              >
+                <AnimatedHeroCharacters
+                  key={`part3-${isFrench ? 'fr' : 'en'}`}
+                  text={isFrench ? 'PRODUITS' : 'DIGITAL'}
+                  baseDelay={0.52}
+                  charStagger={0.024}
+                  hoverColor="text-[#3385ff]"
+                />
+              </span>
+              <span
+                id="hero-title-digitaux"
+                className="italic font-light text-neutral-800 dark:text-white/90 transition-all duration-300"
+              >
+                <AnimatedHeroCharacters
+                  key={`part4-${isFrench ? 'fr' : 'en'}`}
+                  text={isFrench ? 'DIGITAUX' : 'PRODUCTS'}
+                  baseDelay={0.68}
+                  charStagger={0.024}
+                />
               </span>
             </motion.div>
           </div>
@@ -266,12 +302,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Row 3: That Matter */}
           <div className="overflow-hidden">
             <motion.h2
+              id="hero-title-statement"
               initial={{ y: '100%', opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="text-[12vw] sm:text-[9vw] lg:text-[7.5vw] font-display font-extrabold uppercase tracking-tighter leading-[0.88] text-[#0a0b0e]/95 dark:text-white/95"
             >
-              {isFrench ? 'D’EXCEPTION.' : 'THAT MATTER.'}
+              <AnimatedHeroCharacters
+                key={`part5-${isFrench ? 'fr' : 'en'}`}
+                text={isFrench ? 'D’EXCEPTION.' : 'THAT MATTER.'}
+                baseDelay={0.78}
+                charStagger={0.024}
+                highlightPeriod
+              />
             </motion.h2>
           </div>
         </div>

@@ -135,3 +135,34 @@ h1, h2, h3, .font-display {
   background-image: radial-gradient(var(--border-subtle) 1px, transparent 0);
   background-size: 24px 24px;
 }
+
+/* Typography Animations */
+@keyframes textShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background-size: 220% auto;
+  animation: textShimmer 7s ease-in-out infinite;
+}
+
+@keyframes textPulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 16px rgba(0, 102, 255, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(0, 102, 255, 0.65));
+  }
+}
+
+.animate-glow-blue {
+  animation: textPulseGlow 4s ease-in-out infinite;
+}
