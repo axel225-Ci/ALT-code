@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
-import { SERVICES } from '../../data/services';
+import { getServices } from '../../data/services';
 import { ArrowUpRight, Check, Sparkles, Code2, Smartphone, Layout, Cpu, Globe } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface ServicesSectionProps {
   onOpenProjectModal: () => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectModal }) => {
-  const [activeServiceId, setActiveServiceId] = useState<string>(SERVICES[0].id);
+  const { t, language, isFrench } = useLanguage();
+  const services = getServices(language);
+  const [activeServiceId, setActiveServiceId] = useState<string>(services[0].id);
 
   const getServiceIcon = (id: string) => {
     switch (id) {
@@ -27,7 +30,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
     }
   };
 
-  const activeService = SERVICES.find((s) => s.id === activeServiceId) || SERVICES[0];
+  const activeService = services.find((s) => s.id === activeServiceId) || services[0];
 
   return (
     <section
@@ -41,18 +44,25 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
-                02 / EXPERTISE TECHNIQUE &amp; CRÉATIVE
+                {t.services.sectionNumber}
               </span>
             </div>
             <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
-              WHAT WE <span className="text-[#0066ff]">BUILD.</span>
+              {isFrench ? (
+                <>
+                  CE QUE NOUS <span className="text-[#0066ff]">CRÉONS.</span>
+                </>
+              ) : (
+                <>
+                  WHAT WE <span className="text-[#0066ff]">BUILD.</span>
+                </>
+              )}
             </h2>
           </div>
 
           <div className="max-w-md">
             <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
-              Nous intervenons à l’intersection précise du design de marque, de l’expérience produit
-              et de l’ingénierie logicielle avancée.
+              {t.services.description}
             </p>
           </div>
         </div>
@@ -61,7 +71,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-14">
           {/* Services Accordion List (Left Column) */}
           <div className="lg:col-span-6 space-y-3">
-            {SERVICES.map((service) => {
+            {services.map((service) => {
               const isSelected = activeServiceId === service.id;
 
               return (
@@ -154,7 +164,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
                   {/* Deliverables List */}
                   <div>
                     <h5 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-4">
-                      LIVRABLES CLÉS :
+                      {t.services.deliverablesTitle}
                     </h5>
                     <ul className="space-y-3">
                       {activeService.deliverables.map((item, idx) => (
@@ -174,7 +184,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
                   {/* Tech stack badges */}
                   <div>
                     <h5 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
-                      TECHNOLOGIES PRINCIPALES :
+                      {t.services.technologiesTitle}
                     </h5>
                     <div className="flex flex-wrap gap-2">
                       {activeService.technologies.map((tech) => (
@@ -194,7 +204,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenProjectM
                       onClick={onOpenProjectModal}
                       className="w-full py-4 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#0066ff]/30"
                     >
-                      <span>Initier un projet {activeService.title}</span>
+                      <span>
+                        {isFrench
+                          ? `Initier un projet ${activeService.title}`
+                          : `Start a ${activeService.title} project`}
+                      </span>
                       <ArrowUpRight className="w-4 h-4" />
                     </button>
                   </div>

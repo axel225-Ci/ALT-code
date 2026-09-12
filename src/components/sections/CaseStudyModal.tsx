@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Project } from '../../types';
 import { X, ArrowRight, ArrowLeft, ExternalLink, Github, CheckCircle2, Award, Layers } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface CaseStudyModalProps {
   project: Project | null;
@@ -18,6 +19,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   onPrevProject,
   allProjects,
 }) => {
+  const { isFrench } = useLanguage();
+
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -55,17 +58,17 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <button
             onClick={onClose}
             className="pointer-events-auto group px-4 py-2.5 rounded-full bg-white/90 dark:bg-[#08080a]/80 hover:bg-white dark:hover:bg-[#08080a] border border-black/10 dark:border-white/10 backdrop-blur-xl text-xs font-semibold uppercase tracking-wider text-[#0a0b0e] dark:text-white flex items-center gap-2 transition-all hover:border-[#0066ff]/50 shadow-xl"
-            aria-label="Retour au portfolio"
+            aria-label={isFrench ? 'Retour au portfolio' : 'Back to projects'}
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Tous les projets</span>
+            <span>{isFrench ? 'Tous les projets' : 'All Projects'}</span>
           </button>
 
           {/* Close Action */}
           <button
             onClick={onClose}
             className="pointer-events-auto p-3 rounded-full bg-white/90 dark:bg-[#08080a]/80 hover:bg-white dark:hover:bg-[#08080a] border border-black/10 dark:border-white/10 backdrop-blur-xl text-[#0a0b0e] dark:text-white hover:text-[#0066ff] dark:hover:text-[#0066ff] transition-all hover:scale-105 shadow-xl"
-            aria-label="Fermer la case study"
+            aria-label={isFrench ? 'Fermer la case study' : 'Close case study'}
           >
             <X className="w-5 h-5" />
           </button>
@@ -90,9 +93,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 {project.category}
               </span>
               <span className="px-3.5 py-1 rounded-full text-xs font-mono bg-white/20 text-white border border-white/20">
-                Année {project.year}
+                {isFrench ? `Année ${project.year}` : `Year ${project.year}`}
               </span>
-              <span className="text-xs font-mono text-white/70">Client : {project.client}</span>
+              <span className="text-xs font-mono text-white/70">
+                {isFrench ? `Client : ${project.client}` : `Client : ${project.client}`}
+              </span>
             </div>
 
             <h1 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-white mb-6">
@@ -112,7 +117,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all shadow-lg shadow-[#0066ff]/25"
                 >
-                  <span>Visiter la plateforme</span>
+                  <span>{isFrench ? 'Visiter la plateforme' : 'Visit Live Platform'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -125,7 +130,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>Dépôt GitHub</span>
+                  <span>{isFrench ? 'Dépôt GitHub' : 'GitHub Repository'}</span>
                 </a>
               )}
             </div>
@@ -159,10 +164,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
-                01 / OVERVIEW
+                {isFrench ? '01 / VUE D’ENSEMBLE' : '01 / OVERVIEW'}
               </span>
               <h2 className="text-2xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase">
-                Vision &amp; Enjeux
+                {isFrench ? 'Vision & Enjeux' : 'Vision & Objectives'}
               </h2>
             </div>
             <div className="lg:col-span-8">
@@ -179,17 +184,17 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-black/[0.08] dark:border-white/[0.08] pt-16">
             <div className="lg:col-span-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
-                02 / PROBLEM &amp; STRATEGY
+                {isFrench ? '02 / PROBLÉMATIQUE & STRATÉGIE' : '02 / PROBLEM & STRATEGY'}
               </span>
               <h2 className="text-2xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase">
-                Challenge &amp; Approche
+                {isFrench ? 'Challenge & Approche' : 'Challenge & Approach'}
               </h2>
             </div>
             <div className="lg:col-span-8 space-y-8">
               <div className="p-6 sm:p-8 rounded-2xl bg-red-500/[0.04] border border-red-500/20">
                 <h3 className="text-sm font-mono uppercase tracking-wider text-red-500 dark:text-red-400 font-semibold mb-3 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                  Le Défi Initial
+                  {isFrench ? 'Le Défi Initial' : 'The Initial Challenge'}
                 </h3>
                 <p className="text-neutral-700 dark:text-[#8e92a4] leading-relaxed text-sm sm:text-base">
                   {project.challenge}
@@ -199,7 +204,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               <div className="p-6 sm:p-8 rounded-2xl bg-[#0066ff]/[0.04] border border-[#0066ff]/20">
                 <h3 className="text-sm font-mono uppercase tracking-wider text-[#0066ff] font-semibold mb-3 flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff]" />
-                  L’Approche ALT-code
+                  {isFrench ? 'L’Approche ALT-code' : 'The ALT-code Approach'}
                 </h3>
                 <p className="text-neutral-700 dark:text-white/90 leading-relaxed text-sm sm:text-base">
                   {project.approach}
@@ -212,10 +217,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-black/[0.08] dark:border-white/[0.08] pt-16">
             <div className="lg:col-span-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
-                03 / THE DELIVERABLE
+                {isFrench ? '03 / LIVRABLE & SOLUTION' : '03 / THE DELIVERABLE'}
               </span>
               <h2 className="text-2xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase">
-                La Solution Déployée
+                {isFrench ? 'La Solution Déployée' : 'The Deployed Solution'}
               </h2>
             </div>
             <div className="lg:col-span-8 space-y-6">
@@ -225,7 +230,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
               <div className="pt-4 space-y-3">
                 <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-4">
-                  FONCTIONNALITÉS &amp; INNOVATIONS CLÉS :
+                  {isFrench ? 'FONCTIONNALITÉS & INNOVATIONS CLÉS :' : 'KEY FEATURES & INNOVATIONS :'}
                 </h4>
                 {project.keyFeatures.map((feat, i) => (
                   <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/[0.04] dark:border-transparent">
@@ -241,10 +246,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-black/[0.08] dark:border-white/[0.08] pt-16">
             <div className="lg:col-span-4">
               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
-                04 / STACK
+                {isFrench ? '04 / STACK TECHNIQUE' : '04 / TECH STACK'}
               </span>
               <h2 className="text-2xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase">
-                Architecture Technique
+                {isFrench ? 'Architecture Technique' : 'Technical Architecture'}
               </h2>
             </div>
             <div className="lg:col-span-8">
@@ -266,10 +271,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           {project.gallery && project.gallery.length > 0 && (
             <div className="border-t border-black/[0.08] dark:border-white/[0.08] pt-16">
               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
-                05 / GALLERY
+                {isFrench ? '05 / GALERIE VISUELLE' : '05 / VISUAL GALLERY'}
               </span>
               <h2 className="text-3xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase mb-8">
-                Interfaces &amp; Rendu Produit
+                {isFrench ? 'Interfaces & Rendu Produit' : 'Interfaces & Product Renders'}
               </h2>
 
               <div className="space-y-12">
@@ -331,14 +336,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         <div className="border-t border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#0c0d12] py-20 px-5 sm:px-12 text-center transition-colors">
           <div className="max-w-4xl mx-auto">
             <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-4">
-              PROJET SUIVANT
+              {isFrench ? 'PROJET SUIVANT' : 'NEXT PROJECT'}
             </span>
 
             <div
               onClick={() => onNextProject(nextProject.id)}
               className="group cursor-pointer inline-block"
               data-cursor="project"
-              data-cursor-label="NEXT CASE"
+              data-cursor-label={isFrench ? 'PROJET SUIVANT' : 'NEXT CASE'}
             >
               <h3 className="text-4xl sm:text-6xl lg:text-7xl font-display font-extrabold uppercase tracking-tight text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] transition-colors flex items-center justify-center gap-4 sm:gap-6">
                 <span>{nextProject.title}</span>
@@ -360,7 +365,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 onClick={onClose}
                 className="px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-[#0a0b0e] dark:text-white bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 transition-colors"
               >
-                Fermer
+                {isFrench ? 'Fermer' : 'Close'}
               </button>
               <button
                 onClick={() => onNextProject(nextProject.id)}

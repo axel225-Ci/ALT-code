@@ -4,6 +4,7 @@ import { ArrowUpRight, Sparkles, Filter, ExternalLink, Github } from 'lucide-rea
 import { motion, AnimatePresence } from 'motion/react';
 import { SplitTextReveal } from '../../animations/typography/SplitTextReveal';
 import { ProjectParallaxImage } from '../../animations/projects/ProjectParallaxImage';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface WorkSectionProps {
   projects: Project[];
@@ -16,21 +17,44 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
   onSelectProject,
   onOpenProjectModal,
 }) => {
+  const { t, isFrench } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const categories = [
-    { id: 'all', label: 'Tous les projets' },
-    { id: 'Education Platform', label: 'Éducation' },
-    { id: 'Mobile Experience', label: 'Mobile' },
-    { id: 'Financial Management', label: 'Fintech' },
-    { id: 'Smart Urban Platform', label: 'IoT & Smart City' },
-    { id: 'Luxury Hospitality', label: 'Hospitality & Luxury' },
+    {
+      id: 'all',
+      label: isFrench ? 'Tous les projets' : 'All Projects',
+      match: () => true,
+    },
+    {
+      id: 'education',
+      label: isFrench ? 'Éducation' : 'Education',
+      match: (cat: string) => cat.toLowerCase().includes('educ') || cat.toLowerCase().includes('éduc'),
+    },
+    {
+      id: 'mobile',
+      label: isFrench ? 'Mobile' : 'Mobile',
+      match: (cat: string) => cat.toLowerCase().includes('mobile'),
+    },
+    {
+      id: 'fintech',
+      label: isFrench ? 'Fintech' : 'Fintech',
+      match: (cat: string) => cat.toLowerCase().includes('finan') || cat.toLowerCase().includes('gestion'),
+    },
+    {
+      id: 'iot',
+      label: isFrench ? 'IoT & Smart City' : 'IoT & Smart City',
+      match: (cat: string) => cat.toLowerCase().includes('urban') || cat.toLowerCase().includes('urbaine'),
+    },
+    {
+      id: 'hospitality',
+      label: isFrench ? 'Hospitality & Luxury' : 'Hospitality & Luxury',
+      match: (cat: string) => cat.toLowerCase().includes('luxury') || cat.toLowerCase().includes('luxe') || cat.toLowerCase().includes('hôtellerie'),
+    },
   ];
 
-  const filteredProjects =
-    selectedCategory === 'all'
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+  const currentFilter = categories.find((c) => c.id === selectedCategory) || categories[0];
+  const filteredProjects = projects.filter((p) => currentFilter.match(p.category));
 
   return (
     <section id="work" className="relative py-28 sm:py-36 px-5 sm:px-8 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300">
@@ -41,21 +65,20 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
-                01 / PORTFOLIO SÉLECTIONNÉ
+                {t.work.sectionNumber}
               </span>
             </div>
             <SplitTextReveal
               as="h2"
               className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white"
             >
-              SELECTED WORK.
+              {isFrench ? 'PROJETS CHOISIS.' : 'SELECTED WORK.'}
             </SplitTextReveal>
           </div>
 
           <div className="max-w-md">
             <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
-              Une sélection de case studies d’envergure où chaque pixel et chaque ligne de code ont
-              été conçus pour résoudre un problème critique et élever la perception de la marque.
+              {t.work.description}
             </p>
           </div>
         </div>
@@ -64,7 +87,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         <div className="flex items-center gap-2 py-8 overflow-x-auto no-scrollbar">
           <div className="flex items-center gap-1 text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mr-3 shrink-0">
             <Filter className="w-3.5 h-3.5 text-[#0066ff]" />
-            <span>FILTRER :</span>
+            <span>{isFrench ? 'FILTRER :' : 'FILTER :'}</span>
           </div>
           {categories.map((cat) => (
             <button
@@ -169,7 +192,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                           data-cursor-label="OPEN"
                         >
                           <span className="border-b border-black/30 dark:border-white/30 group-hover/btn:border-[#0066ff] pb-1 transition-colors">
-                            Explore Case Study
+                            {isFrench ? 'Explorer la Case Study' : 'Explore Case Study'}
                           </span>
                           <div className="w-8 h-8 rounded-full bg-black/[0.06] dark:bg-white/[0.06] group-hover/btn:bg-[#0066ff] flex items-center justify-center transition-all duration-300 group-hover/btn:scale-110">
                             <ArrowUpRight className="w-4 h-4 text-[#0a0b0e] dark:text-white group-hover/btn:text-white transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
@@ -182,7 +205,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
-                            title="Visiter le site"
+                            title={isFrench ? 'Visiter la plateforme en direct' : 'Visit live platform'}
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                             <span>Live</span>
@@ -195,7 +218,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white flex items-center gap-1.5 transition-colors"
-                            title="Consulter le code source"
+                            title={isFrench ? 'Consulter le code source' : 'View source code'}
                           >
                             <Github className="w-3.5 h-3.5" />
                             <span>Code</span>
@@ -237,7 +260,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                           {/* Hover Action Badge */}
                           <div className="absolute top-5 right-5 sm:top-6 sm:right-6 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300">
                             <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0066ff] text-white text-xs font-semibold uppercase tracking-wider shadow-lg shadow-[#0066ff]/40">
-                              <span>Read Case</span>
+                              <span>{isFrench ? 'Voir le projet' : 'Read Case'}</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </span>
                           </div>
@@ -255,14 +278,17 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         <div className="mt-32 p-8 sm:p-12 rounded-3xl bg-neutral-100 dark:bg-gradient-to-br dark:from-[#0f1015] dark:to-[#14151d] border border-black/[0.08] dark:border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-8 transition-colors">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium block mb-2">
-              VOTRE PROJET ICI
+              {isFrench ? 'VOTRE PROJET ICI' : 'YOUR PROJECT HERE'}
             </span>
             <h4 className="text-2xl sm:text-3xl font-display font-bold text-[#0a0b0e] dark:text-white">
-              Vous avez un produit digital ambitieux à lancer ?
+              {isFrench
+                ? 'Vous avez un produit digital ambitieux à lancer ?'
+                : 'Have an ambitious digital product to launch?'}
             </h4>
             <p className="text-sm text-neutral-600 dark:text-[#8e92a4] mt-2 max-w-lg">
-              Nous construisons des architectures pérennes et des expériences dont vos utilisateurs
-              se souviendront.
+              {isFrench
+                ? 'Nous construisons des architectures pérennes et des expériences dont vos utilisateurs se souviendront.'
+                : 'We engineer enduring architectures and immersive experiences that your users will remember.'}
             </p>
           </div>
 
@@ -271,7 +297,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
             className="shrink-0 px-8 py-4 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all shadow-xl shadow-[#0066ff]/25 hover:shadow-[#0066ff]/40 flex items-center gap-3"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Lancer un projet ensemble</span>
+            <span>{isFrench ? 'Lancer un projet ensemble' : 'Launch a project together'}</span>
           </button>
         </div>
       </div>

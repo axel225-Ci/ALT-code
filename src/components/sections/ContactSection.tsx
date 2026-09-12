@@ -1,13 +1,16 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Copy, Check, MessageSquare, Mail, MapPin, Send, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const ContactSection: React.FC = () => {
+  const { t, isFrench } = useLanguage();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
-    projectType: 'Web Platform & Experience',
+    projectType: isFrench ? 'Plateforme Web & Expérience' : 'Web Platform & Experience',
     budget: '$15k - $30k',
     message: '',
   });
@@ -16,13 +19,21 @@ export const ContactSection: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
-  const projectTypes = [
-    'Web Platform & Experience',
-    'Mobile Application (iOS / Android)',
-    'Digital Product MVP',
-    'UI/UX Design System',
-    'Custom Cloud Infrastructure',
-  ];
+  const projectTypes = isFrench
+    ? [
+        'Plateforme Web & Expérience',
+        'Application Mobile (iOS / Android)',
+        'MVP Produit Digital',
+        'Design System UI/UX',
+        'Infrastructure Cloud Sur-Mesure',
+      ]
+    : [
+        'Web Platform & Experience',
+        'Mobile Application (iOS / Android)',
+        'Digital Product MVP',
+        'UI/UX Design System',
+        'Custom Cloud Infrastructure',
+      ];
 
   const budgetRanges = ['< $10k', '$10k - $25k', '$25k - $50k', '$50k+'];
 
@@ -54,18 +65,26 @@ export const ContactSection: React.FC = () => {
           <div className="flex items-center gap-3 mb-6">
             <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
             <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
-              06 / INITIATION DE PROJET
+              {t.contact.sectionNumber}
             </span>
           </div>
 
           <h2 className="text-5xl sm:text-7xl lg:text-9xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white leading-[0.9]">
-            HAVE AN IDEA? <br />
-            <span className="text-[#0066ff]">LET'S BUILD IT.</span>
+            {isFrench ? (
+              <>
+                UNE IDÉE ? <br />
+                <span className="text-[#0066ff]">CONSTRUISONS-LA.</span>
+              </>
+            ) : (
+              <>
+                HAVE AN IDEA? <br />
+                <span className="text-[#0066ff]">LET'S BUILD IT.</span>
+              </>
+            )}
           </h2>
 
           <p className="text-base sm:text-xl text-neutral-600 dark:text-[#8e92a4] font-light max-w-2xl mt-8 leading-relaxed">
-            Parlez-nous de votre vision, de vos ambitions ou de vos blocages techniques. Nous
-            répondons sous 24h ouvrées avec une première analyse d’approche.
+            {t.contact.description}
           </p>
         </div>
 
@@ -75,7 +94,7 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-6">
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] block">
-                CANAUX DIRECTS
+                {isFrench ? 'CANAUX DIRECTS' : 'DIRECT CHANNELS'}
               </span>
 
               {/* Email Copy Card */}
@@ -86,11 +105,11 @@ export const ContactSection: React.FC = () => {
                 <div className="flex items-center justify-between text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-2">
                   <span className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-[#0066ff]" />
-                    <span>EMAIL DU STUDIO</span>
+                    <span>{isFrench ? 'EMAIL DU STUDIO' : 'STUDIO EMAIL'}</span>
                   </span>
                   <span className="text-[#0066ff] flex items-center gap-1">
                     {copiedEmail ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    {copiedEmail ? 'Copié !' : 'Copier'}
+                    {copiedEmail ? (isFrench ? 'Copié !' : 'Copied!') : isFrench ? 'Copier' : 'Copy'}
                   </span>
                 </div>
                 <div className="text-lg sm:text-xl font-display font-bold text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] transition-colors">
@@ -100,7 +119,11 @@ export const ContactSection: React.FC = () => {
 
               {/* WhatsApp Direct */}
               <a
-                href="https://wa.me/33600000000?text=Bonjour%20ALT-code%2C%20je%20souhaite%20discuter%20d%27un%20projet%20digital."
+                href={
+                  isFrench
+                    ? "https://wa.me/33600000000?text=Bonjour%20ALT-code%2C%20je%20souhaite%20discuter%20d%27un%20projet%20digital."
+                    : "https://wa.me/33600000000?text=Hello%20ALT-code%2C%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-6 rounded-2xl bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] hover:border-emerald-500/50 transition-all block group shadow-sm dark:shadow-none"
@@ -108,15 +131,15 @@ export const ContactSection: React.FC = () => {
                 <div className="flex items-center justify-between text-xs font-mono text-emerald-600 dark:text-emerald-400 mb-2">
                   <span className="flex items-center gap-2">
                     <MessageSquare className="w-4 h-4" />
-                    <span>WHATSAPP DIRECT</span>
+                    <span>{isFrench ? 'WHATSAPP DIRECT' : 'DIRECT WHATSAPP'}</span>
                   </span>
                   <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>
                 <div className="text-base sm:text-lg font-display font-bold text-[#0a0b0e] dark:text-white">
-                  Échanger sur WhatsApp avec un Partner
+                  {isFrench ? 'Échanger sur WhatsApp avec un Partner' : 'Chat on WhatsApp with a Studio Partner'}
                 </div>
                 <div className="text-xs text-neutral-500 dark:text-[#8e92a4] mt-1 font-mono">
-                  Réponse rapide en direct • Paris &amp; Abidjan
+                  {isFrench ? 'Réponse rapide en direct • Paris & Abidjan' : 'Fast direct response • Paris & Abidjan'}
                 </div>
               </a>
 
@@ -124,7 +147,7 @@ export const ContactSection: React.FC = () => {
               <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] shadow-sm dark:shadow-none">
                 <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-3">
                   <MapPin className="w-4 h-4 text-[#0066ff]" />
-                  <span>PRESENCE DU STUDIO</span>
+                  <span>{isFrench ? 'PRÉSENCE DU STUDIO' : 'STUDIO HUBS'}</span>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -155,18 +178,28 @@ export const ContactSection: React.FC = () => {
                       <CheckCircle2 className="w-8 h-8" />
                     </div>
                     <h3 className="text-3xl font-display font-bold text-[#0a0b0e] dark:text-white uppercase">
-                      Brief reçu avec succès
+                      {isFrench ? 'Brief reçu avec succès' : 'Brief Received Successfully'}
                     </h3>
                     <p className="text-neutral-600 dark:text-[#8e92a4] text-sm max-w-md mx-auto leading-relaxed">
-                      Merci <strong className="text-[#0a0b0e] dark:text-white">{formData.name}</strong>. Un lead partner
-                      d’ALT-code analyse votre demande et vous recontacte à l’adresse{' '}
-                      <strong className="text-[#0a0b0e] dark:text-white">{formData.email}</strong> d’ici 24 heures.
+                      {isFrench ? (
+                        <>
+                          Merci <strong className="text-[#0a0b0e] dark:text-white">{formData.name}</strong>. Un lead partner
+                          d’ALT-code analyse votre demande et vous recontacte à l’adresse{' '}
+                          <strong className="text-[#0a0b0e] dark:text-white">{formData.email}</strong> d’ici 24 heures.
+                        </>
+                      ) : (
+                        <>
+                          Thank you <strong className="text-[#0a0b0e] dark:text-white">{formData.name}</strong>. An ALT-code
+                          lead partner is analyzing your brief and will contact you at{' '}
+                          <strong className="text-[#0a0b0e] dark:text-white">{formData.email}</strong> within 24 hours.
+                        </>
+                      )}
                     </p>
                     <button
                       onClick={() => setIsSubmitted(false)}
                       className="px-6 py-2.5 rounded-full text-xs font-mono text-neutral-600 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white bg-black/[0.05] dark:bg-white/[0.05] border border-black/10 dark:border-white/10"
                     >
-                      Envoyer un autre message
+                      {isFrench ? 'Envoyer un autre message' : 'Send another message'}
                     </button>
                   </motion.div>
                 ) : (
@@ -174,7 +207,7 @@ export const ContactSection: React.FC = () => {
                     {/* Project Type Selector */}
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
-                        TYPE DE PROJET :
+                        {isFrench ? 'TYPE DE PROJET :' : 'PROJECT TYPE :'}
                       </label>
                       <div className="flex flex-wrap gap-2">
                         {projectTypes.map((type) => (
@@ -198,7 +231,7 @@ export const ContactSection: React.FC = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
-                          VOTRE NOM *
+                          {isFrench ? 'VOTRE NOM *' : 'YOUR NAME *'}
                         </label>
                         <input
                           type="text"
@@ -212,7 +245,7 @@ export const ContactSection: React.FC = () => {
 
                       <div>
                         <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
-                          EMAIL PROFESSIONNEL *
+                          {isFrench ? 'EMAIL PROFESSIONNEL *' : 'WORK EMAIL *'}
                         </label>
                         <input
                           type="email"
@@ -228,7 +261,7 @@ export const ContactSection: React.FC = () => {
                     {/* Company */}
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
-                        ENTREPRISE / ORGANISATION
+                        {isFrench ? 'ENTREPRISE / ORGANISATION' : 'COMPANY / ORGANIZATION'}
                       </label>
                       <input
                         type="text"
@@ -242,7 +275,7 @@ export const ContactSection: React.FC = () => {
                     {/* Budget Range Selection */}
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
-                        ENVELOPPE BUDGÉTAIRE ESTIMÉE :
+                        {isFrench ? 'ENVELOPPE BUDGÉTAIRE ESTIMÉE :' : 'ESTIMATED BUDGET RANGE :'}
                       </label>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {budgetRanges.map((range) => (
@@ -265,14 +298,18 @@ export const ContactSection: React.FC = () => {
                     {/* Project Message */}
                     <div>
                       <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-2">
-                        DÉTAILS DU PROJET OU ENJEUX *
+                        {isFrench ? 'DÉTAILS DU PROJET OU ENJEUX *' : 'PROJECT DETAILS OR CHALLENGES *'}
                       </label>
                       <textarea
                         required
                         rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="Décrivez votre vision, vos objectifs clés, les utilisateurs cibles et vos échéances idéales..."
+                        placeholder={
+                          isFrench
+                            ? 'Décrivez votre vision, vos objectifs clés, les utilisateurs cibles et vos échéances idéales...'
+                            : 'Describe your vision, key goals, target audience, and ideal timeline...'
+                        }
                         className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm resize-none"
                       />
                     </div>
@@ -284,11 +321,11 @@ export const ContactSection: React.FC = () => {
                       className="w-full py-4 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] disabled:opacity-50 transition-all flex items-center justify-center gap-3 shadow-xl shadow-[#0066ff]/30"
                     >
                       {isSubmitting ? (
-                        <span>Transmission au studio...</span>
+                        <span>{isFrench ? 'Transmission au studio...' : 'Transmitting to studio...'}</span>
                       ) : (
                         <>
                           <Sparkles className="w-4 h-4" />
-                          <span>Soumettre mon projet au studio</span>
+                          <span>{isFrench ? 'Soumettre mon projet au studio' : 'Submit project brief to studio'}</span>
                           <Send className="w-3.5 h-3.5 ml-1" />
                         </>
                       )}

@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { TECHNOLOGIES } from '../../data/technologies';
+import { getTechnologies } from '../../data/technologies';
 import { AltCodeMark } from '../common/AltCodeLogo';
 import { Layers, Terminal, Sparkles, Filter, Code2, Database, Cloud } from 'lucide-react';
 import { motion } from 'motion/react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const TechStackSection: React.FC = () => {
+  const { t, language, isFrench } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeTech, setActiveTech] = useState<string>('React');
 
+  const technologies = getTechnologies(language);
+
   const categories = [
-    { id: 'all', label: 'Toutes les technos' },
+    { id: 'all', label: isFrench ? 'Toutes les technos' : 'All Technologies' },
     { id: 'frontend', label: 'Frontend & Creative' },
     { id: 'mobile', label: 'Mobile' },
     { id: 'backend', label: 'Backend & Data' },
@@ -18,10 +22,10 @@ export const TechStackSection: React.FC = () => {
 
   const filteredTech =
     selectedCategory === 'all'
-      ? TECHNOLOGIES
-      : TECHNOLOGIES.filter((t) => t.category === selectedCategory);
+      ? technologies
+      : technologies.filter((t) => t.category === selectedCategory);
 
-  const currentTechData = TECHNOLOGIES.find((t) => t.name === activeTech) || TECHNOLOGIES[0];
+  const currentTechData = technologies.find((t) => t.name === activeTech) || technologies[0];
 
   return (
     <section
@@ -35,18 +39,25 @@ export const TechStackSection: React.FC = () => {
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
-                05 / ECOSYSTÈME TECHNOLOGIQUE
+                {t.tech.sectionNumber}
               </span>
             </div>
             <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
-              ENGINEERING <span className="text-[#0066ff]">STACK.</span>
+              {isFrench ? (
+                <>
+                  STACK <span className="text-[#0066ff]">TECHNIQUE.</span>
+                </>
+              ) : (
+                <>
+                  ENGINEERING <span className="text-[#0066ff]">STACK.</span>
+                </>
+              )}
             </h2>
           </div>
 
           <div className="max-w-md">
             <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
-              Nous sélectionnons chaque brique logicielle pour sa vitesse, sa robustesse et sa
-              pérennité. Pas d'effet de mode éphémère : uniquement des outils de production éprouvés.
+              {t.tech.description}
             </p>
           </div>
         </div>
@@ -121,8 +132,14 @@ export const TechStackSection: React.FC = () => {
 
             {/* Footer indicator */}
             <div className="flex items-center justify-between text-[11px] font-mono text-neutral-500 dark:text-[#8e92a4] border-t border-black/[0.06] dark:border-white/[0.06] pt-4 relative z-10">
-              <span>Sélectionnez ou survolez un outil pour afficher son rôle</span>
-              <span className="text-[#0066ff]">{filteredTech.length} technologies actives</span>
+              <span>
+                {isFrench
+                  ? 'Sélectionnez ou survolez un outil pour afficher son rôle'
+                  : 'Select or hover an engineering component to inspect its role'}
+              </span>
+              <span className="text-[#0066ff]">
+                {filteredTech.length} {isFrench ? 'technologies actives' : 'active technologies'}
+              </span>
             </div>
           </div>
 
@@ -130,10 +147,10 @@ export const TechStackSection: React.FC = () => {
           <div className="lg:col-span-4 p-8 rounded-3xl bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] shadow-xl transition-colors">
             <div className="flex items-center justify-between pb-6 border-b border-black/[0.08] dark:border-white/[0.08] mb-6">
               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff]">
-                TECH INSPECTOR
+                {isFrench ? 'INSPECTEUR TECHNIQUE' : 'TECH INSPECTOR'}
               </span>
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase bg-black/[0.04] text-neutral-700 border border-black/10 dark:bg-white/[0.06] dark:text-white/80 dark:border-white/10">
-                Niveau : {currentTechData.level}
+                {isFrench ? 'Niveau :' : 'Level :'} {currentTechData.level}
               </span>
             </div>
 
@@ -143,7 +160,7 @@ export const TechStackSection: React.FC = () => {
               </h3>
 
               <div className="inline-block px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-[#0066ff]/10 text-[#0066ff] border border-[#0066ff]/20">
-                Catégorie : {currentTechData.category}
+                {isFrench ? 'Catégorie :' : 'Category :'} {currentTechData.category}
               </div>
 
               <p className="text-sm text-neutral-600 dark:text-[#8e92a4] leading-relaxed pt-2">
@@ -153,11 +170,12 @@ export const TechStackSection: React.FC = () => {
               <div className="p-4 rounded-xl bg-black/[0.02] dark:bg-white/[0.02] border border-black/[0.05] dark:border-white/[0.05] space-y-2 mt-6">
                 <div className="text-xs font-mono text-neutral-800 dark:text-white/80 flex items-center gap-2">
                   <Terminal className="w-3.5 h-3.5 text-[#0066ff]" />
-                  <span>Standard ALT-code :</span>
+                  <span>{isFrench ? 'Standard ALT-code :' : 'ALT-code Standard :'}</span>
                 </div>
                 <p className="text-xs text-neutral-600 dark:text-[#8e92a4]">
-                  Utilisé dans nos case studies de référence avec CI/CD automatisé, tests unitaires et
-                  monitoring de performance en direct.
+                  {isFrench
+                    ? 'Utilisé dans nos case studies de référence avec CI/CD automatisé, tests unitaires et monitoring de performance en direct.'
+                    : 'Standardized across benchmark commissions with automated CI/CD pipelines, unit testing, and live APM performance monitoring.'}
                 </p>
               </div>
             </div>

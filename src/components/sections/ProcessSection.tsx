@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { PROCESS_STEPS } from '../../data/process';
+import { getProcessSteps } from '../../data/process';
 import { Clock, CheckCircle, ArrowRight, Layers, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { useLanguage } from '../../context/LanguageContext';
 
 export const ProcessSection: React.FC = () => {
+  const { t, language, isFrench } = useLanguage();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
-  const activeStep = PROCESS_STEPS[activeStepIndex];
+  const steps = getProcessSteps(language);
+  const activeStep = steps[activeStepIndex] || steps[0];
 
   return (
     <section
@@ -20,18 +23,25 @@ export const ProcessSection: React.FC = () => {
             <div className="flex items-center gap-3 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#0066ff]" />
               <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
-                04 / MÉTHODOLOGIE &amp; CADENCE
+                {t.process.sectionNumber}
               </span>
             </div>
             <h2 className="text-5xl sm:text-7xl lg:text-8xl font-display font-extrabold uppercase tracking-tighter text-[#0a0b0e] dark:text-white">
-              HOW WE <span className="text-[#0066ff]">WORK.</span>
+              {isFrench ? (
+                <>
+                  NOTRE <span className="text-[#0066ff]">MÉTHODE.</span>
+                </>
+              ) : (
+                <>
+                  HOW WE <span className="text-[#0066ff]">WORK.</span>
+                </>
+              )}
             </h2>
           </div>
 
           <div className="max-w-md">
             <p className="text-neutral-600 dark:text-[#8e92a4] text-sm sm:text-base leading-relaxed">
-              Un processus itératif éprouvé qui élimine l’incertitude, garantit une vitesse
-              d’exécution élevée et maintient une transparence totale à chaque jalon.
+              {t.process.description}
             </p>
           </div>
         </div>
@@ -39,7 +49,7 @@ export const ProcessSection: React.FC = () => {
         {/* Step Progress Navigation Bar */}
         <div className="pt-12 pb-8">
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            {PROCESS_STEPS.map((step, idx) => {
+            {steps.map((step, idx) => {
               const isCurrent = idx === activeStepIndex;
               const isPast = idx < activeStepIndex;
 
@@ -125,7 +135,7 @@ export const ProcessSection: React.FC = () => {
                 {/* Deliverables Checklist */}
                 <div className="pt-4 space-y-3">
                   <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4]">
-                    LIVRABLES FORMELS EN FIN DE PHASE :
+                    {t.process.deliverablesTitle}
                   </h4>
                   {activeStep.deliverables.map((item, idx) => (
                     <div
@@ -145,14 +155,17 @@ export const ProcessSection: React.FC = () => {
               <div className="lg:col-span-5 flex flex-col justify-between h-full bg-black/[0.02] dark:bg-white/[0.02] p-8 rounded-2xl border border-black/[0.06] dark:border-white/[0.06]">
                 <div>
                   <span className="text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] block mb-4">
-                    ENGAGEMENT ALT-CODE
+                    {isFrench ? 'ENGAGEMENT ALT-CODE' : 'ALT-CODE COMMITMENT'}
                   </span>
                   <div className="text-lg font-display text-[#0a0b0e] dark:text-white font-semibold leading-relaxed mb-4">
-                    Pas d’effet tunnel. Démos interactives hebdomadaires et accès continu au dépôt de code et aux maquettes.
+                    {isFrench
+                      ? 'Pas d’effet tunnel. Démos interactives hebdomadaires et accès continu au dépôt de code et aux maquettes.'
+                      : 'Zero black box. Weekly interactive demos, continuous staging deployments, and direct repository access.'}
                   </div>
                   <p className="text-xs text-neutral-600 dark:text-[#8e92a4] leading-relaxed">
-                    Vous interagissez directement avec les concepteurs et développeurs de votre
-                    produit, sans filtre managérial.
+                    {isFrench
+                      ? 'Vous interagissez directement avec les concepteurs et développeurs de votre produit, sans filtre managérial.'
+                      : 'You collaborate directly with the engineers and designers building your product, without managerial intermediaries.'}
                   </p>
                 </div>
 
@@ -162,17 +175,17 @@ export const ProcessSection: React.FC = () => {
                     onClick={() => setActiveStepIndex((prev) => Math.max(0, prev - 1))}
                     className="px-4 py-2 rounded-lg text-xs font-mono text-neutral-500 dark:text-[#8e92a4] hover:text-[#0a0b0e] dark:hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                   >
-                    ← Phase précédente
+                    {isFrench ? '← Phase précédente' : '← Previous phase'}
                   </button>
 
                   <button
-                    disabled={activeStepIndex === PROCESS_STEPS.length - 1}
+                    disabled={activeStepIndex === steps.length - 1}
                     onClick={() =>
-                      setActiveStepIndex((prev) => Math.min(PROCESS_STEPS.length - 1, prev + 1))
+                      setActiveStepIndex((prev) => Math.min(steps.length - 1, prev + 1))
                     }
                     className="px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] disabled:opacity-30 disabled:cursor-not-allowed transition-all flex items-center gap-2"
                   >
-                    <span>Phase suivante</span>
+                    <span>{isFrench ? 'Phase suivante' : 'Next phase'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>

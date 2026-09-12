@@ -3,6 +3,8 @@ import { AltCodeLogo } from './AltCodeLogo';
 import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageToggle } from './LanguageToggle';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface NavbarProps {
   onOpenProjectModal: () => void;
@@ -10,6 +12,7 @@ interface NavbarProps {
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSection }) => {
+  const { t } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -23,11 +26,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
   }, []);
 
   const navItems = [
-    { label: 'Work', href: '#work', id: 'work' },
-    { label: 'Services', href: '#services', id: 'services' },
-    { label: 'Studio', href: '#studio', id: 'studio' },
-    { label: 'Process', href: '#process', id: 'process' },
-    { label: 'Contact', href: '#contact', id: 'contact' },
+    { label: t.nav.work, href: '#work', id: 'work' },
+    { label: t.nav.services, href: '#services', id: 'services' },
+    { label: t.nav.studio, href: '#studio', id: 'studio' },
+    { label: t.nav.process, href: '#process', id: 'process' },
+    { label: t.nav.contact, href: '#contact', id: 'contact' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -92,8 +95,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
             })}
           </nav>
 
-          {/* Right Action / CTA & Discreet Theme Toggle */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right Action / CTA & Discreet Theme + Language Toggles */}
+          <div className="hidden md:flex items-center gap-2.5">
+            <LanguageToggle compact={true} />
             <ThemeToggle compact={true} />
 
             <button
@@ -101,13 +105,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
               id="nav-cta-start-project"
               className="group relative inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all duration-300 shadow-lg shadow-[#0066ff]/25 hover:shadow-[#0066ff]/40 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span>Start a project</span>
+              <span>{t.nav.cta}</span>
               <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="flex items-center gap-2 md:hidden">
+            <LanguageToggle compact={true} />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               id="mobile-menu-toggle"
@@ -134,7 +139,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
             {/* Top Bar inside mobile menu */}
             <div className="flex items-center justify-between pb-6 border-b border-black/10 dark:border-white/10">
               <AltCodeLogo size={32} />
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <LanguageToggle compact={true} />
                 <ThemeToggle compact={true} />
                 <button
                   onClick={() => setMobileMenuOpen(false)}
@@ -156,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.1 + idx * 0.08, duration: 0.4 }}
-                  className="text-4xl sm:text-5xl font-display font-bold uppercase tracking-tight text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white hover:translate-x-3 transition-all flex items-baseline gap-4"
+                  className="text-3xl sm:text-4xl font-display font-bold uppercase tracking-tight text-neutral-800 dark:text-white/80 hover:text-black dark:hover:text-white hover:translate-x-3 transition-all flex items-baseline gap-4"
                 >
                   <span className="text-xs font-mono text-[#0066ff]">0{idx + 1}</span>
                   <span>{item.label}</span>
@@ -174,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
                 className="w-full py-4 rounded-xl text-center text-sm font-semibold uppercase tracking-wider text-white bg-[#0066ff] hover:bg-[#1a75ff] transition-all flex items-center justify-center gap-2 shadow-xl shadow-[#0066ff]/30"
               >
                 <Sparkles className="w-4 h-4" />
-                <span>Start a project →</span>
+                <span>{t.nav.cta} →</span>
               </button>
 
               <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-[#8e92a4] pt-2">

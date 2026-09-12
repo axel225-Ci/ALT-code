@@ -2,12 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { AltCodeLogo } from './AltCodeLogo';
 import { ArrowUp, Github, Linkedin, Twitter, Mail, ArrowUpRight } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface FooterProps {
   onOpenProjectModal: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
+  const { t, isFrench } = useLanguage();
   const [parisTime, setParisTime] = useState('');
   const [abidjanTime, setAbidjanTime] = useState('');
 
@@ -15,7 +17,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
     const updateClocks = () => {
       const now = new Date();
       setParisTime(
-        now.toLocaleTimeString('fr-FR', {
+        now.toLocaleTimeString(isFrench ? 'fr-FR' : 'en-US', {
           timeZone: 'Europe/Paris',
           hour: '2-digit',
           minute: '2-digit',
@@ -23,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
         })
       );
       setAbidjanTime(
-        now.toLocaleTimeString('fr-FR', {
+        now.toLocaleTimeString(isFrench ? 'fr-FR' : 'en-US', {
           timeZone: 'Africa/Abidjan',
           hour: '2-digit',
           minute: '2-digit',
@@ -35,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
     updateClocks();
     const interval = setInterval(updateClocks, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isFrench]);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -55,28 +57,33 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
           <div className="lg:col-span-5 space-y-6">
             <AltCodeLogo size={40} showGlow />
             <p className="text-sm text-neutral-600 dark:text-[#8e92a4] max-w-sm leading-relaxed font-light">
-              Studio digital &amp; agence de création numérique internationale. Nous façonnons des
-              produits technologiques audacieux avec une rigueur d’ingénierie sans compromis.
+              {isFrench
+                ? 'Studio digital & agence de création numérique internationale. Nous façonnons des produits technologiques audacieux avec une rigueur d’ingénierie sans compromis.'
+                : 'International digital studio & creative engineering collective. We architect and build bold digital products with uncompromising engineering rigor.'}
             </p>
 
             <div className="flex items-center gap-3 pt-2">
               <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
               <span className="text-xs font-mono text-neutral-700 dark:text-white/70">
-                Disponibilité studio : Prêts pour de nouveaux défis
+                {isFrench
+                  ? 'Disponibilité studio : Prêts pour de nouveaux défis'
+                  : 'Studio availability : Accepting new high-impact commissions'}
               </span>
             </div>
           </div>
 
           {/* Quick Navigation Links */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white">EXPLORER</h4>
+            <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white">
+              {isFrench ? 'EXPLORER' : 'EXPLORE'}
+            </h4>
             <ul className="space-y-2.5 text-xs font-medium tracking-wide">
               <li>
                 <button
                   onClick={() => scrollToSection('work')}
                   className="hover:text-black dark:hover:text-white transition-colors"
                 >
-                  Work (Projets)
+                  {t.nav.work}
                 </button>
               </li>
               <li>
@@ -84,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
                   onClick={() => scrollToSection('services')}
                   className="hover:text-black dark:hover:text-white transition-colors"
                 >
-                  What We Build
+                  {t.nav.services}
                 </button>
               </li>
               <li>
@@ -92,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
                   onClick={() => scrollToSection('studio')}
                   className="hover:text-black dark:hover:text-white transition-colors"
                 >
-                  The Studio
+                  {t.nav.studio}
                 </button>
               </li>
               <li>
@@ -100,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
                   onClick={() => scrollToSection('process')}
                   className="hover:text-black dark:hover:text-white transition-colors"
                 >
-                  How We Work
+                  {t.nav.process}
                 </button>
               </li>
               <li>
@@ -108,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
                   onClick={() => scrollToSection('tech')}
                   className="hover:text-black dark:hover:text-white transition-colors"
                 >
-                  Stack Technique
+                  {t.nav.tech}
                 </button>
               </li>
               <li>
@@ -116,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
                   onClick={() => scrollToSection('contact')}
                   className="hover:text-black dark:hover:text-white transition-colors"
                 >
-                  Contact Direct
+                  {t.nav.contact}
                 </button>
               </li>
             </ul>
@@ -125,7 +132,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
           {/* Real Live Studio Clocks & Offices */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white">
-              STUDIO TIMEZONES
+              {isFrench ? 'FUSEAUX HORAIRES STUDIO' : 'STUDIO TIMEZONES'}
             </h4>
             <div className="space-y-3 font-mono text-xs">
               <div className="p-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.02] border border-black/[0.06] dark:border-white/[0.05] flex items-center justify-between">
@@ -152,7 +159,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
 
           {/* Social & Direct Interaction */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white">RÉSEAUX &amp; CODE</h4>
+            <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white">
+              {isFrench ? 'RÉSEAUX & CODE' : 'NETWORKS & CODE'}
+            </h4>
             <div className="flex flex-col space-y-2.5 text-xs">
               <a
                 href="https://github.com/alt-code-studio"
@@ -192,7 +201,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
                 className="flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors group"
               >
                 <Mail className="w-3.5 h-3.5 text-neutral-500 dark:text-[#8e92a4] group-hover:text-black dark:group-hover:text-white" />
-                <span>Email direct</span>
+                <span>{isFrench ? 'Email direct' : 'Direct email'}</span>
                 <ArrowUpRight className="w-3 h-3 text-black/30 dark:text-white/30 group-hover:text-black dark:group-hover:text-white" />
               </a>
             </div>
@@ -203,7 +212,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-neutral-500 dark:text-white/50">
             <span>© {new Date().getFullYear()} ALT-code Studio.</span>
-            <span>Tous droits réservés.</span>
+            <span>{isFrench ? 'Tous droits réservés.' : 'All rights reserved.'}</span>
           </div>
 
           <div className="flex items-center gap-6">
@@ -211,9 +220,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
             <button
               onClick={scrollToTop}
               className="group flex items-center gap-1.5 text-neutral-800 dark:text-white hover:text-[#0066ff] transition-colors focus:outline-none"
-              aria-label="Retour en haut de page"
+              aria-label={isFrench ? 'Retour en haut de page' : 'Back to top'}
             >
-              <span>HAUT DE PAGE</span>
+              <span>{isFrench ? 'HAUT DE PAGE' : 'BACK TO TOP'}</span>
               <div className="w-6 h-6 rounded-full bg-black/[0.06] dark:bg-white/[0.06] group-hover:bg-[#0066ff] flex items-center justify-center transition-colors">
                 <ArrowUp className="w-3 h-3 text-neutral-800 dark:text-white group-hover:text-white" />
               </div>

@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { PROJECTS } from './data/projects';
-import { Project } from './types';
+import React, { useState, useEffect, useMemo } from 'react';
+import { getProjects } from './data/projects';
 import { CustomCursor } from './components/common/CustomCursor';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
@@ -14,14 +13,22 @@ import { TechStackSection } from './components/sections/TechStackSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectInquiryModal } from './components/sections/ProjectInquiryModal';
 import { useLenisScroll } from './animations/scroll/useLenisScroll';
+import { useLanguage } from './context/LanguageContext';
 
 export default function App() {
   // Initialize creative agency smooth scroll with GSAP ScrollTrigger synchronization
   useLenisScroll();
 
-  const [activeProject, setActiveProject] = useState<Project | null>(null);
+  const { language } = useLanguage();
+  const projects = useMemo(() => getProjects(language), [language]);
+
+  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+
+  const activeProject = useMemo(() => {
+    return activeProjectId ? projects.find((p) => p.id === activeProjectId) || null : null;
+  }, [activeProjectId, projects]);
 
   // Track active section for navbar highlight
   useEffect(() => {
@@ -50,28 +57,19 @@ export default function App() {
   }, []);
 
   const handleOpenCaseStudyById = (id: string) => {
-    const project = PROJECTS.find((p) => p.id === id);
-    if (project) {
-      setActiveProject(project);
-    }
+    setActiveProjectId(id);
   };
 
   const handleNextProject = (nextId: string) => {
-    const project = PROJECTS.find((p) => p.id === nextId);
-    if (project) {
-      setActiveProject(project);
-      const modalEl = document.getElementById('case-study-overlay');
-      if (modalEl) modalEl.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setActiveProjectId(nextId);
+    const modalEl = document.getElementById('case-study-overlay');
+    if (modalEl) modalEl.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handlePrevProject = (prevId: string) => {
-    const project = PROJECTS.find((p) => p.id === prevId);
-    if (project) {
-      setActiveProject(project);
-      const modalEl = document.getElementById('case-study-overlay');
-      if (modalEl) modalEl.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    setActiveProjectId(prevId);
+    const modalEl = document.getElementById('case-study-overlay');
+    if (modalEl) modalEl.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollToWork = () => {
@@ -99,8 +97,8 @@ export default function App() {
         />
 
         <WorkSection
-          projects={PROJECTS}
-          onSelectProject={(project) => setActiveProject(project)}
+          projects={projects}
+          onSelectProject={(project) => setActiveProjectId(project.id)}
           onOpenProjectModal={() => setIsInquiryModalOpen(true)}
         />
 
@@ -121,10 +119,10 @@ export default function App() {
       {/* Full-Screen Immersive Case Study View */}
       <CaseStudyModal
         project={activeProject}
-        onClose={() => setActiveProject(null)}
+        onClose={() => setActiveProjectId(null)}
         onNextProject={handleNextProject}
         onPrevProject={handlePrevProject}
-        allProjects={PROJECTS}
+        allProjects={projects}
       />
 
       {/* Quick Project Inquiry Modal */}
