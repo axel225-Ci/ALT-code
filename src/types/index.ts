@@ -28,6 +28,8 @@ export interface Project {
   technologies: string[];
   websiteUrl?: string;
   githubUrl?: string;
+  status?: 'in_progress' | 'completed';
+  statusLabel?: string;
   
   // Case Study detailed content
   challenge: string;

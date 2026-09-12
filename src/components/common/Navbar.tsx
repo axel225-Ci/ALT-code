@@ -187,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenProjectModal, activeSectio
 
               <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-[#8e92a4] pt-2">
                 <span>ALT-code Studio</span>
-                <span className="text-[#0066ff]">Paris • Abidjan</span>
+                <span className="text-[#0066ff]">Abidjan, Côte d'Ivoire</span>
               </div>
             </div>
           </motion.div>

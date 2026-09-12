@@ -10,20 +10,11 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
   const { t, isFrench } = useLanguage();
-  const [parisTime, setParisTime] = useState('');
   const [abidjanTime, setAbidjanTime] = useState('');
 
   useEffect(() => {
     const updateClocks = () => {
       const now = new Date();
-      setParisTime(
-        now.toLocaleTimeString(isFrench ? 'fr-FR' : 'en-US', {
-          timeZone: 'Europe/Paris',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        })
-      );
       setAbidjanTime(
         now.toLocaleTimeString(isFrench ? 'fr-FR' : 'en-US', {
           timeZone: 'Africa/Abidjan',
@@ -129,29 +120,25 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
             </ul>
           </div>
 
-          {/* Real Live Studio Clocks & Offices */}
+          {/* Real Live Studio Clocks & Headquarters */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-xs font-mono uppercase tracking-widest text-neutral-900 dark:text-white">
-              {isFrench ? 'FUSEAUX HORAIRES STUDIO' : 'STUDIO TIMEZONES'}
+              {t.footer.timezonesTitle}
             </h4>
             <div className="space-y-3 font-mono text-xs">
-              <div className="p-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.02] border border-black/[0.06] dark:border-white/[0.05] flex items-center justify-between">
-                <div>
-                  <span className="text-neutral-900 dark:text-white font-semibold block">Paris, France</span>
-                  <span className="text-[10px] text-neutral-500 dark:text-[#8e92a4]">CET / UTC+1</span>
+              <div className="p-4 rounded-xl bg-black/[0.03] dark:bg-white/[0.02] border border-black/[0.06] dark:border-white/[0.05] space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <span className="text-neutral-900 dark:text-white font-semibold block text-sm">Abidjan, Côte d'Ivoire</span>
+                    <span className="text-[10px] text-neutral-500 dark:text-[#8e92a4]">Cocody • GMT / UTC+0</span>
+                  </div>
+                  <div className="text-base font-bold text-[#0066ff] tracking-wider">
+                    {abidjanTime || '--:--:--'}
+                  </div>
                 </div>
-                <div className="text-sm font-bold text-neutral-900 dark:text-white tracking-wider">
-                  {parisTime || '--:--:--'}
-                </div>
-              </div>
-
-              <div className="p-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.02] border border-black/[0.06] dark:border-white/[0.05] flex items-center justify-between">
-                <div>
-                  <span className="text-neutral-900 dark:text-white font-semibold block">Abidjan, Côte d'Ivoire</span>
-                  <span className="text-[10px] text-neutral-500 dark:text-[#8e92a4]">GMT / UTC+0</span>
-                </div>
-                <div className="text-sm font-bold text-[#0066ff] tracking-wider">
-                  {abidjanTime || '--:--:--'}
+                <div className="flex items-center gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.05] text-[11px] text-neutral-600 dark:text-[#8e92a4]">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>{isFrench ? 'Studio ouvert & opérationnel' : 'Studio active & operating'}</span>
                 </div>
               </div>
             </div>

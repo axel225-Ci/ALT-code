@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { Project } from '../../types';
-import { X, ArrowRight, ArrowLeft, ExternalLink, Github, CheckCircle2, Award, Layers } from 'lucide-react';
+import { X, ArrowRight, ArrowLeft, ExternalLink, CheckCircle2, Award, Layers, ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -20,19 +20,45 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   allProjects,
 }) => {
   const { isFrench } = useLanguage();
+  const modalRef = useRef<HTMLDivElement>(null);
+  const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
 
+  // Update scroll metrics on scroll
+  const updateScrollMetrics = useCallback(() => {
+    if (!modalRef.current) return;
+    const { scrollTop } = modalRef.current;
+    setShowScrollTop(scrollTop > 400);
+  }, []);
+
+  useEffect(() => {
+    const modalEl = modalRef.current;
+    if (!modalEl) return;
+    modalEl.addEventListener('scroll', updateScrollMetrics, { passive: true });
+    updateScrollMetrics();
+    return () => modalEl.removeEventListener('scroll', updateScrollMetrics);
+  }, [project, updateScrollMetrics]);
+
+  // Handle escape key, overflow lock, and focus
   useEffect(() => {
     if (!project) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    // Prevent body scroll when case study is open
+
+    // Save previous overflow states and lock root scroll
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
+
+    // Focus modal to immediately accept wheel and keyboard navigation
+    modalRef.current?.focus();
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
   }, [project, onClose]);
 
@@ -45,15 +71,40 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
   return (
     <AnimatePresence>
       <motion.div
+        ref={modalRef}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.35 }}
-        className="fixed inset-0 z-50 overflow-y-auto bg-[#f6f7f9] dark:bg-[#08080a] text-[#0a0b0e] dark:text-[#f5f5f7] transition-colors duration-300"
+        transition={{ duration: 0.3 }}
+        data-lenis-prevent="true"
+        data-lenis-prevent-wheel="true"
+        data-lenis-prevent-touch="true"
+        className="fixed inset-0 z-50 overflow-y-auto overflow-x-hidden bg-[#f6f7f9] dark:bg-[#08080a] text-[#0a0b0e] dark:text-[#f5f5f7] transition-colors duration-300 w-full max-w-full focus:outline-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
         id="case-study-overlay"
+        tabIndex={0}
       >
+        {/* Floating Quick Scroll-To-Top Button */}
+        <AnimatePresence>
+          {showScrollTop && (
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.8, y: 10 }}
+              onClick={() => modalRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="fixed right-5 sm:right-8 bottom-6 sm:bottom-8 z-40 p-3.5 rounded-full bg-white/90 dark:bg-[#12131a]/90 hover:bg-[#0066ff] hover:text-white dark:hover:bg-[#0066ff] dark:hover:text-white border border-black/10 dark:border-white/10 shadow-2xl text-neutral-700 dark:text-white transition-all hover:scale-110 active:scale-95 backdrop-blur-md cursor-pointer"
+              aria-label={isFrench ? 'Haut de page' : 'Scroll to top'}
+              title={isFrench ? 'Haut de page' : 'Scroll to top'}
+            >
+              <ArrowUp className="w-4 h-4" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+
         {/* Sticky Floating Control Bar */}
-        <div className="fixed top-0 left-0 right-0 z-50 p-4 sm:p-6 flex items-center justify-between pointer-events-none">
+        <div
+          id="case-study-controls"
+          className="fixed top-0 left-0 right-0 z-50 p-4 sm:p-6 flex items-center justify-between pointer-events-none"
+        >
           {/* Back badge */}
           <button
             onClick={onClose}
@@ -89,6 +140,25 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           {/* Case Study Header Content */}
           <div className="relative z-10 max-w-5xl mx-auto w-full">
             <div className="flex flex-wrap items-center gap-3 mb-6">
+              {project.statusLabel && (
+                <span
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider font-semibold border backdrop-blur-md ${
+                    project.status === 'in_progress'
+                      ? 'bg-amber-500/20 text-amber-300 border-amber-400/40 shadow-sm shadow-amber-500/20'
+                      : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40 shadow-sm shadow-emerald-500/20'
+                  }`}
+                >
+                  {project.status === 'in_progress' ? (
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400"></span>
+                  )}
+                  <span>{project.statusLabel}</span>
+                </span>
+              )}
               <span className="px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-[#0066ff] text-white font-medium">
                 {project.category}
               </span>
@@ -119,18 +189,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 >
                   <span>{isFrench ? 'Visiter la plateforme' : 'Visit Live Platform'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-
-              {project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-all"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                  <span>{isFrench ? 'Dépôt GitHub' : 'GitHub Repository'}</span>
                 </a>
               )}
             </div>
@@ -282,8 +340,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                   <figure
                     key={idx}
                     className="rounded-2xl sm:rounded-3xl overflow-hidden bg-white dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl"
-                    data-cursor="gallery"
-                    data-cursor-label="DRAG ↔"
                   >
                     <img
                       src={item.imageUrl}
@@ -351,8 +407,19 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 <span>{nextProject.title}</span>
                 <ArrowRight className="w-8 h-8 sm:w-12 sm:h-12 text-[#0066ff] transition-transform duration-300 group-hover:translate-x-3" />
               </h3>
-              <p className="text-sm font-mono text-neutral-500 dark:text-[#8e92a4] mt-3 uppercase tracking-wider">
-                {nextProject.category} • {nextProject.year}
+              <p className="text-sm font-mono text-neutral-500 dark:text-[#8e92a4] mt-3 uppercase tracking-wider flex items-center justify-center gap-2">
+                <span>{nextProject.category} • {nextProject.year}</span>
+                {nextProject.statusLabel && (
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono border ${
+                      nextProject.status === 'in_progress'
+                        ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30'
+                        : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                    }`}
+                  >
+                    {nextProject.statusLabel}
+                  </span>
+                )}
               </p>
             </div>
 

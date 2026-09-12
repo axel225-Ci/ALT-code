@@ -48,13 +48,49 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
     },
     {
       id: 'hospitality',
-      label: isFrench ? 'Hospitality & Luxury' : 'Hospitality & Luxury',
-      match: (cat: string) => cat.toLowerCase().includes('luxury') || cat.toLowerCase().includes('luxe') || cat.toLowerCase().includes('hôtellerie'),
+      label: isFrench ? 'Luxe & E-Commerce' : 'Luxury & E-Commerce',
+      match: (cat: string) =>
+        cat.toLowerCase().includes('luxury') ||
+        cat.toLowerCase().includes('luxe') ||
+        cat.toLowerCase().includes('hôtellerie') ||
+        cat.toLowerCase().includes('commerce'),
     },
   ];
 
   const currentFilter = categories.find((c) => c.id === selectedCategory) || categories[0];
   const filteredProjects = projects.filter((p) => currentFilter.match(p.category));
+
+  const renderStatusBadge = (project: Project, size: 'sm' | 'md' = 'sm') => {
+    if (!project.statusLabel) return null;
+    const isInProgress = project.status === 'in_progress';
+
+    if (isInProgress) {
+      return (
+        <span
+          className={`inline-flex items-center gap-1.5 rounded-full font-mono uppercase tracking-wider font-semibold border ${
+            size === 'sm' ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
+          } bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 shadow-sm`}
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+          </span>
+          <span>{project.statusLabel}</span>
+        </span>
+      );
+    }
+
+    return (
+      <span
+        className={`inline-flex items-center gap-1.5 rounded-full font-mono uppercase tracking-wider font-semibold border ${
+          size === 'sm' ? 'px-2.5 py-0.5 text-[10px]' : 'px-3 py-1 text-xs'
+        } bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 shadow-sm`}
+      >
+        <span className="inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+        <span>{project.statusLabel}</span>
+      </span>
+    );
+  };
 
   return (
     <section id="work" className="relative py-14 sm:py-24 lg:py-36 bg-[#f6f7f9] dark:bg-[#08080a] border-t border-black/[0.08] dark:border-white/[0.08] transition-colors duration-300">
@@ -138,12 +174,13 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   <div className="lg:hidden flex flex-col space-y-3.5 sm:space-y-4">
                     {/* 1. NUMÉRO & METADATA */}
                     <div className="flex items-baseline justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-2.5">
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2.5 flex-wrap">
                         <span className="font-mono text-2xl sm:text-3xl font-extrabold text-neutral-400 dark:text-white/40">
                           {formattedIndex}
                         </span>
+                        {renderStatusBadge(project, 'sm')}
                         {isFeaturedSpotlight && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest bg-[#0066ff]/10 text-[#0066ff] border border-[#0066ff]/30">
+                          <span className="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-widest bg-[#0066ff]/10 text-[#0066ff] border border-[#0066ff]/30">
                             {isFrench ? 'PHARE' : 'FLAGSHIP'}
                           </span>
                         )}
@@ -258,10 +295,11 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       <div className="flex flex-col space-y-8">
                         {/* Top Header metadata */}
                         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-4">
-                          <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-3.5 flex-wrap">
                             <span className="font-mono text-3xl sm:text-5xl font-extrabold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
                               {formattedIndex}
                             </span>
+                            {renderStatusBadge(project, 'md')}
                             <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-[#0066ff]/10 text-[#0066ff] border border-[#0066ff]/30">
                               {isFrench ? 'PROJET PHARE' : 'FLAGSHIP PROJECT'}
                             </span>
@@ -363,9 +401,12 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                         >
                           {/* Project Index & Category */}
                           <div className="flex items-baseline justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-4 mb-6">
-                            <span className="font-mono text-3xl sm:text-4xl font-bold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
-                              {formattedIndex}
-                            </span>
+                            <div className="flex items-center gap-3">
+                              <span className="font-mono text-3xl sm:text-4xl font-bold text-neutral-300 dark:text-white/30 group-hover:text-[#0066ff] transition-colors duration-300">
+                                {formattedIndex}
+                              </span>
+                              {renderStatusBadge(project, 'sm')}
+                            </div>
                             <div className="flex items-center gap-3">
                               <span className="text-xs font-mono uppercase tracking-widest text-[#0066ff] font-medium">
                                 {project.category}

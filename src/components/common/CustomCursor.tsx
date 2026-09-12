@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useTheme } from '../../context/ThemeContext';
 
-export type CursorMode = 'default' | 'link' | 'project' | 'gallery' | 'video' | 'logo' | 'hover';
+export type CursorMode = 'default' | 'link' | 'project' | 'gallery' | 'video' | 'logo' | 'hover' | 'scroll';
 
 interface Position {
   x: number;
@@ -15,6 +15,7 @@ export const CustomCursor: React.FC = () => {
   const [customLabel, setCustomLabel] = useState<string>('');
   const [isVisible, setIsVisible] = useState<boolean>(false);
   const [isEnabled, setIsEnabled] = useState<boolean>(false);
+  const [isMouseDown, setIsMouseDown] = useState<boolean>(false);
 
   const posRef = useRef<Position>({
     x: -100,
@@ -66,7 +67,7 @@ export const CustomCursor: React.FC = () => {
     };
   }, []);
 
-  // Cursor tracking & fast target detection
+  // Cursor tracking & interactive target detection
   useEffect(() => {
     if (!isEnabled) return;
 
@@ -82,6 +83,7 @@ export const CustomCursor: React.FC = () => {
       if (!target) return;
 
       // Hierarchical target detection
+      const scrollEl = target.closest('[data-cursor="scroll"], [data-cursor-label="SCROLL"], #custom-scrollbar-rail');
       const logoEl = target.closest('[data-cursor="logo"], #alt-code-brand-identity, #nav-brand-logo');
       const videoEl = target.closest('[data-cursor="video"], video, [data-cursor-label="PLAY"]');
       const galleryEl = target.closest('[data-cursor="gallery"], [data-cursor="drag"], [data-cursor-label="DRAG ↔"], [data-cursor-label="DRAG"]');
@@ -92,7 +94,10 @@ export const CustomCursor: React.FC = () => {
       let nextMode: CursorMode = 'default';
       let nextLabel = '';
 
-      if (logoEl) {
+      if (scrollEl) {
+        nextMode = 'scroll';
+        nextLabel = scrollEl.getAttribute('data-cursor-label') || 'SCROLL';
+      } else if (logoEl) {
         nextMode = 'logo';
         nextLabel = logoEl.getAttribute('data-cursor-label') || 'ALT';
       } else if (videoEl) {
@@ -116,6 +121,9 @@ export const CustomCursor: React.FC = () => {
       document.documentElement.classList.add('has-custom-cursor');
     };
 
+    const handleMouseDown = () => setIsMouseDown(true);
+    const handleMouseUp = () => setIsMouseDown(false);
+
     const handleMouseLeave = () => {
       setIsVisible(false);
       document.documentElement.classList.remove('has-custom-cursor');
@@ -127,12 +135,14 @@ export const CustomCursor: React.FC = () => {
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
     document.addEventListener('mouseenter', handleMouseEnter);
 
-    // Ultra-light inertia damping loop (lerp factor = 0.32: snappy, precise, 0 lag)
+    // Smooth bubble trailing inertia loop (lerp factor = 0.20 for smooth fluid follow)
     const updatePosition = () => {
-      const ease = 0.32;
+      const ease = 0.20;
       posRef.current.x += (posRef.current.targetX - posRef.current.x) * ease;
       posRef.current.y += (posRef.current.targetY - posRef.current.y) * ease;
 
@@ -154,6 +164,8 @@ export const CustomCursor: React.FC = () => {
     return () => {
       active = false;
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mousedown', handleMouseDown);
+      window.removeEventListener('mouseup', handleMouseUp);
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
@@ -166,7 +178,7 @@ export const CustomCursor: React.FC = () => {
     return null;
   }
 
-  const isBadge = mode === 'project' || mode === 'gallery' || mode === 'video' || mode === 'logo';
+  const isBadge = mode === 'project' || mode === 'gallery' || mode === 'video' || mode === 'logo' || mode === 'scroll';
   const isLink = mode === 'link';
   const isHover = mode === 'hover';
 
@@ -175,122 +187,82 @@ export const CustomCursor: React.FC = () => {
       className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* 1. Hardware-Synchronous Precision Center Dot (0 latency click target) */}
+      {/* 1. Precision Central Dot (Immediate hardware tracking) */}
       <div
         id="alt-cursor-dot"
-        className={`fixed top-0 left-0 w-1 h-1 rounded-full will-change-transform transition-opacity duration-150 ${
-          isBadge ? 'opacity-0 scale-0' : 'opacity-100'
-        } ${
-          isLink || isHover
-            ? 'bg-[#0066ff]'
+        className={`fixed top-0 left-0 rounded-full will-change-transform transition-all duration-150 ${
+          isBadge
+            ? 'opacity-0 scale-0 w-0 h-0'
+            : isLink || isHover
+            ? 'w-2 h-2 opacity-100 bg-[#0066ff]'
             : isDark
-            ? 'bg-white'
-            : 'bg-[#0a0b0e]'
+            ? 'w-1.5 h-1.5 opacity-100 bg-white'
+            : 'w-1.5 h-1.5 opacity-100 bg-[#0a0b0e]'
         }`}
       />
 
-      {/* 2. Geometric Reticle / Typographic Compact Badge (Snappy 0.32 lerp) */}
+      {/* 2. Fluid Trailing Bubble (Smooth inertia damping) */}
       <div
         id="alt-cursor-container"
         className="fixed top-0 left-0 will-change-transform flex items-center justify-center"
       >
-        {/* State A: Minimal Geometric Reticle / Crosshair (Default & Link & Hover) */}
-        {!isBadge && (
-          <div
-            className={`relative flex items-center justify-center transition-all duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              isLink
-                ? 'rotate-45 scale-95 text-[#0066ff]'
-                : isHover
-                ? 'scale-110 text-[#0066ff]'
-                : isDark
-                ? 'text-white/70'
-                : 'text-[#0a0b0e]/75'
-            }`}
-          >
-            {/* Precision CAD Reticle SVG */}
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="will-change-transform"
-            >
-              {/* Center aperture ring */}
-              <circle
-                cx="10"
-                cy="10"
-                r="2.5"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                strokeOpacity={isHover || isLink ? '0.9' : '0.4'}
-              />
-
-              {/* 4 Fine Architectural Crosshair Hairlines */}
-              {/* North */}
-              <line x1="10" y1="1" x2="10" y2="5" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
-              {/* South */}
-              <line x1="10" y1="15" x2="10" y2="19" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
-              {/* West */}
-              <line x1="1" y1="10" x2="5" y2="10" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
-              {/* East */}
-              <line x1="15" y1="10" x2="19" y2="10" stroke="currentColor" strokeWidth="1" strokeLinecap="square" />
-
-              {/* Subtle corner ticks on hover */}
-              {isHover && (
-                <>
-                  <path d="M 4 7 L 4 4 L 7 4" stroke="currentColor" strokeWidth="0.8" strokeLinecap="square" />
-                  <path d="M 16 7 L 16 4 L 13 4" stroke="currentColor" strokeWidth="0.8" strokeLinecap="square" />
-                  <path d="M 4 13 L 4 16 L 7 16" stroke="currentColor" strokeWidth="0.8" strokeLinecap="square" />
-                  <path d="M 16 13 L 16 16 L 13 16" stroke="currentColor" strokeWidth="0.8" strokeLinecap="square" />
-                </>
-              )}
-            </svg>
-          </div>
-        )}
-
-        {/* State B: Compact Typographic Architectural Badges */}
-        {isBadge && (
-          <div
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] font-mono text-[10px] font-semibold tracking-wider uppercase backdrop-blur-md transition-all duration-120 ease-out shadow-lg will-change-transform ${
+        <div
+          className={`rounded-full flex items-center justify-center text-center transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            isMouseDown ? 'scale-90' : 'scale-100'
+          } ${
+            /* State 1: Action Bubble with Typographic Label (Projects, Gallery, Video, Logo) */
+            isBadge
+              ? 'w-24 h-24 bg-[#0066ff] text-white shadow-2xl shadow-[#0066ff]/40 border border-white/20 backdrop-blur-md'
+              : /* State 2: Interactive Magnetic Hover Bubble (Links, Buttons, Controls) */
+              isLink || isHover
+              ? 'w-14 h-14 bg-[#0066ff]/15 border border-[#0066ff] shadow-lg shadow-[#0066ff]/25 backdrop-blur-[2px]'
+              : /* State 3: Ambient Default Trailing Bubble */
               isDark
-                ? 'bg-[#08080a]/92 text-white border border-white/20 shadow-black/60'
-                : 'bg-[#ffffff]/95 text-[#0a0b0e] border border-black/20 shadow-black/10'
-            }`}
-          >
-            {/* Corner Drafting Indicators */}
-            {mode !== 'logo' && <span className="w-1 h-1 rounded-full bg-[#0066ff] shrink-0" />}
+              ? 'w-10 h-10 border border-white/35 bg-white/[0.04] backdrop-blur-[1px]'
+              : 'w-10 h-10 border border-black/30 bg-black/[0.03] backdrop-blur-[1px]'
+          }`}
+        >
+          {/* Label inside the enlarged action bubble */}
+          {isBadge && (
+            <div className="flex flex-col items-center justify-center px-2 animate-in fade-in zoom-in-95 duration-200">
+              {mode === 'project' && (
+                <div className="flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                  <span>{customLabel || 'VIEW'}</span>
+                  <span className="text-white/80 text-sm leading-none">↗</span>
+                </div>
+              )}
 
-            {/* Mode Specific Typography */}
-            {mode === 'project' && (
-              <span className="flex items-center gap-1 leading-none font-bold">
-                <span>VIEW</span>
-                <span className="text-[#0066ff] font-bold text-[11px] leading-none">↗</span>
-              </span>
-            )}
+              {mode === 'scroll' && (
+                <div className="flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                  <span>{customLabel || 'SCROLL'}</span>
+                  <span className="text-white/80 text-sm leading-none">↕</span>
+                </div>
+              )}
 
-            {mode === 'gallery' && (
-              <span className="flex items-center gap-1 leading-none font-bold">
-                <span>DRAG</span>
-                <span className="text-[#0066ff] font-bold text-[11px] leading-none">↔</span>
-              </span>
-            )}
+              {mode === 'gallery' && (
+                <div className="flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
+                  <span>DRAG</span>
+                  <span className="text-white/80 text-sm leading-none">↔</span>
+                </div>
+              )}
 
-            {mode === 'video' && (
-              <span className="flex items-center gap-1 leading-none font-bold">
-                <span>PLAY</span>
-              </span>
-            )}
+              {mode === 'video' && (
+                <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-white">
+                  PLAY
+                </div>
+              )}
 
-            {mode === 'logo' && (
-              <span className="flex items-center gap-1.5 leading-none font-bold tracking-widest">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0066ff] shrink-0" />
-                <span>ALT</span>
-              </span>
-            )}
-          </div>
-        )}
+              {mode === 'logo' && (
+                <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+                  <span>ALT</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
 };
+

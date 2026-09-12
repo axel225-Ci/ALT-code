@@ -16,15 +16,15 @@ import { useLenisScroll } from './animations/scroll/useLenisScroll';
 import { useLanguage } from './context/LanguageContext';
 
 export default function App() {
-  // Initialize creative agency smooth scroll with GSAP ScrollTrigger synchronization
-  useLenisScroll();
-
   const { language } = useLanguage();
   const projects = useMemo(() => getProjects(language), [language]);
 
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+
+  // Pause Lenis smooth scroll when modals are open so mouse wheel and keyboard scrolling work natively
+  useLenisScroll(Boolean(activeProjectId || isInquiryModalOpen));
 
   const activeProject = useMemo(() => {
     return activeProjectId ? projects.find((p) => p.id === activeProjectId) || null : null;

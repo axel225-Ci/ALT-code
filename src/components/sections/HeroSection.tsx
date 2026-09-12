@@ -221,9 +221,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <span className="text-black/40 dark:text-white/40">
             {isFrench ? 'DISPONIBILITÉ :' : 'AVAILABILITY :'}
           </span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-medium">Q2 / Q3 2026</span>
+          <span id="hero-availability-status" className="text-emerald-600 dark:text-emerald-400 font-medium">
+            {isFrench ? '24h/24h' : '24/7'}
+          </span>
           <span className="text-black/20 dark:text-white/20">•</span>
-          <span>PARIS / ABIDJAN</span>
+          <span>ABIDJAN, CÔTE D'IVOIRE</span>
         </motion.div>
       </div>
 

@@ -139,25 +139,24 @@ export const ContactSection: React.FC = () => {
                   {isFrench ? 'Échanger sur WhatsApp avec un Partner' : 'Chat on WhatsApp with a Studio Partner'}
                 </div>
                 <div className="text-[11px] sm:text-xs text-neutral-500 dark:text-[#8e92a4] mt-1 font-mono">
-                  {isFrench ? 'Réponse rapide en direct • Paris & Abidjan' : 'Fast direct response • Paris & Abidjan'}
+                  {isFrench ? 'Réponse rapide en direct • Studio Abidjan' : 'Fast direct response • Studio Abidjan'}
                 </div>
               </a>
 
-              {/* Locations */}
+              {/* Location */}
               <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-white/[0.02] border border-black/[0.08] dark:border-white/[0.08] shadow-sm dark:shadow-none">
                 <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono text-neutral-500 dark:text-[#8e92a4] mb-3">
                   <MapPin className="w-4 h-4 text-[#0066ff]" />
-                  <span>{isFrench ? 'PRÉSENCE DU STUDIO' : 'STUDIO HUBS'}</span>
+                  <span>{isFrench ? 'SIÈGE DU STUDIO' : 'STUDIO HEADQUARTERS'}</span>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-[#0a0b0e] dark:text-white font-display font-bold text-sm">Paris, France</div>
-                    <div className="text-xs text-neutral-500 dark:text-[#8e92a4] font-mono mt-0.5">Europe HQ</div>
+                    <div className="text-[#0a0b0e] dark:text-white font-display font-bold text-sm">Abidjan, Côte d'Ivoire</div>
+                    <div className="text-xs text-neutral-500 dark:text-[#8e92a4] font-mono mt-0.5">Cocody • GMT / UTC+0</div>
                   </div>
-                  <div>
-                    <div className="text-[#0a0b0e] dark:text-white font-display font-bold text-sm">Abidjan, CI</div>
-                    <div className="text-xs text-neutral-500 dark:text-[#8e92a4] font-mono mt-0.5">West Africa Hub</div>
-                  </div>
+                  <span className="px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-widest bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                    {isFrench ? 'OUVERT' : 'OPEN'}
+                  </span>
                 </div>
               </div>
             </div>

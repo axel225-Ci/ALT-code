@@ -25,8 +25,10 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
       coverImage:
         'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop',
       coverAccentColor: '#0066FF',
+      status: 'in_progress',
+      statusLabel: isEn ? 'In Progress' : 'Projet en cours',
       technologies: ['React', 'Next.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'WebSockets', 'Redis'],
-      websiteUrl: 'https://aged-education.example.org',
+      websiteUrl: 'https://aged-whvj.onrender.com/',
       githubUrl: 'https://github.com/alt-code-studio/aged-platform',
       challenge: isEn
         ? 'Legacy educational solutions suffered from fragmented usability, prohibitive load times on low-bandwidth mobile networks, and a complete lack of student engagement during asynchronous modules.'
@@ -111,6 +113,8 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
       coverImage:
         'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600&auto=format&fit=crop',
       coverAccentColor: '#38BDF8',
+      status: 'in_progress',
+      statusLabel: isEn ? 'In Progress' : 'Projet en cours',
       technologies: ['Flutter', 'Dart', 'Node.js', 'FastAPI', 'PostgreSQL', 'Web Audio API', 'Vector Embeddings'],
       websiteUrl: 'https://nouchimind.app',
       githubUrl: 'https://github.com/alt-code-studio/nouchimind-core',
@@ -178,89 +182,91 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
       },
     },
     {
-      id: 'denkash',
-      slug: 'denkash',
-      title: 'DenKash',
+      id: 'maison-elea',
+      slug: 'maison-elea',
+      title: 'Maison Éléa',
       subtitle: isEn
-        ? 'Modern Financial Management & Wealth Suite'
-        : 'Modern Financial Management & Wealth Suite',
-      category: isEn ? 'Financial Management' : 'Gestion Financière',
-      year: '2024',
-      client: 'DenKash Fintech Group',
+        ? 'High-End Fashion & Lifestyle E-Commerce Flagship'
+        : 'Maison de Mode, Maroquinerie & Art de Vivre',
+      category: isEn ? 'Luxury E-Commerce' : 'E-Commerce & Mode',
+      year: '2025',
+      client: 'Maison Éléa',
       featured: true,
       shortDescription: isEn
-        ? 'The fintech suite unifying multi-currency treasury, instant B2B settlements, and predictive cash flow analytics.'
-        : 'La suite fintech qui unifie trésorerie multi-devises, paiements interentreprises instantanés et analyse prédictive des flux de trésorerie.',
+        ? 'An editorial digital flagship store merging high-fashion aesthetics, fluid lookbook browsing, and instant checkout.'
+        : 'Une boutique en ligne éditoriale combinant esthétique haute couture, navigation lookbook immersive et commande instantanée.',
       description: isEn
-        ? 'In a landscape where African SMBs juggle local currencies, mobile money, and cross-border bank flows, DenKash centralizes all financial operations under a high-precision interface.'
-        : 'Dans un contexte où les PME africaines jonglent entre monnaies locales, mobile money et flux bancaires internationaux, DenKash centralise l’ensemble des opérations financières sous une interface haute précision.',
+        ? 'Conceived as a digital haute-couture boutique, Maison Éléa translates physical boutique intimacy into a fast, sensory online shopping journey with curated collections and bespoke packaging experiences.'
+        : 'Conçue comme un salon de haute couture digital, la plateforme Maison Éléa transpose l’intimité et le raffinement des ateliers de créateurs dans un parcours d’achat numérique d’une fluidité remarquable.',
       coverImage:
-        'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=1600&auto=format&fit=crop',
-      coverAccentColor: '#10B981',
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Go', 'PostgreSQL', 'Kafka', 'Chart.js'],
-      websiteUrl: 'https://denkash.finance',
-      githubUrl: 'https://github.com/alt-code-studio/denkash-web',
+        'https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop',
+      coverAccentColor: '#C5A880',
+      status: 'completed',
+      statusLabel: isEn ? 'Completed' : 'Terminé',
+      technologies: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Stripe', 'Framer Motion', 'Vercel'],
+      websiteUrl: 'https://maisonelea-8jsasraks-axel225-cis-projects.vercel.app/',
+      githubUrl: 'https://github.com/axel225-Ci/maison-elea',
       challenge: isEn
-        ? 'Displaying complex volumes of financial data (live FX rates, bank reconciliation, cash-flow forecasting) without overwhelming the user with barren data tables.'
-        : 'Présenter des volumes de données financières complexes (taux de change en direct, réconciliation bancaire, prévisions de cash-flow) sans noyer l’utilisateur sous des tableaux arides.',
+        ? 'Translating subtle tactile textile qualities, artisan textures, and brand prestige onto mobile screens without sluggish load times or high bounce rates.'
+        : 'Transposer la sensualité des matières, le travail artisanal et l’exclusivité d’une maison de mode sur mobile sans temps de chargement excessifs ni friction d’achat.',
       approach: isEn
-        ? 'Establishing a strict typographic hierarchy, leveraging a dense grid inspired by institutional financial terminals, and engineering custom vector charts with sub-16ms render times.'
-        : 'Construction d’une hiérarchie typographique stricte, utilisation d’une grille dense inspirée des terminaux financiers institutionnels, et conception de graphiques vectoriels sur mesure avec temps de rendu sous les 16ms.',
+        ? 'Editorial typography pairing, responsive modular grid layouts, instant lookbook quick-views, and sub-second page transitions powered by modern micro-animations.'
+        : 'Harmonie typographique éditoriale, grilles modulaires réactives, découverte rapide des silhouettes et micro-transitions sub-seconde guidant l’acheteur vers la conversion.',
       solution: isEn
-        ? 'High-performance single-page web platform featuring automated reconciliation, predictive balance alerts, multi-user management with granular permission matrices, and certified banking security.'
-        : 'Plateforme web monopage ultra-performante intégrant réconciliation automatique, alertes de solde prédictives, gestion multi-utilisateurs avec matrice de droits granulaires et sécurité bancaire certifiée.',
+        ? 'Full-viewport digital storefront featuring dynamic currency conversion, interactive 360° product showcases, wishlists, and seamless one-click checkout.'
+        : 'Vitrine numérique plein écran avec conversion de devises, visualiseur interactif de pièces exclusives, gestion de wishlist personnalisée et panier express avec paiement sécurisé.',
       keyFeatures: isEn
         ? [
-            'Unified multi-account dashboard with real-time conversion for XOF, EUR, USD',
-            'Automated reconciliation engine for mobile money transactions',
-            'Instant generation of exportable fiscal and forecast reports',
-            'Enterprise access control with dual-signature approval workflows',
+            'Editorial lookbook with interactive shoppable hotspots',
+            'Instant mobile-first checkout with Apple Pay & international credit cards',
+            'Curated product storytelling with high-resolution texture zoom',
+            'Real-time inventory synchronization and VIP private access drops',
           ]
         : [
-            'Dashboard unifié multi-comptes avec conversion temps réel FCFA, EUR, USD',
-            'Moteur de réconciliation automatique des transactions mobile money',
-            'Génération instantanée de rapports fiscaux et prévisionnels exportables',
-            'Contrôle d’accès d’entreprise avec validation à double signature',
+            'Lookbook éditorial avec points d’achat interactifs (shoppable tags)',
+            'Tunnel de commande express optimisé mobile avec Apple Pay & cartes bancaires',
+            'Fiches produits immersives avec zoom haute définition sur les finitions',
+            'Synchronisation des stocks en temps réel et accès privilégié aux collections capsules',
           ],
       results: isEn
         ? [
-            { value: '$18M+', label: 'Monthly Volume Processed', subtext: 'at standard operational pace' },
-            { value: '0.12s', label: 'Average Query Latency', subtext: 'on complex analytical aggregations' },
-            { value: '99.99%', label: 'System Uptime', subtext: 'across 12 consecutive months' },
+            { value: '+140%', label: 'Mobile Conversion Rate', subtext: 'compared to legacy catalog' },
+            { value: '0.8s', label: 'Average Page Load Time', subtext: 'optimized assets & next-gen caching' },
+            { value: '98.5%', label: 'Customer Satisfaction Score', subtext: 'on checkout & ordering UX' },
           ]
         : [
-            { value: '$18M+', label: 'Volume mensuel traité', subtext: 'en rythme de croisière' },
-            { value: '0.12s', label: 'Temps de réponse moyen', subtext: 'sur les requêtes analytics' },
-            { value: '99.99%', label: 'Disponibilité système', subtext: 'sur 12 mois consécutifs' },
+            { value: '+140%', label: 'Taux de conversion mobile', subtext: 'par rapport au catalogue précédent' },
+            { value: '0.8s', label: 'Temps de chargement moyen', subtext: 'assets optimisés et cache nouvelle génération' },
+            { value: '98.5%', label: 'Satisfaction client', subtext: 'sur le parcours d’achat et la navigation' },
           ],
       gallery: [
         {
           type: 'interface',
-          title: isEn ? 'Treasury Terminal' : 'Terminal de trésorerie',
+          title: isEn ? 'Editorial Collection Showcase' : 'Vitrine de Collection Éditoriale',
           caption: isEn
-            ? 'Consolidated liquidity overview with volatility indicators and 30-day forecast models.'
-            : 'Aperçu consolidé des liquidités avec indicateurs de volatilité et projections à 30 jours.',
+            ? 'Curated lookbook layout highlighting seasonal runway pieces and artisanal craftsmanship.'
+            : 'Mise en page lookbook mettant en lumière les pièces de saison et l’artisanat d’exception.',
           imageUrl:
-            'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop',
           aspect: 'wide',
         },
         {
           type: 'interface',
-          title: isEn ? 'Inter-Banking Flow Visualizer' : 'Visualisation des flux inter-bancaires',
+          title: isEn ? 'Mobile Fluid Checkout' : 'Parcours d’Achat Mobile Fluide',
           caption: isEn
-            ? 'Capital allocation charts with currency and cost-center filtering.'
-            : 'Graphiques d’allocation des capitaux avec filtrage par devise et centre de coûts.',
+            ? 'Frictionless one-tap ordering flow with transparent delivery calculation and gift options.'
+            : 'Tunnel de commande en un clic avec calcul transparent de la livraison et options cadeau.',
           imageUrl:
-            'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop',
+            'https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200&auto=format&fit=crop',
           aspect: 'wide',
         },
       ],
       testimonial: {
         quote: isEn
-          ? 'ALT-code delivered a platform that stands toe-to-toe with the financial leaders of Wall Street and Silicon Valley.'
-          : 'ALT-code a livré une plateforme qui rivalise sans rougir avec les géants de Wall Street et de la Silicon Valley.',
-        author: 'Seydou Touré',
-        role: isEn ? 'CEO & Co-Founder, DenKash' : 'CEO & Co-Fondateur, DenKash',
+          ? 'ALT-code captured the exact quintessence of our brand: minimalist elegance, uncompromising performance, and an effortless purchasing flow.'
+          : 'ALT-code a su capturer la quintessence de notre maison : une élégance minimaliste, une rapidité sans compromis et une expérience d’achat sans effort.',
+        author: 'Éléa de Saint-Germain',
+        role: isEn ? 'Founder & Creative Director, Maison Éléa' : 'Fondatrice & Directrice Artistique, Maison Éléa',
       },
     },
     {
@@ -283,8 +289,10 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
       coverImage:
         'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop',
       coverAccentColor: '#06B6D4',
+      status: 'completed',
+      statusLabel: isEn ? 'Completed' : 'Terminé',
       technologies: ['React', 'Mapbox GL', 'Node.js', 'TimescaleDB', 'Tailwind CSS', 'MQTT', 'Docker'],
-      websiteUrl: 'https://ecocity-smart.io',
+      websiteUrl: 'https://eco-city-manager.vercel.app/',
       githubUrl: 'https://github.com/alt-code-studio/ecocity-dashboard',
       challenge: isEn
         ? 'Visualizing over 15,000 real-time telemetry nodes on an interactive map updating at 5Hz without dropping browser framerates.'
@@ -359,9 +367,11 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
       coverImage:
         'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1600&auto=format&fit=crop',
       coverAccentColor: '#D97706',
+      status: 'completed',
+      statusLabel: isEn ? 'Completed' : 'Terminé',
       technologies: ['React', 'Next.js', 'Motion', 'Tailwind CSS', 'Stripe Elements', 'Headless CMS'],
-      websiteUrl: 'https://hotel-hudson-boutique.example.com',
-      githubUrl: 'https://github.com/alt-code-studio/hotel-hudson-web',
+      websiteUrl: 'https://axel225-ci.github.io/H-tel-hudson/',
+      githubUrl: 'https://github.com/axel225-Ci/H-tel-hudson',
       challenge: isEn
         ? 'Standard third-party booking widgets compromised the brand equity with generic forms and a checkout cart abandonment rate exceeding 65%.'
         : 'Les moteurs de réservation tiers standard dégradaient l’image de marque de l’hôtel avec des formulaires impersonnels et un taux d’abandon de panier supérieur à 65%.',

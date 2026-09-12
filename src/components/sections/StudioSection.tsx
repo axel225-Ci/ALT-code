@@ -108,8 +108,8 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ onOpenProjectModal
 
             <p className="text-sm sm:text-base lg:text-lg text-neutral-600 dark:text-[#8e92a4] leading-relaxed font-light">
               {isFrench
-                ? 'De Paris à Abidjan, notre équipe rassemble des designers d’interaction, des développeurs créatifs et des ingénieurs systèmes qui partagent le même culte du détail : des courbes d’accélération de 60fps à la résilience des microservices cloud.'
-                : 'From Paris to Abidjan, our collective unites interaction designers, creative technologists, and system engineers dedicated to obsessive craft: from 60fps easing curves to resilient cloud microservices.'}
+                ? 'Basée à Abidjan, notre équipe rassemble des designers d’interaction, des développeurs créatifs et des ingénieurs systèmes qui partagent le même culte du détail : des courbes d’accélération de 60fps à la résilience des microservices cloud.'
+                : 'Based in Abidjan, our collective unites interaction designers, creative technologists, and system engineers dedicated to obsessive craft: from 60fps easing curves to resilient cloud microservices.'}
             </p>
 
             {/* Core Values 2x2 Grid */}
@@ -144,10 +144,10 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ onOpenProjectModal
                 <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between">
                   <div>
                     <span className="text-[11px] sm:text-xs font-mono text-[#0066ff] uppercase tracking-widest block">
-                      STUDIO HUB
+                      {isFrench ? 'SIÈGE DU STUDIO' : 'STUDIO HEADQUARTERS'}
                     </span>
                     <span className="text-white font-display font-bold text-base sm:text-lg">
-                      Paris • Abidjan
+                      Abidjan, Côte d'Ivoire
                     </span>
                   </div>
                   <div className="p-2.5 sm:p-3 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10">

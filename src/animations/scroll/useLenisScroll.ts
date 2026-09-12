@@ -6,7 +6,7 @@ import { isReducedMotion } from '../motionConfig';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export function useLenisScroll() {
+export function useLenisScroll(isPaused: boolean = false) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -43,6 +43,16 @@ export function useLenisScroll() {
       lenisRef.current = null;
     };
   }, []);
+
+  // Pause / resume Lenis when modal overlays are active
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (isPaused) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [isPaused]);
 
   return lenisRef;
 }

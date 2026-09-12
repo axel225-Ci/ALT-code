@@ -233,7 +233,6 @@ export interface TranslationSchema {
     availability: string;
     exploreTitle: string;
     timezonesTitle: string;
-    parisDesc: string;
     abidjanDesc: string;
     socialTitle: string;
     githubLabel: string;
