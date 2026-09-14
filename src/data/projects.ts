@@ -131,12 +131,12 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
         ? [
             { value: '100%', label: 'Direct Bookings', subtext: 'via WhatsApp integration' },
             { value: '100/100', label: 'Performance', subtext: 'Lighthouse static build' },
-            { value: '0€', label: 'Hosting Costs', subtext: 'leveraging GitHub Pages' },
+            { value: '0 FCFA', label: 'Hosting Costs', subtext: 'leveraging GitHub Pages' },
           ]
         : [
             { value: '100%', label: 'Réservations directes', subtext: 'via conciergerie WhatsApp' },
             { value: '100/100', label: 'Performance', subtext: 'score Lighthouse statique' },
-            { value: '0€', label: 'Coût d’infrastructure', subtext: 'optimisation GitHub Pages' },
+            { value: '0 FCFA', label: 'Coût d’infrastructure', subtext: 'optimisation GitHub Pages' },
           ],
       gallery: [
         {
@@ -234,79 +234,79 @@ export const getProjects = (lang: Language = 'fr'): Project[] => {
       },
     },
     {
-      id: 'nouchimind',
-      slug: 'nouchimind',
-      title: 'NouchiMind',
+      id: 'aura',
+      slug: 'aura',
+      title: 'AURA',
       subtitle: isEn
-        ? 'Application Mobile Dart / Flutter & Quiz Culturel Ivoirien'
-        : 'Application Mobile Dart / Flutter & Quiz Culturel Ivoirien',
-      category: isEn ? 'Mobile App (Dart / Flutter)' : 'Application Mobile (Dart / Flutter)',
+        ? 'Théâtre Culinaire & Haute Gastronomie Ivoirienne • Abidjan'
+        : 'Théâtre Culinaire & Haute Gastronomie Ivoirienne • Abidjan',
+      category: isEn ? 'Culinary Arts & Fine Dining' : 'Haute Gastronomie & Théâtre Sensoriel',
       year: '2025',
-      client: 'NouchiMind (Projet Android / Dart)',
+      client: 'AURA Théâtre Culinaire (Cocody, Abidjan)',
       featured: true,
       shortDescription: isEn
-        ? 'A native mobile application in Dart & Flutter celebrating Ivorian slang (Nouchi) with daily challenges, jokers, XP levels, and cultural trivia.'
-        : 'Une application mobile native en Dart & Flutter célébrant l’argot ivoirien (le Nouchi) avec défi du jour, jokers interactifs, progression XP et quiz culturel.',
+        ? 'An avant-garde culinary theater and sensory fine dining platform celebrating elevated Ivorian terroir, interactive multi-act menus, and acoustic dining atmospheres in Abidjan.'
+        : 'Une plateforme d’avant-garde de théâtre culinaire et haute gastronomie ivoirienne célébrant la noblesse du terroir, des menus dégustation en mouvements théâtraux et une ambiance sonore intimiste à Abidjan.',
       description: isEn
-        ? 'NouchiMind is a complete Flutter / Dart mobile application crafted for Android. It gamifies the learning and celebration of Ivorian street slang and heritage through timed quiz challenges, coin rewards, audio hints, and local leaderboard mechanics.'
-        : 'NouchiMind est une application mobile complète développée en Dart et Flutter, prête pour Android Studio. Elle dynamise l’apprentissage et la célébration du Nouchi et du patrimoine ivoirien à travers des quiz chronométrés, des jokers 50/50, des pièces dorées et des récompenses quotidiennes.',
-      coverImage: '/projects/nouchimind.svg',
-      coverAccentColor: '#FF8C42',
-      status: 'in_progress',
-      statusLabel: isEn ? 'In Progress' : 'Projet en cours',
-      technologies: ['Dart', 'Flutter', 'Android Studio', 'Provider', 'SharedPreferences', 'Google Fonts'],
-      websiteUrl: 'https://github.com/axel225-Ci/Nouchimind-Android',
-      githubUrl: 'https://github.com/axel225-Ci/Nouchimind-Android',
+        ? 'Under the motto "Union, Discipline, Travail", AURA elevates West African gastronomy into sensory performance art. Guided by Chef Kouassi Yao and Sommelier Bakary Touré, the digital platform immerses guests into theatrical culinary acts, interactive table settings, refined cellar pairings, and bespoke reservations on the Baie de Cocody.'
+        : 'Placée sous la devise républicaine "Union, Discipline, Travail", AURA hisse la gastronomie ivoirienne au rang de performance théâtrale et sensorielle. Orchestrée par le Chef Kouassi Yao et le Chef Sommelier Bakary Touré, l’expérience numérique plonge chaque visiteur au cœur des terroirs d’Ivoire, des rituels de service en 7 temps, d’un soundscape acoustique et de réservations exclusives à Cocody.',
+      coverImage: '/projects/aura.png',
+      coverAccentColor: '#D4AF37',
+      status: 'completed',
+      statusLabel: isEn ? 'Completed' : 'Terminé',
+      technologies: ['React 19', 'TypeScript', 'Tailwind CSS', 'Vercel Edge', 'Web Audio API', 'Motion'],
+      websiteUrl: 'https://aura-eta-teal.vercel.app/',
+      githubUrl: 'https://github.com/axel225-Ci',
       challenge: isEn
-        ? 'Structuring a rich, living oral vocabulary with multiple cultural categories into a playful and high-performance native Android application in Dart.'
-        : 'Structurer le vocabulaire oral vivant du Nouchi et le patrimoine culturel ivoirien dans une application native Android en Dart performante, ludique et addictive.',
+        ? 'Transposing the multi-sensory physical atmosphere of an avant-garde culinary theater in Abidjan—combining acoustics, visual choreography, and culinary heritage—into a seamless digital web experience.'
+        : 'Transposer l’émotion physique et multi-sensorielle d’un théâtre culinaire d’avant-garde à Abidjan — alliant acoustique de salle, chorégraphie des brigades et noblesse des produits du terroir — dans une interface web raffinée.',
       approach: isEn
-        ? 'Full architecture in Dart & Flutter with Provider state management, responsive dark/light themes, 30s countdown timers, and local persistent storage.'
-        : 'Architecture complète en Dart & Flutter avec gestion d’état Provider, thèmes clair et sombre, timer de 30 secondes par question et persistance SharedPreferences.',
+        ? 'Editorial high-contrast design pairing Cormorant Garamond display typography with warm obsidian tones, interactive table dressing, ambient soundscape integration, and cinematic degustation sequences.'
+        : 'Direction artistique éditoriale mêlant typographie Cormorant Garamond, reflets dorés #D4AF37 sur fond obsidienne, habillage interactif des tables d’argile d’Abengourou, soundscape audio immersif et mise en scène des 7 actes culinaires.',
       solution: isEn
-        ? 'A fully functional open-source codebase on GitHub with questions bank, jokers (50:50, clue, skip), daily challenge streak, and shop system.'
-        : 'Une base de code complète sur GitHub avec banque de questions culturelles (Nouchi, Gastronomie, Musique, Football), 3 jokers fonctionnels et boutique de jokers.',
+        ? 'A high-performance modern web application deployed on Vercel featuring dish storytelling (Kédjénou au Canari Sacré, Garba Royal, Sauce Graine d’Or), cellar curation, soundscape controls, and instant evening reservation system.'
+        : 'Une application web moderne haute performance déployée sur Vercel intégrant la narration poétique des créations (Kédjénou au Canari Sacré, Garba Royal, Sauce Graine d’Or), la sélection des nectars du Sommelier, l’ambiance sonore de salle et un module de réservation en ligne pour 8 à 12 couverts exclusifs.',
       keyFeatures: isEn
         ? [
-            '🇨🇮 Daily Challenge: "Es-tu un vrai Mogoy de Babi ?"',
-            'Full Flutter codebase written in pure Dart for Android Studio',
-            'Functional Jokers: 50/50, Explanatory Hint, and Question Skip',
-            'Progression system with levels, XP milestones, and daily gift rewards',
+            '🎭 Theatrical 5-act narrative experience ("Akwaba à la Table d’AURA")',
+            'Interactive Table Dressing simulator with Abengourou black clay & Baoulé textiles',
+            'Integrated restaurant acoustic soundscape (ambient jazz, murmurs, glassware)',
+            'Bespoke evening reservation engine for exclusive Chef’s counter tables',
           ]
         : [
-            '🇨🇮 Défi du jour : "Es-tu un vrai Mogoy de Babi ?"',
-            'Code source Flutter 100% en Dart prêt pour Android Studio',
-            'Jokers fonctionnels : 50/50, indice explicatif et changement de question',
-            'Système de progression : Niveaux, points XP et cadeaux quotidiens',
+            '🎭 Expérience théâtrale en 5 actes sensoriels ("Akwaba à la Table d’AURA")',
+            'Simulateur de dressage de table : Argile noire d’Abengourou & pagne Baoulé',
+            'Ambiance sonore immersive intégrée (Jazz délicat, tintement de calices et murmures)',
+            'Système de réservation pour tables exclusives face au Chef Kouassi Yao',
           ],
       results: isEn
         ? [
-            { value: '100%', label: 'Code Dart', subtext: 'Architecture Flutter' },
-            { value: '60 FPS', label: 'Fluidité', subtext: 'Rendu natif Android' },
-            { value: '4+', label: 'Thèmes Quiz', subtext: 'Nouchi, Culture, Musique, Food' },
+            { value: '100%', label: 'Terroirs d’Ivoire', subtext: 'Sourcing éthique & traçabilité' },
+            { value: '0.4s', label: 'Vercel Edge Speed', subtext: 'Sub-second fluid transitions' },
+            { value: '8 Couverts', label: 'Comptoir d’Élite', subtext: 'Expérience intimiste exclusive' },
           ]
         : [
-            { value: '100%', label: 'Code Dart', subtext: 'Architecture Flutter' },
-            { value: '60 FPS', label: 'Fluidité', subtext: 'Rendu natif Android' },
-            { value: '4+', label: 'Thèmes Quiz', subtext: 'Nouchi, Culture, Musique, Food' },
+            { value: '100%', label: 'Terroirs d’Ivoire', subtext: 'Sourcing éthique & traçabilité' },
+            { value: '0.4s', label: 'Vitesse Edge Vercel', subtext: 'Chargement et animations fluides' },
+            { value: '8 Couverts', label: 'Comptoir d’Élite', subtext: 'Expérience intimiste exclusive' },
           ],
       gallery: [
         {
           type: 'interface',
-          title: isEn ? 'NouchiMind App Home Screen' : 'Accueil de l’Application NouchiMind',
+          title: isEn ? 'AURA Culinary Theater Experience' : 'Vitrine du Théâtre Culinaire AURA',
           caption: isEn
-            ? 'Official interface showcasing daily challenge, player stats, and quiz categories.'
-            : 'Interface officielle montrant le défi du jour, le profil Mogoy225 et les thèmes de quiz.',
-          imageUrl: '/projects/nouchimind.svg',
+            ? 'Editorial web experience for the Michelin-caliber Ivorian restaurant in Cocody, Abidjan.'
+            : 'Expérience web éditoriale pour la table gastronomique d’Abidjan, avec soundscape et rituels de dégustation.',
+          imageUrl: '/projects/aura.png',
           aspect: 'wide',
         },
       ],
       testimonial: {
         quote: isEn
-          ? 'NouchiMind in Dart & Flutter represents the creative pulse of Abidjan street culture, coded cleanly and natively.'
-          : 'NouchiMind en Dart & Flutter capture parfaitement la créativité et l’énergie de la jeunesse abidjanaise, avec un code propre et structuré.',
-        author: 'Communauté NouchiMind',
-        role: isEn ? 'Projet Open Source' : 'Projet Open Source Android',
+          ? 'AURA bridges the ancestral culinary heritage of Côte d’Ivoire with world-class fine dining engineering. The website delivers that goosebump moment before guests even step inside.'
+          : 'AURA réconcilie l’âme nourricière ancestrale de la Côte d’Ivoire avec les sommets de la gastronomie mondiale. L’expérience web procure ce frisson d’exception avant même que l’hôte ne franchisse le seuil.',
+        author: 'Chef Kouassi Yao',
+        role: isEn ? 'Chef & Founder, AURA Théâtre Culinaire Abidjan' : 'Chef Fondateur, AURA Théâtre Culinaire Cocody',
       },
     },
   ];

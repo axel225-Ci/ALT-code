@@ -41,12 +41,13 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
         cat.toLowerCase().includes('commerce'),
     },
     {
-      id: 'mobile',
-      label: isFrench ? 'Mobile (Dart & Flutter)' : 'Mobile (Dart & Flutter)',
+      id: 'gastronomy',
+      label: isFrench ? 'Haute Gastronomie' : 'Fine Dining & Culinary',
       match: (cat: string) =>
-        cat.toLowerCase().includes('mobile') ||
-        cat.toLowerCase().includes('dart') ||
-        cat.toLowerCase().includes('flutter'),
+        cat.toLowerCase().includes('gastro') ||
+        cat.toLowerCase().includes('culin') ||
+        cat.toLowerCase().includes('théâtre') ||
+        cat.toLowerCase().includes('dining'),
     },
   ];
 
@@ -257,45 +258,14 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                       </div>
                     </div>
 
-                    {/* 4. DESCRIPTION & IMPACT METRIC */}
-                    <div className="space-y-2.5 pt-1">
+                    {/* 4. DESCRIPTION */}
+                    <div className="pt-1">
                       <p className="text-xs sm:text-sm text-neutral-600 dark:text-[#8e92a4] leading-relaxed">
                         {project.shortDescription}
                       </p>
-
-                      {primaryMetric && (
-                        <div className="p-3 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] flex items-center gap-3">
-                          <span className="text-xl sm:text-2xl font-display font-extrabold text-[#0066ff] dark:text-[#38bdf8]">
-                            {primaryMetric.value}
-                          </span>
-                          <div className="text-[11px] text-neutral-600 dark:text-[#8e92a4]">
-                            <span className="font-semibold block text-[#0a0b0e] dark:text-white">
-                              {primaryMetric.label}
-                            </span>
-                            <span>{primaryMetric.subtext}</span>
-                          </div>
-                        </div>
-                      )}
                     </div>
 
-                    {/* 5. TECHNOLOGIES */}
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/[0.03] text-neutral-700 dark:bg-white/[0.04] dark:text-[#8e92a4] border border-black/[0.06] dark:border-white/[0.06]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                      {project.technologies.length > 4 && (
-                        <span className="px-2 py-1 rounded-full text-[11px] font-mono text-neutral-400 dark:text-white/40">
-                          +{project.technologies.length - 4}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* 6. CTA — Double action connectée */}
+                    {/* 5. CTA — Double action connectée */}
                     <div className="pt-2 flex items-center gap-2">
                       <button
                         onClick={() => onSelectProject(project)}

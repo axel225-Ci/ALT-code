@@ -133,24 +133,26 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ onOpenProjectModal
           <div className="lg:col-span-5 space-y-6 sm:space-y-8">
             {/* Visual Studio Card */}
             <div className="rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-200 dark:bg-[#101116] border border-black/[0.08] dark:border-white/[0.08] shadow-2xl relative">
-              <div className="aspect-[4/3] relative">
+              <div className="aspect-[4/3] sm:aspect-[16/10] relative overflow-hidden group">
                 <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop"
-                  alt="ALT-code Creative Studio environment"
-                  className="w-full h-full object-cover object-center filter grayscale contrast-125"
+                  id="studio-lead-image"
+                  src="/studio-lead.jpg"
+                  alt={isFrench ? "Direction créative et ingénierie logicielle - ALT-code Studio" : "Creative Direction & Software Engineering - ALT-code Studio"}
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
+                  referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
                 <div className="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between">
                   <div>
-                    <span className="text-[11px] sm:text-xs font-mono text-[#0066ff] uppercase tracking-widest block">
+                    <span className="text-[11px] sm:text-xs font-mono text-[#0066ff] uppercase tracking-widest block font-medium">
                       {isFrench ? 'SIÈGE DU STUDIO' : 'STUDIO HEADQUARTERS'}
                     </span>
-                    <span className="text-white font-display font-bold text-base sm:text-lg">
+                    <span className="text-white font-display font-bold text-base sm:text-lg drop-shadow-sm">
                       Abidjan, Côte d'Ivoire
                     </span>
                   </div>
-                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/60 backdrop-blur-md border border-white/10 shadow-lg">
                     <AltCodeMark size={28} showGlow />
                   </div>
                 </div>

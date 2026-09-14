@@ -18,7 +18,6 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
       ? 'Plateforme Web & Expérience Immersive'
       : 'Web Platform & Immersive Experience',
     timeline: isFrench ? '1 à 3 mois' : '1 to 3 months',
-    budget: '$15k - $30k',
     details: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);

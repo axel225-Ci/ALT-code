@@ -191,7 +191,7 @@ export const fr: TranslationSchema = {
     form: {
       projectTypeLabel: 'TYPE DE PROJET :',
       nameLabel: 'VOTRE NOM *',
-      namePlaceholder: 'Alexandre Vance',
+      namePlaceholder: 'Jean Kouassi',
       emailLabel: 'EMAIL PROFESSIONNEL *',
       emailPlaceholder: 'alex@company.com',
       companyLabel: 'ENTREPRISE / ORGANISATION',
@@ -214,7 +214,7 @@ export const fr: TranslationSchema = {
       'UI/UX Design System',
       'Infrastructure Cloud Sur-Mesure',
     ],
-    budgetRanges: ['< $10k', '$10k - $25k', '$25k - $50k', '$50k+'],
+    budgetRanges: ['< 5M FCFA', '5M - 15M FCFA', '15M - 30M FCFA', '30M+ FCFA'],
   },
   caseStudy: {
     allProjects: 'Tous les projets',

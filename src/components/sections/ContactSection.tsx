@@ -11,7 +11,6 @@ export const ContactSection: React.FC = () => {
     email: '',
     company: '',
     projectType: isFrench ? 'Plateforme Web & Expérience' : 'Web Platform & Experience',
-    budget: '$15k - $30k',
     message: '',
   });
 
@@ -35,8 +34,6 @@ export const ContactSection: React.FC = () => {
         'Custom Cloud Infrastructure',
       ];
 
-  const budgetRanges = ['< $10k', '$10k - $25k', '$25k - $50k', '$50k+'];
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -49,7 +46,7 @@ export const ContactSection: React.FC = () => {
   };
 
   const copyEmail = () => {
-    navigator.clipboard.writeText('contact@alt-code.studio');
+    navigator.clipboard.writeText('alt-code225@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
@@ -113,7 +110,7 @@ export const ContactSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="text-base sm:text-xl font-display font-bold text-[#0a0b0e] dark:text-white group-hover:text-[#0066ff] transition-colors break-all sm:break-normal">
-                  contact@alt-code.studio
+                  alt-code225@gmail.com
                 </div>
               </div>
 
@@ -233,11 +230,12 @@ export const ContactSection: React.FC = () => {
                           {isFrench ? 'VOTRE NOM *' : 'YOUR NAME *'}
                         </label>
                         <input
+                          id="contact-form-name-input"
                           type="text"
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="Alexandre Vance"
+                          placeholder={t.contact.form.namePlaceholder || "Jean Kouassi"}
                           className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] focus:ring-1 focus:ring-[#0066ff] text-sm"
                         />
                       </div>
@@ -269,29 +267,6 @@ export const ContactSection: React.FC = () => {
                         placeholder="Vance Capital / Studio Alpha"
                         className="w-full px-4 py-3.5 rounded-xl bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.08] dark:border-white/[0.08] text-[#0a0b0e] dark:text-white placeholder-neutral-400 dark:placeholder-white/20 focus:outline-none focus:border-[#0066ff] text-sm"
                       />
-                    </div>
-
-                    {/* Budget Range Selection */}
-                    <div>
-                      <label className="block text-xs font-mono uppercase tracking-widest text-neutral-500 dark:text-[#8e92a4] mb-3">
-                        {isFrench ? 'ENVELOPPE BUDGÉTAIRE ESTIMÉE :' : 'ESTIMATED BUDGET RANGE :'}
-                      </label>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        {budgetRanges.map((range) => (
-                          <button
-                            type="button"
-                            key={range}
-                            onClick={() => setFormData({ ...formData, budget: range })}
-                            className={`py-2 px-3 rounded-xl text-xs font-mono text-center transition-all ${
-                              formData.budget === range
-                                ? 'bg-neutral-900 text-white dark:bg-white dark:text-black font-bold shadow-sm'
-                                : 'bg-black/[0.03] text-neutral-600 hover:bg-black/[0.06] border border-black/[0.06] dark:bg-white/[0.03] dark:text-[#8e92a4] dark:hover:bg-white/[0.06] dark:border-white/[0.06]'
-                            }`}
-                          >
-                            {range}
-                          </button>
-                        ))}
-                      </div>
                     </div>
 
                     {/* Project Message */}

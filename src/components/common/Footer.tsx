@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenProjectModal }) => {
               </a>
 
               <a
-                href="mailto:contact@alt-code.studio"
+                href="mailto:alt-code225@gmail.com"
                 className="flex items-center gap-2 hover:text-black dark:hover:text-white transition-colors group"
               >
                 <Mail className="w-3.5 h-3.5 text-neutral-500 dark:text-[#8e92a4] group-hover:text-black dark:group-hover:text-white" />
